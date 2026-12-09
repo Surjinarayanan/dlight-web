@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   CheckCircle2,
   Info,
   Loader2,
@@ -10,7 +11,7 @@ import {
   Send,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { KERALA_POPULAR_LOCATIONS } from '../data/company';
+import { COMPANY_INFO, KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { VEHICLES } from '../data/vehicles';
 import { submitBookingEnquiry } from '../utils/bookingService';
 import {
@@ -36,6 +37,7 @@ function getTodayIso() {
 export default function BookingForm({ prefill }) {
   const today = getTodayIso();
   const [submissionResult, setSubmissionResult] = useState(null);
+  const [submitError, setSubmitError] = useState(null);
 
   const defaultValues = useMemo(
     () => ({
@@ -53,6 +55,7 @@ export default function BookingForm({ prefill }) {
       preferredVehicle: prefill?.preferredVehicle || '',
       additionalRequirements: '',
       message: '',
+      _honey: '',
     }),
     [prefill]
   );
@@ -88,19 +91,26 @@ export default function BookingForm({ prefill }) {
   }, [watchedCategory]);
 
   const onSubmit = async (data) => {
+    setSubmitError(null);
     try {
       const result = await submitBookingEnquiry(data);
       setSubmissionResult(result);
-      toast.success('Booking enquiry submitted successfully!', {
-        description: `Reference ${result.referenceId} generated. You can also forward it directly on WhatsApp.`,
+      toast.success('Booking enquiry emailed to Dlight Travel Mates!', {
+        description: `Reference ${result.referenceId} sent to ${result.recipientEmail}. You can also forward it on WhatsApp.`,
       });
-    } catch {
-      toast.error('Unable to submit enquiry right now. Please try WhatsApp or call us.');
+    } catch (err) {
+      const fallbackWhatsApp = buildWhatsAppUrl(formatBookingWhatsAppMessage(data));
+      setSubmitError({
+        message:
+          err?.message || 'Unable to deliver email notification right now.',
+        whatsappUrl: fallbackWhatsApp,
+      });
+      toast.error('Email delivery failed. Please send your details via WhatsApp below.');
     }
   };
 
   if (submissionResult) {
-    const { payload, referenceId } = submissionResult;
+    const { payload, referenceId, recipientEmail } = submissionResult;
     const whatsappHref = buildWhatsAppUrl(formatBookingWhatsAppMessage(payload));
 
     return (
@@ -119,10 +129,11 @@ export default function BookingForm({ prefill }) {
                 Enquiry Reference: {referenceId}
               </span>
               <h3 className="mt-1.5 font-display text-2xl font-bold text-charcoal-900">
-                Booking Enquiry Summary
+                Booking Enquiry Sent
               </h3>
               <p className="mt-1 text-sm text-charcoal-600">
-                Thank you, {payload.fullName}. Your travel details have been prepared below.
+                Thank you, {payload.fullName}. Your enquiry has been emailed to{' '}
+                <strong className="text-charcoal-900">{recipientEmail}</strong>.
               </p>
             </div>
           </div>
@@ -626,10 +637,47 @@ export default function BookingForm({ prefill }) {
       </div>
 
       {/* Submit Row */}
+      <input
+        type="text"
+        {...register('_honey')}
+        className="hidden"
+        style={{ display: 'none' }}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
+      {submitError && (
+        <div className="flex flex-col justify-between gap-3 rounded-xl border border-red-200 bg-red-50/90 p-4 text-xs text-red-900 sm:flex-row sm:items-center sm:text-sm">
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
+            <div>
+              <p className="font-bold">Could not send email automatically</p>
+              <p className="mt-0.5 text-xs text-red-800">
+                {submitError.message} You can send this full itinerary immediately via WhatsApp or
+                call{' '}
+                <a href={COMPANY_INFO.phoneHref} className="font-semibold underline">
+                  {COMPANY_INFO.phoneDisplay}
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+          <a
+            href={submitError.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Send via WhatsApp</span>
+          </a>
+        </div>
+      )}
+
       <div className="flex flex-col justify-between gap-4 border-t border-charcoal-200/70 pt-6 sm:flex-row sm:items-center">
         <p className="text-xs text-charcoal-500">
-          Enquiry-based request — no instant payment required. Our team confirms availability
-          directly.
+          Your enquiry is emailed directly to {COMPANY_INFO.email} — no instant payment required.
         </p>
 
         <button
@@ -640,7 +688,7 @@ export default function BookingForm({ prefill }) {
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Preparing Enquiry...</span>
+              <span>Sending Enquiry...</span>
             </>
           ) : (
             <>

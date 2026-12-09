@@ -28,6 +28,9 @@ export const COMPANY_INFO = {
   ],
   whatsappNumber: '919747423152', // E.164 digits only (no + or spaces)
   email: 'delighttravelmates@gmail.com',
+  // FormSubmit AJAX delivery target (supports optional masked endpoint or VITE_WEB3FORMS_ACCESS_KEY)
+  formSubmitEndpoint: 'https://formsubmit.co/ajax/delighttravelmates@gmail.com',
+  web3formsAccessKey: import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '',
   address: 'Mangattunirapu, Kaduthuruthy, Keralam 686604',
   shortLocation: 'Mangattunirapu, Kaduthuruthy',
   businessHours: 'Mon – Sun: Open All Days · 24/7 Trip Coordination & Support',

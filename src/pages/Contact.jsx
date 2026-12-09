@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
+  AlertCircle,
   CheckCircle2,
   Clock,
   Loader2,
@@ -20,6 +21,7 @@ import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsap
 
 export default function Contact() {
   const [sentInfo, setSentInfo] = useState(null);
+  const [submitError, setSubmitError] = useState(null);
 
   const {
     register,
@@ -33,16 +35,22 @@ export default function Contact() {
       email: '',
       subject: '',
       message: '',
+      _honey: '',
     },
   });
 
   const onSubmit = async (data) => {
+    setSubmitError(null);
+    setSentInfo(null);
     try {
       const response = await submitContactEnquiry(data);
       setSentInfo(response);
-      toast.success('Message sent! Thank you for contacting Dlight Travel Mates.');
+      toast.success('Message emailed to Dlight Travel Mates!');
       reset();
-    } catch {
+    } catch (err) {
+      setSubmitError(
+        err?.message || 'Could not send email right now. Please try WhatsApp or phone.'
+      );
       toast.error('Could not send message right now. Please try WhatsApp or phone.');
     }
   };
@@ -93,17 +101,43 @@ export default function Contact() {
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                     <div>
                       <p className="font-bold">
-                        Message Received ({sentInfo.referenceId})
+                        Message Sent ({sentInfo.referenceId})
                       </p>
                       <p className="mt-0.5 text-xs text-emerald-800">
-                        Thank you, {sentInfo.payload.name}. We have recorded your message. For
-                        immediate assistance, you can also chat with us directly on WhatsApp.
+                        Thank you, {sentInfo.payload.name}. Your message has been emailed to{' '}
+                        <strong>{sentInfo.recipientEmail}</strong>. For immediate assistance, you
+                        can also chat with us directly on WhatsApp.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {submitError && (
+                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
+                    <div>
+                      <p className="font-bold">Email delivery failed</p>
+                      <p className="mt-0.5 text-xs text-red-800">
+                        {submitError} Please reach us directly using WhatsApp or call{' '}
+                        <a href={COMPANY_INFO.phoneHref} className="font-semibold underline">
+                          {COMPANY_INFO.phoneDisplay}
+                        </a>
+                        .
                       </p>
                     </div>
                   </div>
                 )}
 
                 <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-5">
+                  <input
+                    type="text"
+                    {...register('_honey')}
+                    className="hidden"
+                    style={{ display: 'none' }}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
