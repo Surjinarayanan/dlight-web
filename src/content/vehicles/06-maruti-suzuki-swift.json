@@ -1,0 +1,40 @@
+{
+  "order": 60,
+  "id": "maruti-suzuki-swift-rental",
+  "slug": "maruti-suzuki-swift",
+  "name": "Maruti Suzuki Swift",
+  "sampleModelHint": "Swift · Compact Car Rental",
+  "category": "Hatchback Rental",
+  "filterCategory": "Hatchback",
+  "matchCategories": [
+    "Hatchback",
+    "Swift",
+    "Car Rental"
+  ],
+  "seats": "4 Passengers + Driver",
+  "passengerMax": 4,
+  "luggage": "2 Medium Suitcases",
+  "transmission": "Manual / Automatic",
+  "ac": "AC Equipped",
+  "fuelType": "Petrol",
+  "featured": true,
+  "shortDescription": "Agile, fuel-efficient Maruti Suzuki Swift rental built for city commutes, coastal drives, and economical weekend getaways.",
+  "fullDescription": "Compact dimensions and responsive handling make the Swift ideal for navigating bustling Kerala town centres, beach roads, and tight resort lanes while maintaining crisp air-conditioned cabin comfort for up to four travellers.",
+  "idealFor": [
+    "City & Town Rides",
+    "Solo & Couple Travel",
+    "Budget Day Trips"
+  ],
+  "passengerNotes": "Recommended for 2 to 4 guests with light to medium cabin luggage.",
+  "image": "/images/maruti-suzuki-swift.webp",
+  "gallery": [
+    {
+      "src": "/images/maruti-suzuki-swift.webp",
+      "caption": "Maruti Suzuki Swift front three-quarter view"
+    },
+    {
+      "src": "/images/maruti-suzuki-swift-rear.webp",
+      "caption": "Maruti Suzuki Swift rear profile"
+    }
+  ]
+}

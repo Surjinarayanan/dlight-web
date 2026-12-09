@@ -1,0 +1,38 @@
+{
+  "order": 40,
+  "id": "force-traveller-19",
+  "slug": "force-traveller-19-seater",
+  "name": "Force Traveller 19-Seater",
+  "sampleModelHint": "19-Seater AC Group Coach",
+  "category": "Tempo Traveller",
+  "filterCategory": "Tempo Traveller",
+  "matchCategories": [
+    "Tempo Traveller"
+  ],
+  "seats": "19 Passengers + Driver",
+  "passengerMax": 19,
+  "luggage": "16–18 Suitcases (Rear & Roof Carrier)",
+  "transmission": "Manual",
+  "ac": "Full-Cabin AC (Pushback Seats)",
+  "fuelType": "Diesel",
+  "featured": true,
+  "shortDescription": "Extended-wheelbase 19-seater Force Traveller offering extra group capacity without sacrificing reclining seat comfort.",
+  "fullDescription": "When 17 seats fall just short for your family reunion, alumni outing, or team offsite, the 19-seater Force Traveller bridges the gap seamlessly with wide panoramic windows, dedicated aisle space, and strong dual-compressor cooling.",
+  "idealFor": [
+    "Medium Group Outings",
+    "Corporate Offsites",
+    "Family Gatherings"
+  ],
+  "passengerNotes": "Seats 19 passengers comfortably with full roof-carrier storage for multi-day group travel.",
+  "image": "/images/force-traveller-19.webp",
+  "gallery": [
+    {
+      "src": "/images/force-traveller-19.webp",
+      "caption": "Dlight Force Traveller 19-seater exterior (KL 36 M 0039)"
+    },
+    {
+      "src": "/images/force-urbania-interior.webp",
+      "caption": "Illustrative executive multi-row cabin seating"
+    }
+  ]
+}

@@ -29,7 +29,8 @@ import {
   ParallaxImage,
 } from '../components/MotionPrimitives';
 import { LUXURY_EASE } from '../utils/motion';
-import aboutKeralaJourney from '../assets/images/about-kerala-journey.webp';
+import { resolveMediaPath } from '../utils/media';
+import siteSettings from '../content/site-settings.json';
 import {
   COMPANY_INFO,
   SAMPLE_TESTIMONIALS,
@@ -112,8 +113,8 @@ export default function Home() {
             <EditorialReveal className="lg:col-span-6">
               <div className="glass-card relative overflow-hidden rounded-3xl">
                 <ParallaxImage
-                  src={aboutKeralaJourney}
-                  alt="Executive MUV parked overlooking scenic Kerala mountain valleys and coconut palms"
+                  src={resolveMediaPath(siteSettings.homeAboutImage)}
+                  alt={siteSettings.homeAboutAlt}
                   className="aspect-[16/10] w-full"
                   range={22}
                 />

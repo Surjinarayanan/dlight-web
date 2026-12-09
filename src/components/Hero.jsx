@@ -12,9 +12,12 @@ import {
   Users,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import heroDlightFleet from '../assets/images/hero-dlight-fleet.webp';
+import siteSettings from '../content/site-settings.json';
 import { KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { LUXURY_EASE } from '../utils/motion';
+import { resolveMediaPath } from '../utils/media';
+
+const heroFleetSrc = resolveMediaPath(siteSettings.heroFleetImage);
 
 const QUICK_VEHICLE_TYPES = [
   { label: 'Force Urbania', category: 'Force Urbania', vehicle: 'Force Urbania' },
@@ -110,7 +113,7 @@ export default function Hero() {
       >
         {/* Layer 0: Full-bleed 4K background at clean low opacity */}
         <motion.img
-          src={heroDlightFleet}
+          src={heroFleetSrc}
           alt=""
           aria-hidden="true"
           style={{ y: bgY, scale: bgScale }}
@@ -235,8 +238,8 @@ export default function Hero() {
               <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-charcoal-950 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
                 <div className="aspect-[16/9] w-full overflow-hidden">
                   <img
-                    src={heroDlightFleet}
-                    alt="Dlight Travel Mates 5-vehicle flagship fleet lineup featuring Force Urbania and Force Travellers in Kerala"
+                    src={heroFleetSrc}
+                    alt={siteSettings.heroFleetAlt}
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 </div>
@@ -253,11 +256,11 @@ export default function Hero() {
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-brand-red" />
                   <span className="font-display text-xs font-bold tracking-wide text-white sm:text-sm">
-                    Dlight Travel Mates Fleet
+                    {siteSettings.heroBadgeTitle}
                   </span>
                 </div>
                 <span className="text-[11px] font-medium text-charcoal-200 sm:text-xs">
-                  Force Urbania &bull; 17 / 19 / 26-Seater Travellers
+                  {siteSettings.heroBadgeSubtitle}
                 </span>
               </div>
             </motion.div>

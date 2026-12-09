@@ -1,0 +1,263 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: site_images
+    label: Homepage & Banners
+    type: file
+    path: src/content/site-settings.json
+    format: json
+    fields:
+      - name: heroFleetImage
+        label: Homepage Hero Fleet Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: heroFleetAlt
+        label: Homepage Hero Photo Description
+        type: string
+      - name: heroBadgeTitle
+        label: Homepage Hero Overlay Title
+        type: string
+      - name: heroBadgeSubtitle
+        label: Homepage Hero Overlay Subtitle
+        type: string
+      - name: homeAboutImage
+        label: Homepage About Section Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: homeAboutAlt
+        label: Homepage About Photo Description
+        type: string
+      - name: aboutBannerImage
+        label: About Us Page Banner Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: aboutBannerAlt
+        label: About Us Banner Description
+        type: string
+      - name: aboutStoryImage
+        label: About Us Story Section Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: aboutStoryAlt
+        label: About Us Story Photo Description
+        type: string
+
+  - name: gallery
+    label: Gallery Photos
+    type: collection
+    path: src/content/gallery
+    format: json
+    filename: '{fields.order}-{fields.title}.json'
+    view:
+      fields: [src, title, category, order]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order
+        type: number
+        default: 5
+        description: Lower numbers appear first (top 6 appear on the Homepage preview).
+      - name: title
+        label: Photo Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        default: Traveller
+        options:
+          values:
+            - Traveller
+            - Cars
+            - SUVs
+            - Bridal Cars
+            - Travel Moments
+      - name: location
+        label: Location / Subtitle
+        type: string
+      - name: src
+        label: Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: alt
+        label: Accessibility Alt Text (Optional)
+        type: string
+        description: Defaults to the photo title if left blank.
+
+  - name: vehicles
+    label: Fleet Vehicles
+    type: collection
+    path: src/content/vehicles
+    format: json
+    filename: '{fields.order}-{fields.name}.json'
+    view:
+      fields: [image, name, category, seats, order]
+      primary: name
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order
+        type: number
+        default: 80
+        description: Lower numbers appear first in the fleet list.
+      - name: name
+        label: Vehicle Name
+        type: string
+        required: true
+      - name: slug
+        label: URL Slug (Optional)
+        type: string
+        description: Auto-generated from Vehicle Name if left blank.
+      - name: sampleModelHint
+        label: Edition / Model Subtitle
+        type: string
+      - name: category
+        label: Display Category
+        type: select
+        required: true
+        default: Tempo Traveller
+        options:
+          values:
+            - Force Urbania
+            - Tempo Traveller
+            - MUV Rental
+            - Hatchback Rental
+            - Bridal Cars
+      - name: filterCategory
+        label: Filter Tab Group
+        type: select
+        default: Tempo Traveller
+        options:
+          values:
+            - Tempo Traveller
+            - Force Urbania
+            - MUV
+            - Hatchback
+            - Bridal Cars
+      - name: seats
+        label: Seating Capacity
+        type: string
+        required: true
+      - name: passengerMax
+        label: Max Passengers
+        type: number
+        default: 17
+      - name: luggage
+        label: Luggage Capacity
+        type: string
+      - name: transmission
+        label: Transmission
+        type: string
+        default: Manual
+      - name: ac
+        label: Climate Control / AC
+        type: string
+        default: Full-Cabin AC
+      - name: fuelType
+        label: Fuel Type
+        type: string
+        default: Diesel
+      - name: featured
+        label: Show on Homepage
+        type: boolean
+        default: true
+      - name: image
+        label: Main Vehicle Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: gallery
+        label: Extra Detail Gallery Photos
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Photo
+            type: image
+            required: true
+            options:
+              extensions: [webp, jpg, jpeg, png, avif]
+          - name: caption
+            label: Caption
+            type: string
+      - name: shortDescription
+        label: Short Card Description
+        type: text
+        required: true
+      - name: fullDescription
+        label: Full Description
+        type: text
+      - name: passengerNotes
+        label: Passenger & Comfort Notes
+        type: text
+      - name: idealFor
+        label: Ideal For Tags
+        type: string
+        list: true
+
+  - name: services
+    label: Services
+    type: collection
+    path: src/content/services
+    format: json
+    filename: '{fields.order}-{fields.title}.json'
+    view:
+      fields: [image, title, categoryFilter, order]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order
+        type: number
+        default: 70
+      - name: title
+        label: Service Title
+        type: string
+        required: true
+      - name: categoryFilter
+        label: Linked Vehicle Filter
+        type: select
+        required: true
+        default: Tempo Traveller
+        options:
+          values:
+            - Tempo Traveller
+            - Force Urbania
+            - MUV
+            - Hatchback
+            - Bridal Cars
+      - name: shortDescription
+        label: Description
+        type: text
+        required: true
+      - name: image
+        label: Service Card Photo
+        type: image
+        required: true
+        options:
+          extensions: [webp, jpg, jpeg, png, avif]
+      - name: alt
+        label: Accessibility Alt Text (Optional)
+        type: string
+

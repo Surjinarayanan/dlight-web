@@ -1,0 +1,41 @@
+{
+  "order": 30,
+  "id": "toyota-innova-rental",
+  "slug": "toyota-innova",
+  "name": "Toyota Innova",
+  "sampleModelHint": "Innova Crysta · Car Rental",
+  "category": "MUV Rental",
+  "filterCategory": "MUV",
+  "matchCategories": [
+    "MUV",
+    "SUV",
+    "Innova",
+    "Car Rental"
+  ],
+  "seats": "6–7 Passengers + Driver",
+  "passengerMax": 7,
+  "luggage": "4–5 Suitcases (Foldable Rear)",
+  "transmission": "Manual / Automatic",
+  "ac": "Multi-Row Roof AC",
+  "fuelType": "Diesel",
+  "featured": true,
+  "shortDescription": "Benchmark 7-seater Toyota Innova for Kerala rentals—renowned for plush second-row comfort and tireless long-distance poise.",
+  "fullDescription": "Whether booking an intercity transfer, railway station pickup, or a week-long Munnar–Thekkady–Alleppey circuit, the Toyota Innova delivers unmatched reliability, quiet suspension, and multi-row AC comfort for families and executives.",
+  "idealFor": [
+    "Multi-Day Kerala Tours",
+    "Family Road Trips",
+    "Corporate & Hotel Transfers"
+  ],
+  "passengerNotes": "Best suited for 4 to 6 passengers with full holiday luggage, or up to 7 passengers for day trips.",
+  "image": "/images/toyota-innova.webp",
+  "gallery": [
+    {
+      "src": "/images/toyota-innova.webp",
+      "caption": "Pearl white Toyota Innova Crysta exterior"
+    },
+    {
+      "src": "/images/toyota-innova-road.webp",
+      "caption": "Toyota Innova cruising in monsoon weather"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "order": 20,
+  "id": "force-traveller-17",
+  "slug": "force-traveller-17-seater",
+  "name": "Force Traveller 17-Seater",
+  "sampleModelHint": "17-Seater AC Group Coach",
+  "category": "Tempo Traveller",
+  "filterCategory": "Tempo Traveller",
+  "matchCategories": [
+    "Tempo Traveller"
+  ],
+  "seats": "17 Passengers + Driver",
+  "passengerMax": 17,
+  "luggage": "14–16 Suitcases (Dedicated Carrier)",
+  "transmission": "Manual",
+  "ac": "Full-Cabin AC (Pushback Seats)",
+  "fuelType": "Diesel",
+  "featured": true,
+  "shortDescription": "Kerala’s trusted 17-seater Force Traveller with pushback seating, wide aisle headroom, and sturdy hill-climb performance.",
+  "fullDescription": "Ideal for extended family vacations, pilgrimage tours, and wedding guest transfers. Engineered to handle steep Western Ghats gradients comfortably while keeping all 17 guests cool with roof-ducted cabin air conditioning.",
+  "idealFor": [
+    "Family Holidays",
+    "Pilgrimage Trips",
+    "Wedding Guest Transfers"
+  ],
+  "passengerNotes": "Comfortably seats 17 passengers alongside the driver, with rear and roof-rack capacity for group luggage.",
+  "image": "/images/force-traveller-17.webp",
+  "gallery": [
+    {
+      "src": "/images/force-traveller-17.webp",
+      "caption": "Dlight Force Traveller 17-seater custom exterior (KL 36 L 0039)"
+    },
+    {
+      "src": "/images/force-urbania-interior.webp",
+      "caption": "Illustrative executive multi-row cabin seating"
+    }
+  ]
+}

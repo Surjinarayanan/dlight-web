@@ -1,0 +1,39 @@
+{
+  "order": 10,
+  "id": "force-urbania",
+  "slug": "force-urbania",
+  "name": "Force Urbania",
+  "sampleModelHint": "Next-Gen Executive Touring Van · AC",
+  "category": "Force Urbania",
+  "filterCategory": "Force Urbania",
+  "matchCategories": [
+    "Force Urbania",
+    "Tempo Traveller"
+  ],
+  "seats": "10–17 Passengers + Driver",
+  "passengerMax": 17,
+  "luggage": "12–16 Suitcases (Dedicated Compartment)",
+  "transmission": "Manual",
+  "ac": "Individual Louvered Roof AC Vents",
+  "fuelType": "Diesel",
+  "featured": true,
+  "shortDescription": "Premium next-generation Force Urbania touring van featuring plush reclining captain seats, panoramic sealed glass, and whisper-quiet suspension.",
+  "fullDescription": "Built for families, corporate delegations, and discerning tour groups who want luxury coach refinement across Kerala’s highways and hill circuits. Features individual roof AC vents, overhead reading lamps, USB charging ports, and smooth coil-spring ride comfort.",
+  "idealFor": [
+    "Executive Group Tours",
+    "Family Vacations",
+    "Munnar & Wayanad Circuits"
+  ],
+  "passengerNotes": "Available in spacious executive seating layouts up to 17 passengers on enquiry, offering generous legroom and luggage space.",
+  "image": "/images/force-urbania.webp",
+  "gallery": [
+    {
+      "src": "/images/force-urbania.webp",
+      "caption": "Dlight Force Urbania exterior (KL 36 N 3139)"
+    },
+    {
+      "src": "/images/force-urbania-interior.webp",
+      "caption": "Force Urbania luxury reclining passenger cabin"
+    }
+  ]
+}

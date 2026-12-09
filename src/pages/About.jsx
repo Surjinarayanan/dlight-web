@@ -18,8 +18,8 @@ import {
   EditorialReveal,
   ParallaxImage,
 } from '../components/MotionPrimitives';
-import keralaHighlandsSuv from '../assets/images/kerala-highlands-suv.webp';
-import aboutKeralaJourney from '../assets/images/about-kerala-journey.webp';
+import { resolveMediaPath } from '../utils/media';
+import siteSettings from '../content/site-settings.json';
 import { COMPANY_INFO, WHY_CHOOSE_ITEMS } from '../data/company';
 
 const VALUES = [
@@ -63,8 +63,8 @@ export default function About() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden py-20 sm:py-28">
         <img
-          src={keralaHighlandsSuv}
-          alt="White SUV cruising through lush misty forest highway in Wayanad, Kerala"
+          src={resolveMediaPath(siteSettings.aboutBannerImage)}
+          alt={siteSettings.aboutBannerAlt}
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div
@@ -139,8 +139,8 @@ export default function About() {
             <EditorialReveal className="lg:col-span-6">
               <div className="glass-card overflow-hidden rounded-3xl">
                 <ParallaxImage
-                  src={aboutKeralaJourney}
-                  alt="Executive MUV parked at a sunlit Kerala mountain overlook"
+                  src={resolveMediaPath(siteSettings.aboutStoryImage)}
+                  alt={siteSettings.aboutStoryAlt}
                   className="aspect-[16/10] w-full"
                   range={20}
                 />
