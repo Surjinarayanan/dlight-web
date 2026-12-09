@@ -1,16 +1,10 @@
 {
   "order": 70,
-  "id": "mahindra-thar-roxx-bridal",
-  "slug": "mahindra-thar-roxx-bridal",
   "name": "Mahindra Thar Roxx",
+  "slug": "mahindra-thar-roxx-bridal",
   "sampleModelHint": "Bridal & Wedding Edition · 5-Door SUV",
   "category": "Bridal Cars",
   "filterCategory": "Bridal Cars",
-  "matchCategories": [
-    "Bridal Cars",
-    "SUV",
-    "Thar Roxx"
-  ],
   "seats": "4 Passengers + Chauffeur",
   "passengerMax": 4,
   "luggage": "Ceremonial & Wedding Gear Space",
@@ -18,23 +12,27 @@
   "ac": "Automatic Cabin AC",
   "fuelType": "Diesel / Petrol",
   "featured": true,
-  "shortDescription": "Commanding 5-door Mahindra Thar Roxx styled for statement bridal arrivals, groom entries, and cinematic wedding shoots across Kerala.",
-  "fullDescription": "Make an unforgettable entrance at churches, temples, convention halls, and heritage venues with our 5-door Mahindra Thar Roxx Bridal Edition. Wide rear doors allow effortless entry in bridal attire, paired with optional fresh floral hood decoration and a formally dressed chauffeur.",
-  "idealFor": [
-    "Bridal & Groom Entrances",
-    "Wedding Processions",
-    "Pre-Wedding Shoots"
-  ],
-  "passengerNotes": "5-door cabin offers easy rear-door entry and spacious legroom for wedding attire. Custom floral & ribbon colours available on enquiry.",
   "image": "/images/mahindra-thar-roxx.webp",
   "gallery": [
     {
       "src": "/images/mahindra-thar-roxx.webp",
-      "caption": "Pearl white 5-door Mahindra Thar Roxx exterior"
+      "caption": "5-door Mahindra Thar Roxx exterior"
     },
     {
-      "src": "/images/vehicle-bridal.webp",
-      "caption": "Illustrative fresh rose & orchid bridal floral decor option"
+      "src": "/images/WhatsApp Image 2026-10-03 at 8.54.39 PM.jpeg",
+      "caption": "5-door Mahindra Thar Roxx exterior"
+    },
+    {
+      "src": "/images/WhatsApp Image 2026-10-03 at 8.54.40 PM.jpeg",
+      "caption": "5-door Mahindra Thar Roxx exterior"
     }
+  ],
+  "shortDescription": "Commanding 5-door Mahindra Thar Roxx styled for statement bridal arrivals, groom entries, and cinematic wedding shoots across Kerala.",
+  "fullDescription": "Make an unforgettable entrance at churches, temples, convention halls, and heritage venues with our 5-door Mahindra Thar Roxx Bridal Edition. Wide rear doors allow effortless entry in bridal attire, paired with optional fresh floral hood decoration and a formally dressed chauffeur.",
+  "passengerNotes": "5-door cabin offers easy rear-door entry and spacious legroom for wedding attire. Custom floral & ribbon colours available on enquiry.",
+  "idealFor": [
+    "Bridal & Groom Entrances",
+    "Wedding Processions",
+    "Pre-Wedding Shoots"
   ]
 }
