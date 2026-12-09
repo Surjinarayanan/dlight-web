@@ -35,13 +35,13 @@ export default function Booking() {
       />
 
       {/* Page Header */}
-      <section className="bg-charcoal-950 py-14 text-white sm:py-18">
+      <section className="border-b border-white/10 bg-white/[0.02] py-14 text-white backdrop-blur-md sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-red-400">
             <span className="h-0.5 w-6 bg-brand-red" />
             Trip Enquiry
           </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             Request Your Vehicle Enquiry
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-300 sm:text-base">
@@ -51,7 +51,7 @@ export default function Booking() {
         </div>
       </section>
 
-      <section className="bg-charcoal-50 py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Main Form */}
@@ -62,8 +62,8 @@ export default function Booking() {
             {/* Sidebar Guidance */}
             <aside className="space-y-6 lg:col-span-4">
               {/* Process Steps */}
-              <div className="rounded-2xl border border-charcoal-200 bg-white p-6 shadow-sm">
-                <h2 className="font-display text-lg font-bold text-charcoal-900">
+              <div className="glass-card rounded-2xl p-6">
+                <h2 className="font-display text-lg font-bold text-white">
                   How Booking Enquiries Work
                 </h2>
                 <ol className="mt-5 space-y-4 text-sm">
@@ -72,33 +72,33 @@ export default function Booking() {
                       1
                     </span>
                     <div>
-                      <p className="font-semibold text-charcoal-900">Submit Your Itinerary</p>
-                      <p className="mt-0.5 text-xs text-charcoal-600">
+                      <p className="font-semibold text-white">Submit Your Itinerary</p>
+                      <p className="mt-0.5 text-xs text-charcoal-300">
                         Enter pickup, destination, travel dates, passenger count, and vehicle choice.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-900 text-xs font-bold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xs font-bold text-white">
                       2
                     </span>
                     <div>
-                      <p className="font-semibold text-charcoal-900">
+                      <p className="font-semibold text-white">
                         Availability &amp; Tariff Check
                       </p>
-                      <p className="mt-0.5 text-xs text-charcoal-600">
+                      <p className="mt-0.5 text-xs text-charcoal-300">
                         Our team checks actual vehicle availability for your dates and shares a
                         clear quotation.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-900 text-xs font-bold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xs font-bold text-white">
                       3
                     </span>
                     <div>
-                      <p className="font-semibold text-charcoal-900">Confirm &amp; Travel</p>
-                      <p className="mt-0.5 text-xs text-charcoal-600">
+                      <p className="font-semibold text-white">Confirm &amp; Travel</p>
+                      <p className="mt-0.5 text-xs text-charcoal-300">
                         Once you approve the quote directly with our desk, your driver and vehicle
                         are assigned.
                       </p>
@@ -108,7 +108,7 @@ export default function Booking() {
               </div>
 
               {/* Direct WhatsApp Card */}
-              <div className="rounded-2xl bg-charcoal-900 p-6 text-white shadow-sm">
+              <div className="glass-card-strong rounded-2xl p-6 text-white">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400">
                   <MessageCircle className="h-4 w-4" />
                   Fastest Response
@@ -124,7 +124,7 @@ export default function Booking() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-600/90 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-600"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Chat on WhatsApp</span>
@@ -132,45 +132,45 @@ export default function Booking() {
               </div>
 
               {/* Contact Info & Disclaimer */}
-              <div className="rounded-2xl border border-charcoal-200 bg-white p-6 shadow-sm">
-                <h3 className="font-display text-base font-bold text-charcoal-900">
+              <div className="glass-card rounded-2xl p-6">
+                <h3 className="font-display text-base font-bold text-white">
                   Booking Desk Contact
                 </h3>
-                <div className="mt-4 space-y-3 text-sm text-charcoal-700">
+                <div className="mt-4 space-y-3 text-sm text-charcoal-200">
                   <div className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                     <div>
                       <a
                         href={COMPANY_INFO.phoneHref}
-                        className="font-semibold text-charcoal-900 hover:underline"
+                        className="font-semibold text-white hover:underline"
                       >
                         {COMPANY_INFO.phoneDisplay}
                       </a>
-                      <p className="text-xs text-charcoal-500">Phone placeholder</p>
+                      <p className="text-xs text-charcoal-400">Phone placeholder</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-                    <p className="text-xs leading-relaxed text-charcoal-600">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                    <p className="text-xs leading-relaxed text-charcoal-300">
                       {COMPANY_INFO.businessHours}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-charcoal-50 p-3.5 text-xs text-charcoal-600">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-charcoal-500" />
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-xs text-charcoal-300">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-charcoal-400" />
                   <p>
                     No online payment is collected on this form. Enquiries are reviewed manually to
                     confirm accurate availability.
                   </p>
                 </div>
 
-                <div className="mt-3 flex items-center gap-2 text-xs font-medium text-charcoal-600">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                  <span>Clean vehicles · Experienced Kerala drivers</span>
+                <div className="mt-3 flex items-center gap-2 text-xs font-medium text-charcoal-300">
+                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                  <span>Clean vehicles &middot; Experienced Kerala drivers</span>
                 </div>
-                <div className="mt-1.5 flex items-center gap-2 text-xs font-medium text-charcoal-600">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <div className="mt-1.5 flex items-center gap-2 text-xs font-medium text-charcoal-300">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                   <span>All-Kerala pickup &amp; drop coverage</span>
                 </div>
               </div>

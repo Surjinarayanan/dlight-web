@@ -6,7 +6,7 @@ export default function SectionTitle({
   title,
   description,
   align = 'center',
-  theme = 'light',
+  theme = 'dark',
   className = '',
 }) {
   const isCentered = align === 'center';

@@ -102,11 +102,11 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative bg-charcoal-950 pb-14 lg:pb-24">
+    <section className="relative pb-14 lg:pb-24">
       {/* Full-width Cinematic Layered Hero */}
       <div
         ref={heroVisualRef}
-        className="relative isolate overflow-hidden bg-charcoal-950"
+        className="relative isolate overflow-hidden"
       >
         {/* Layer 0: Full-bleed 4K background at clean low opacity */}
         <motion.img
@@ -119,7 +119,7 @@ export default function Hero() {
 
         {/* Layer 0b: Multi-tiered directional & radial dark luxury scrims */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal-950/92 via-charcoal-950/58 to-charcoal-950/28"
+          className="absolute inset-0 bg-gradient-to-r from-[#07080b]/92 via-[#07080b]/58 to-[#07080b]/28"
           aria-hidden="true"
         />
         <div
@@ -127,11 +127,11 @@ export default function Hero() {
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-charcoal-950/75 to-transparent"
+          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#07080b]/75 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-charcoal-950 via-charcoal-950/75 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#07080b] via-[#07080b]/75 to-transparent"
           aria-hidden="true"
         />
 
@@ -271,20 +271,20 @@ export default function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: LUXURY_EASE }}
-          className="rounded-3xl border border-white/25 bg-white/[0.97] p-5 shadow-[0_28px_70px_-14px_rgba(0,0,0,0.65)] backdrop-blur-xl ring-1 ring-charcoal-200/80 sm:p-6 lg:p-8"
+          className="glass-card-strong rounded-3xl p-5 sm:p-6 lg:p-8"
         >
-          <div className="mb-5 flex flex-col justify-between gap-2 border-b border-charcoal-100 pb-4 sm:flex-row sm:items-center">
+          <div className="mb-5 flex flex-col justify-between gap-2 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-display text-lg font-bold text-charcoal-900 sm:text-xl">
+              <h2 className="font-display text-lg font-bold text-white sm:text-xl">
                 Quick Ride Enquiry
               </h2>
-              <p className="text-xs text-charcoal-500 sm:text-sm">
+              <p className="text-xs text-charcoal-300 sm:text-sm">
                 Select your route and preferred vehicle to pre-fill your booking request
               </p>
             </div>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-charcoal-100 px-3.5 py-1 text-xs font-semibold text-charcoal-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-              Enquiry-based · Quick WhatsApp quote
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Enquiry-based &middot; Quick WhatsApp quote
             </span>
           </div>
 
@@ -296,9 +296,9 @@ export default function Hero() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="hero-pickup"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-200"
               >
-                <MapPin className="h-3.5 w-3.5 text-brand-red" />
+                <MapPin className="h-3.5 w-3.5 text-red-400" />
                 <span>Pickup Location</span>
               </label>
               <input
@@ -308,7 +308,7 @@ export default function Hero() {
                 placeholder="e.g. Kochi"
                 value={quickForm.pickupLocation}
                 onChange={(e) => handleChange('pickupLocation', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3.5 py-2.5 text-sm text-charcoal-900 transition placeholder:text-charcoal-400 focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
             </div>
 
@@ -316,9 +316,9 @@ export default function Hero() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="hero-destination"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-200"
               >
-                <MapPin className="h-3.5 w-3.5 text-charcoal-500" />
+                <MapPin className="h-3.5 w-3.5 text-charcoal-400" />
                 <span>Destination</span>
               </label>
               <input
@@ -328,7 +328,7 @@ export default function Hero() {
                 placeholder="e.g. Munnar"
                 value={quickForm.destination}
                 onChange={(e) => handleChange('destination', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3.5 py-2.5 text-sm text-charcoal-900 transition placeholder:text-charcoal-400 focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
               />
             </div>
 
@@ -336,9 +336,9 @@ export default function Hero() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="hero-travel-date"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-200"
               >
-                <Calendar className="h-3.5 w-3.5 text-brand-red" />
+                <Calendar className="h-3.5 w-3.5 text-red-400" />
                 <span>Travel Date</span>
               </label>
               <input
@@ -347,7 +347,7 @@ export default function Hero() {
                 min={today}
                 value={quickForm.pickupDate}
                 onChange={(e) => handleChange('pickupDate', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3 py-2.5 text-sm text-charcoal-900 transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3 py-2.5 text-sm"
               />
             </div>
 
@@ -355,9 +355,9 @@ export default function Hero() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="hero-return-date"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-200"
               >
-                <Calendar className="h-3.5 w-3.5 text-charcoal-500" />
+                <Calendar className="h-3.5 w-3.5 text-charcoal-400" />
                 <span>Return Date</span>
               </label>
               <input
@@ -366,7 +366,7 @@ export default function Hero() {
                 min={quickForm.pickupDate || today}
                 value={quickForm.returnDate}
                 onChange={(e) => handleChange('returnDate', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3 py-2.5 text-sm text-charcoal-900 transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3 py-2.5 text-sm"
               />
             </div>
 
@@ -374,16 +374,16 @@ export default function Hero() {
             <div className="lg:col-span-3">
               <label
                 htmlFor="hero-vehicle-type"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-200"
               >
-                <Car className="h-3.5 w-3.5 text-brand-red" />
+                <Car className="h-3.5 w-3.5 text-red-400" />
                 <span>Vehicle Type</span>
               </label>
               <select
                 id="hero-vehicle-type"
                 value={quickForm.selectedVehicle}
                 onChange={(e) => handleChange('selectedVehicle', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3 py-2.5 text-sm text-charcoal-900 transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3 py-2.5 text-sm"
               >
                 {QUICK_VEHICLE_TYPES.map((item) => (
                   <option key={item.vehicle} value={item.vehicle}>
@@ -397,9 +397,9 @@ export default function Hero() {
             <div className="lg:col-span-1">
               <label
                 htmlFor="hero-passengers"
-                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-200"
               >
-                <Users className="h-3.5 w-3.5 text-charcoal-500" />
+                <Users className="h-3.5 w-3.5 text-charcoal-400" />
                 <span>Seats</span>
               </label>
               <input
@@ -410,18 +410,18 @@ export default function Hero() {
                 placeholder="4"
                 value={quickForm.passengers}
                 onChange={(e) => handleChange('passengers', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3 py-2.5 text-sm text-charcoal-900 transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3 py-2.5 text-sm"
               />
             </div>
 
             {/* Action Row */}
             <div className="sm:col-span-2 lg:col-span-12 flex flex-col items-center justify-between gap-3 pt-1 sm:flex-row">
-              <p className="text-xs text-charcoal-500">
+              <p className="text-xs text-charcoal-300">
                 Available across Kochi, Munnar, Alleppey, Wayanad, Thrissur &amp; Trivandrum
               </p>
               <button
                 type="submit"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-charcoal-900 px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red hover:shadow-md active:translate-y-0 sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-red px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark active:translate-y-0 sm:w-auto"
               >
                 <Search className="h-4 w-4" />
                 <span>Find Your Ride</span>

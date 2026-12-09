@@ -108,21 +108,21 @@ export default function BookingForm({ prefill }) {
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-charcoal-200 bg-white p-6 shadow-sm sm:p-8"
+        className="glass-card-strong rounded-2xl p-6 sm:p-8"
       >
-        <div className="flex flex-col items-start gap-4 border-b border-charcoal-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-500/15 text-emerald-400">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
-              <span className="inline-block rounded-md bg-charcoal-100 px-2.5 py-0.5 text-xs font-bold text-charcoal-700">
+              <span className="inline-block rounded-md border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-bold text-charcoal-200">
                 Enquiry Reference: {referenceId}
               </span>
-              <h3 className="mt-1.5 font-display text-2xl font-bold text-charcoal-900">
+              <h3 className="mt-1.5 font-display text-2xl font-bold text-white">
                 Booking Enquiry Summary
               </h3>
-              <p className="mt-1 text-sm text-charcoal-600">
+              <p className="mt-1 text-sm text-charcoal-300">
                 Thank you, {payload.fullName}. Your travel details have been prepared below.
               </p>
             </div>
@@ -130,10 +130,10 @@ export default function BookingForm({ prefill }) {
         </div>
 
         {/* Honest Enquiry Disclaimer */}
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-xs leading-relaxed text-amber-900 sm:text-sm">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-400/25 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200 sm:text-sm">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <p>
-            <strong>Enquiry Only:</strong> Submitting this form does not confirm a reservation or
+            <strong className="text-amber-100">Enquiry Only:</strong> Submitting this form does not confirm a reservation or
             live vehicle availability. Our travel coordinator will review your itinerary and contact
             you with availability and fare details.
           </p>
@@ -141,53 +141,53 @@ export default function BookingForm({ prefill }) {
 
         {/* Summary Grid */}
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-xl bg-charcoal-50 p-5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
               Customer Details
             </h4>
             <dl className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Name</dt>
-                <dd className="font-semibold text-charcoal-900">{payload.fullName}</dd>
+                <dt className="text-charcoal-400">Name</dt>
+                <dd className="font-semibold text-white">{payload.fullName}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Mobile</dt>
-                <dd className="font-semibold text-charcoal-900">{payload.mobile}</dd>
+                <dt className="text-charcoal-400">Mobile</dt>
+                <dd className="font-semibold text-white">{payload.mobile}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Email</dt>
-                <dd className="font-semibold text-charcoal-900 break-all">{payload.email}</dd>
+                <dt className="text-charcoal-400">Email</dt>
+                <dd className="font-semibold text-white break-all">{payload.email}</dd>
               </div>
             </dl>
           </div>
 
-          <div className="rounded-xl bg-charcoal-50 p-5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
               Trip &amp; Vehicle Details
             </h4>
             <dl className="mt-3 space-y-2 text-sm">
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Route</dt>
-                <dd className="font-semibold text-charcoal-900 text-right">
+                <dt className="text-charcoal-400">Route</dt>
+                <dd className="font-semibold text-white text-right">
                   {payload.pickupLocation} &rarr; {payload.destination}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Schedule</dt>
-                <dd className="font-semibold text-charcoal-900 text-right">
+                <dt className="text-charcoal-400">Schedule</dt>
+                <dd className="font-semibold text-white text-right">
                   {payload.pickupDate} ({payload.pickupTime})
                   {payload.returnDate ? ` to ${payload.returnDate}` : ''}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Trip / Guests</dt>
-                <dd className="font-semibold text-charcoal-900">
+                <dt className="text-charcoal-400">Trip / Guests</dt>
+                <dd className="font-semibold text-white">
                   {payload.tripType} &middot; {payload.passengers} Passenger(s)
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-charcoal-500">Vehicle</dt>
-                <dd className="font-semibold text-charcoal-900 text-right">
+                <dt className="text-charcoal-400">Vehicle</dt>
+                <dd className="font-semibold text-white text-right">
                   {payload.vehicleCategory}
                   {payload.preferredVehicle ? ` (${payload.preferredVehicle})` : ''}
                 </dd>
@@ -197,16 +197,16 @@ export default function BookingForm({ prefill }) {
         </div>
 
         {(payload.additionalRequirements || payload.message) && (
-          <div className="mt-4 rounded-xl border border-charcoal-100 bg-white p-4 text-sm">
+          <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm">
             {payload.additionalRequirements && (
-              <p className="text-charcoal-700">
-                <span className="font-semibold text-charcoal-900">Requirements: </span>
+              <p className="text-charcoal-300">
+                <span className="font-semibold text-white">Requirements: </span>
                 {payload.additionalRequirements}
               </p>
             )}
             {payload.message && (
-              <p className="mt-1 text-charcoal-700">
-                <span className="font-semibold text-charcoal-900">Notes: </span>
+              <p className="mt-1 text-charcoal-300">
+                <span className="font-semibold text-white">Notes: </span>
                 {payload.message}
               </p>
             )}
@@ -218,7 +218,7 @@ export default function BookingForm({ prefill }) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-600/90 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-950/35 transition hover:bg-emerald-600"
           >
             <MessageCircle className="h-5 w-5" />
             <span>Send Booking Enquiry via WhatsApp</span>
@@ -230,7 +230,7 @@ export default function BookingForm({ prefill }) {
               setSubmissionResult(null);
               reset(defaultValues);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-charcoal-200 bg-white px-5 py-3.5 text-sm font-semibold text-charcoal-800 transition hover:bg-charcoal-50"
+            className="glass-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Submit Another Enquiry</span>
@@ -244,23 +244,23 @@ export default function BookingForm({ prefill }) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-8 rounded-2xl border border-charcoal-200 bg-white p-6 shadow-sm sm:p-8"
+      className="glass-card-strong space-y-8 rounded-2xl p-6 sm:p-8"
     >
       {/* 1. Customer Information */}
       <div>
-        <div className="border-b border-charcoal-100 pb-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+        <div className="border-b border-white/10 pb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-red-400">
             Step 01
           </span>
-          <h3 className="mt-1 font-display text-xl font-bold text-charcoal-900">
+          <h3 className="mt-1 font-display text-xl font-bold text-white">
             Customer Information
           </h3>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label htmlFor="fullName" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Full Name <span className="text-brand-red">*</span>
+            <label htmlFor="fullName" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Full Name <span className="text-red-400">*</span>
             </label>
             <input
               id="fullName"
@@ -270,18 +270,18 @@ export default function BookingForm({ prefill }) {
                 required: 'Full name is required',
                 minLength: { value: 2, message: 'Enter at least 2 characters' },
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.fullName && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.fullName.message}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="mobile" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Mobile Number <span className="text-brand-red">*</span>
+            <label htmlFor="mobile" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Mobile Number <span className="text-red-400">*</span>
             </label>
             <input
               id="mobile"
@@ -297,18 +297,18 @@ export default function BookingForm({ prefill }) {
                   return true;
                 },
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.mobile && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.mobile.message}
               </p>
             )}
           </div>
 
           <div className="sm:col-span-2 lg:col-span-1">
-            <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Email Address <span className="text-brand-red">*</span>
+            <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Email Address <span className="text-red-400">*</span>
             </label>
             <input
               id="email"
@@ -321,10 +321,10 @@ export default function BookingForm({ prefill }) {
                   message: 'Enter a valid email address',
                 },
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.email && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.email.message}
               </p>
             )}
@@ -334,11 +334,11 @@ export default function BookingForm({ prefill }) {
 
       {/* 2. Travel Information */}
       <div>
-        <div className="border-b border-charcoal-100 pb-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+        <div className="border-b border-white/10 pb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-red-400">
             Step 02
           </span>
-          <h3 className="mt-1 font-display text-xl font-bold text-charcoal-900">
+          <h3 className="mt-1 font-display text-xl font-bold text-white">
             Travel Information
           </h3>
         </div>
@@ -347,9 +347,9 @@ export default function BookingForm({ prefill }) {
           <div>
             <label
               htmlFor="pickupLocation"
-              className="mb-1.5 block text-sm font-semibold text-charcoal-800"
+              className="mb-1.5 block text-sm font-semibold text-charcoal-200"
             >
-              Pickup Location <span className="text-brand-red">*</span>
+              Pickup Location <span className="text-red-400">*</span>
             </label>
             <input
               id="pickupLocation"
@@ -359,10 +359,10 @@ export default function BookingForm({ prefill }) {
               {...register('pickupLocation', {
                 required: 'Pickup location is required',
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.pickupLocation && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.pickupLocation.message}
               </p>
             )}
@@ -371,9 +371,9 @@ export default function BookingForm({ prefill }) {
           <div>
             <label
               htmlFor="destination"
-              className="mb-1.5 block text-sm font-semibold text-charcoal-800"
+              className="mb-1.5 block text-sm font-semibold text-charcoal-200"
             >
-              Destination <span className="text-brand-red">*</span>
+              Destination <span className="text-red-400">*</span>
             </label>
             <input
               id="destination"
@@ -383,22 +383,22 @@ export default function BookingForm({ prefill }) {
               {...register('destination', {
                 required: 'Destination is required',
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.destination && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.destination.message}
               </p>
             )}
           </div>
 
           <div>
-            <span className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Trip Type <span className="text-brand-red">*</span>
+            <span className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Trip Type <span className="text-red-400">*</span>
             </span>
             <input type="hidden" {...register('tripType', { required: 'Trip type is required' })} />
             <div
-              className="grid grid-cols-3 gap-1 rounded-xl border border-charcoal-200 bg-charcoal-50 p-1"
+              className="grid grid-cols-3 gap-1 rounded-xl border border-white/15 bg-white/[0.04] p-1"
               role="radiogroup"
               aria-label="Trip Type"
             >
@@ -412,13 +412,13 @@ export default function BookingForm({ prefill }) {
                     aria-checked={isSelected}
                     onClick={() => setValue('tripType', type, { shouldValidate: true })}
                     className={`relative rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors ${
-                      isSelected ? 'text-white' : 'text-charcoal-700 hover:text-charcoal-950'
+                      isSelected ? 'text-white' : 'text-charcoal-300 hover:text-white'
                     }`}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="booking-trip-type-pill"
-                        className="absolute inset-0 rounded-lg bg-charcoal-900 shadow-sm"
+                        className="absolute inset-0 rounded-lg bg-brand-red shadow-lg shadow-red-950/35"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                       />
                     )}
@@ -430,8 +430,8 @@ export default function BookingForm({ prefill }) {
           </div>
 
           <div>
-            <label htmlFor="pickupDate" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Pickup Date <span className="text-brand-red">*</span>
+            <label htmlFor="pickupDate" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Pickup Date <span className="text-red-400">*</span>
             </label>
             <input
               id="pickupDate"
@@ -442,18 +442,18 @@ export default function BookingForm({ prefill }) {
                 validate: (val) =>
                   val >= today || 'Pickup date cannot be in the past',
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.pickupDate && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.pickupDate.message}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="pickupTime" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Pickup Time <span className="text-brand-red">*</span>
+            <label htmlFor="pickupTime" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Pickup Time <span className="text-red-400">*</span>
             </label>
             <input
               id="pickupTime"
@@ -461,20 +461,20 @@ export default function BookingForm({ prefill }) {
               {...register('pickupTime', {
                 required: 'Pickup time is required',
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.pickupTime && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.pickupTime.message}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="returnDate" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
+            <label htmlFor="returnDate" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
               Return Date{' '}
               {watchedTripType !== 'One Way' ? (
-                <span className="text-brand-red">*</span>
+                <span className="text-red-400">*</span>
               ) : (
                 <span className="text-xs font-normal text-charcoal-400">(Optional)</span>
               )}
@@ -494,18 +494,18 @@ export default function BookingForm({ prefill }) {
                   return true;
                 },
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.returnDate && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.returnDate.message}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="passengers" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
-              Number of Passengers <span className="text-brand-red">*</span>
+            <label htmlFor="passengers" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
+              Number of Passengers <span className="text-red-400">*</span>
             </label>
             <input
               id="passengers"
@@ -520,10 +520,10 @@ export default function BookingForm({ prefill }) {
                 validate: (val) =>
                   Number.isInteger(Number(val)) || 'Enter a whole number of passengers',
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
             {errors.passengers && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.passengers.message}
               </p>
             )}
@@ -533,11 +533,11 @@ export default function BookingForm({ prefill }) {
 
       {/* 3. Vehicle Information */}
       <div>
-        <div className="border-b border-charcoal-100 pb-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+        <div className="border-b border-white/10 pb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-red-400">
             Step 03
           </span>
-          <h3 className="mt-1 font-display text-xl font-bold text-charcoal-900">
+          <h3 className="mt-1 font-display text-xl font-bold text-white">
             Vehicle Information &amp; Notes
           </h3>
         </div>
@@ -546,9 +546,9 @@ export default function BookingForm({ prefill }) {
           <div>
             <label
               htmlFor="vehicleCategory"
-              className="mb-1.5 block text-sm font-semibold text-charcoal-800"
+              className="mb-1.5 block text-sm font-semibold text-charcoal-200"
             >
-              Vehicle Category <span className="text-brand-red">*</span>
+              Vehicle Category <span className="text-red-400">*</span>
             </label>
             <select
               id="vehicleCategory"
@@ -556,7 +556,7 @@ export default function BookingForm({ prefill }) {
                 required: 'Please choose a vehicle category',
                 onChange: () => setValue('preferredVehicle', ''),
               })}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             >
               {BOOKING_CATEGORIES.map((cat) => (
                 <option key={cat.value} value={cat.value}>
@@ -565,7 +565,7 @@ export default function BookingForm({ prefill }) {
               ))}
             </select>
             {errors.vehicleCategory && (
-              <p className="mt-1.5 text-xs font-medium text-brand-red">
+              <p className="mt-1.5 text-xs font-medium text-red-400">
                 {errors.vehicleCategory.message}
               </p>
             )}
@@ -574,14 +574,14 @@ export default function BookingForm({ prefill }) {
           <div>
             <label
               htmlFor="preferredVehicle"
-              className="mb-1.5 block text-sm font-semibold text-charcoal-800"
+              className="mb-1.5 block text-sm font-semibold text-charcoal-200"
             >
               Preferred Vehicle <span className="text-xs font-normal text-charcoal-400">(Optional)</span>
             </label>
             <select
               id="preferredVehicle"
               {...register('preferredVehicle')}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             >
               <option value="">Any suitable vehicle in this category</option>
               {matchingVehicles.map((v) => (
@@ -595,7 +595,7 @@ export default function BookingForm({ prefill }) {
           <div className="sm:col-span-2">
             <label
               htmlFor="additionalRequirements"
-              className="mb-1.5 block text-sm font-semibold text-charcoal-800"
+              className="mb-1.5 block text-sm font-semibold text-charcoal-200"
             >
               Additional Requirements{' '}
               <span className="text-xs font-normal text-charcoal-400">
@@ -607,12 +607,12 @@ export default function BookingForm({ prefill }) {
               type="text"
               placeholder="Any specific requirements for your trip"
               {...register('additionalRequirements')}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-charcoal-800">
+            <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-charcoal-200">
               Message / Itinerary Details
             </label>
             <textarea
@@ -620,15 +620,15 @@ export default function BookingForm({ prefill }) {
               rows={4}
               placeholder="Share planned stops, sightseeing wishes, or pickup landmarks..."
               {...register('message')}
-              className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/50 px-4 py-3 text-sm text-charcoal-900 focus:border-brand-red focus:bg-white focus:outline-none"
+              className="glass-input w-full rounded-xl px-4 py-3 text-sm"
             />
           </div>
         </div>
       </div>
 
       {/* Submit Row */}
-      <div className="flex flex-col justify-between gap-4 border-t border-charcoal-100 pt-6 sm:flex-row sm:items-center">
-        <p className="text-xs text-charcoal-500">
+      <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+        <p className="text-xs text-charcoal-400">
           Enquiry-based request — no instant payment required. Our team confirms availability
           directly.
         </p>
@@ -636,7 +636,7 @@ export default function BookingForm({ prefill }) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition hover:bg-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? (
             <>

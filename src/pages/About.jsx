@@ -61,14 +61,14 @@ export default function About() {
       />
 
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-charcoal-950 py-20 sm:py-28">
+      <section className="relative overflow-hidden py-20 sm:py-28">
         <img
           src={keralaHighlandsSuv}
           alt="White SUV cruising through lush misty forest highway in Wayanad, Kerala"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
+          className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/65 to-charcoal-950/50"
+          className="absolute inset-0 bg-gradient-to-t from-[#07080b] via-[#07080b]/70 to-[#07080b]/50"
           aria-hidden="true"
         />
 
@@ -77,7 +77,7 @@ export default function About() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="max-w-3xl"
+            className="glass-card-strong max-w-3xl rounded-3xl p-7 sm:p-10"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-red-400 backdrop-blur-sm">
               About Dlight Travel Mates
@@ -94,7 +94,7 @@ export default function About() {
       </section>
 
       {/* Company Introduction & Our Story */}
-      <section className="bg-white py-16 sm:py-24">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -103,15 +103,15 @@ export default function About() {
                 eyebrow="Company Introduction"
                 title="Built for Seamless Kerala Road Travel"
               />
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-charcoal-300 sm:text-base">
                 <p>
-                  <strong>Dlight Travel Mates</strong> provides passenger vehicles and traveller
+                  <strong className="text-white">Dlight Travel Mates</strong> provides passenger vehicles and traveller
                   rentals throughout Kerala, India. From peaceful backwater towns and coastal drives
                   to steep Western Ghats hill stations, we match each trip with a clean, comfortable
                   vehicle and a calm, route-savvy driver.
                 </p>
                 <p>
-                  <strong className="text-charcoal-900">Our Story:</strong> Travelling with family or
+                  <strong className="text-white">Our Story:</strong> Travelling with family or
                   coordinating group transport should feel exciting rather than stressful. Dlight
                   Travel Mates was envisioned around a straightforward idea: give travellers
                   dependable vehicle options—ranging from Swift and Innova rentals to Force Urbania,
@@ -124,20 +124,20 @@ export default function About() {
                 {COMPANY_INFO.metrics.map((m) => (
                   <div
                     key={m.id}
-                    className="rounded-2xl border border-charcoal-200 bg-charcoal-50 p-5"
+                    className="glass-card rounded-2xl p-5"
                   >
-                    <p className="font-display text-2xl font-extrabold text-charcoal-900">
+                    <p className="font-display text-2xl font-extrabold text-white">
                       {m.value}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-charcoal-800">{m.label}</p>
-                    <p className="mt-0.5 text-[11px] text-charcoal-500">{m.note}</p>
+                    <p className="mt-1 text-sm font-semibold text-charcoal-200">{m.label}</p>
+                    <p className="mt-0.5 text-[11px] text-charcoal-400">{m.note}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <EditorialReveal className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl bg-charcoal-100 shadow-xl ring-1 ring-charcoal-200/80">
+              <div className="glass-card overflow-hidden rounded-3xl">
                 <ParallaxImage
                   src={aboutKeralaJourney}
                   alt="Executive MUV parked at a sunlit Kerala mountain overlook"
@@ -151,22 +151,22 @@ export default function About() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-charcoal-50 py-16 sm:py-20">
+      <section className="border-t border-white/[0.06] bg-white/[0.015] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl border border-charcoal-200 bg-white p-8 shadow-sm"
+              className="glass-card rounded-2xl p-8"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red-light text-brand-red">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-red-400/25 bg-brand-red/15 text-red-400">
                 <Target className="h-6 w-6" />
               </div>
-              <h2 className="mt-5 font-display text-2xl font-bold text-charcoal-900">
+              <h2 className="mt-5 font-display text-2xl font-bold text-white">
                 Our Mission
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-charcoal-300 sm:text-base">
                 To deliver clean, comfortable, and punctual vehicle rental experiences across Kerala
                 through transparent booking enquiries, attentive drivers, and reliable customer care
                 for every kilometre travelled.
@@ -178,15 +178,15 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 }}
-              className="rounded-2xl border border-charcoal-200 bg-white p-8 shadow-sm"
+              className="glass-card rounded-2xl p-8"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-charcoal-900 text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white">
                 <Eye className="h-6 w-6" />
               </div>
-              <h2 className="mt-5 font-display text-2xl font-bold text-charcoal-900">
+              <h2 className="mt-5 font-display text-2xl font-bold text-white">
                 Our Vision
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-charcoal-300 sm:text-base">
                 To become a household name in Kerala road travel—recognized by families, visitors,
                 corporate teams, and wedding planners alike as a travel mate they can trust without
                 hesitation.
@@ -197,7 +197,7 @@ export default function About() {
       </section>
 
       {/* Our Values */}
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-white/[0.06] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Our Principles"
@@ -211,15 +211,15 @@ export default function About() {
               return (
                 <div
                   key={val.title}
-                  className="rounded-2xl border border-charcoal-200 bg-charcoal-50/60 p-7"
+                  className="glass-card rounded-2xl p-7"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red text-white shadow-lg shadow-red-950/35">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-charcoal-900">
+                  <h3 className="mt-5 font-display text-xl font-bold text-white">
                     {val.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-300">
                     {val.description}
                   </p>
                 </div>
@@ -230,10 +230,9 @@ export default function About() {
       </section>
 
       {/* Why Choose Dlight & Commitment */}
-      <section className="bg-charcoal-900 py-16 text-white sm:py-24">
+      <section className="border-t border-white/[0.06] bg-white/[0.015] py-16 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
-            theme="dark"
             eyebrow="Why Choose Dlight"
             title="Our Commitment to Every Customer"
             description="We treat your travel itinerary with care—ensuring clean vehicles, timely arrival, and continuous WhatsApp & phone accessibility."
@@ -245,7 +244,7 @@ export default function About() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-6"
+                  className="glass-card rounded-2xl p-6"
                 >
                   <Icon className="h-6 w-6 text-red-400" />
                   <h3 className="mt-4 font-display text-lg font-bold text-white">
