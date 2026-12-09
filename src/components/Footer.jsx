@@ -106,11 +106,17 @@ export default function Footer() {
             <ul className="mt-4 space-y-3.5 text-sm text-charcoal-600">
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-                <div>
-                  <a href={COMPANY_INFO.phoneHref} className="font-semibold text-charcoal-900 hover:underline">
-                    {COMPANY_INFO.phoneDisplay}
-                  </a>
-                  <p className="text-xs text-charcoal-500">Phone number placeholder</p>
+                <div className="space-y-1">
+                  {COMPANY_INFO.phones.map((phone) => (
+                    <div key={phone.href}>
+                      <a
+                        href={phone.href}
+                        className="font-semibold text-charcoal-900 tabular-nums hover:text-brand-red hover:underline"
+                      >
+                        {phone.display}
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -118,17 +124,23 @@ export default function Footer() {
                 <div>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="break-all font-semibold text-charcoal-900 hover:underline"
+                    className="break-all font-semibold text-charcoal-900 hover:text-brand-red hover:underline"
                   >
                     {COMPANY_INFO.email}
                   </a>
-                  <p className="text-xs text-charcoal-500">Email placeholder</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
                 <div>
-                  <p>{COMPANY_INFO.address}</p>
+                  <a
+                    href={COMPANY_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-brand-red hover:underline"
+                  >
+                    {COMPANY_INFO.address}
+                  </a>
                 </div>
               </li>
             </ul>
@@ -139,7 +151,7 @@ export default function Footer() {
           <p>
             &copy; {CURRENT_YEAR} {COMPANY_INFO.name}. All rights reserved.
           </p>
-          <p>Serving Kochi, Munnar, Wayanad, Alleppey, Thrissur &amp; all of Kerala, India.</p>
+          <p>Serving Kaduthuruthy, Kottayam, Kochi, Munnar, Wayanad, Alleppey &amp; all of Kerala, India.</p>
         </div>
       </div>
     </footer>

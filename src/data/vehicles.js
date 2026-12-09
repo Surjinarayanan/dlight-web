@@ -10,7 +10,6 @@ export const VEHICLE_FILTER_TABS = [
   { key: 'Tempo Traveller', label: 'Force Traveller (17/19/26)' },
   { key: 'Force Urbania', label: 'Force Urbania' },
   { key: 'MUV', label: 'Innova Rental' },
-  { key: 'Hatchback', label: 'Swift Rental' },
   { key: 'Bridal Cars', label: 'Bridal (Thar Roxx)' },
 ];
 
@@ -18,7 +17,6 @@ const CATEGORY_TO_FILTER = {
   'Force Urbania': 'Force Urbania',
   'Tempo Traveller': 'Tempo Traveller',
   'MUV Rental': 'MUV',
-  'Hatchback Rental': 'Hatchback',
   'Bridal Cars': 'Bridal Cars',
 };
 

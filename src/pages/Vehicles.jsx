@@ -42,7 +42,7 @@ export default function Vehicles() {
     <>
       <SEO
         title="Our Vehicles"
-        description="Explore Dlight Travel Mates fleet — Force Traveller 17, 19, and 26-seaters, Force Urbania, Toyota Innova, Maruti Suzuki Swift, and Mahindra Thar Roxx bridal rentals in Kerala."
+        description="Explore Dlight Travel Mates fleet — Force Traveller 17, 19, and 26-seaters, Force Urbania, Toyota Innova, and Mahindra Thar Roxx bridal rentals in Kerala."
       />
 
       {/* Page Header */}
@@ -61,7 +61,7 @@ export default function Vehicles() {
               Our Vehicles
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
-              From agile Swift &amp; Innova rentals to Force Urbania, 17/19/26-seater Force
+              From comfortable Toyota Innova rentals to Force Urbania, 17/19/26-seater Force
               Travellers, and our signature Mahindra Thar Roxx bridal edition.
             </p>
           </motion.div>

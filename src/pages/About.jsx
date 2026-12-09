@@ -114,7 +114,7 @@ export default function About() {
                   <strong className="text-charcoal-900">Our Story:</strong> Travelling with family or
                   coordinating group transport should feel exciting rather than stressful. Dlight
                   Travel Mates was envisioned around a straightforward idea: give travellers
-                  dependable vehicle options—ranging from Swift and Innova rentals to Force Urbania,
+                  dependable vehicle options—ranging from Toyota Innova rentals to Force Urbania,
                   17/19/26-seater Force Travellers, and bridal Thar Roxx entries—backed by responsive
                   human communication.
                 </p>

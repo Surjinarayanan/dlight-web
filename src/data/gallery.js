@@ -2,7 +2,6 @@ import { resolveMediaPath, slugifyText } from '../utils/media';
 
 export const GALLERY_CATEGORIES = [
   'All',
-  'Cars',
   'SUVs',
   'Traveller',
   'Bridal Cars',

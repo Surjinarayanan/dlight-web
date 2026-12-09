@@ -82,7 +82,7 @@ export default function Navbar() {
           <a
             href={COMPANY_INFO.phoneHref}
             className="glass-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold"
-            title="Call Dlight Travel Mates (Placeholder)"
+            title="Call Dlight Travel Mates"
           >
             <Phone className="h-3.5 w-3.5 text-brand-red" />
             <span className="tabular-nums">{COMPANY_INFO.phoneDisplay}</span>

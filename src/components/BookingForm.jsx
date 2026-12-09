@@ -22,7 +22,6 @@ const BOOKING_CATEGORIES = [
   { value: 'Tempo Traveller', label: 'Force Traveller (17 / 19 / 26-Seater)' },
   { value: 'Force Urbania', label: 'Force Urbania' },
   { value: 'MUV', label: 'Toyota Innova (MUV Rental)' },
-  { value: 'Hatchback', label: 'Maruti Suzuki Swift (Car Rental)' },
   { value: 'Bridal Cars', label: 'Bridal Car — Mahindra Thar Roxx' },
 ];
 

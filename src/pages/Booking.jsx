@@ -3,6 +3,8 @@ import {
   CheckCircle2,
   Clock,
   Info,
+  Mail,
+  MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
@@ -139,15 +141,38 @@ export default function Booking() {
                 <div className="mt-4 space-y-3 text-sm text-charcoal-700">
                   <div className="flex items-start gap-2.5">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-                    <div>
-                      <a
-                        href={COMPANY_INFO.phoneHref}
-                        className="font-semibold text-charcoal-900 hover:underline"
-                      >
-                        {COMPANY_INFO.phoneDisplay}
-                      </a>
-                      <p className="text-xs text-charcoal-500">Phone placeholder</p>
+                    <div className="space-y-1">
+                      {COMPANY_INFO.phones.map((phone) => (
+                        <div key={phone.href}>
+                          <a
+                            href={phone.href}
+                            className="font-semibold text-charcoal-900 tabular-nums hover:text-brand-red hover:underline"
+                          >
+                            {phone.display}
+                          </a>
+                        </div>
+                      ))}
                     </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="break-all text-xs font-semibold text-charcoal-900 hover:text-brand-red hover:underline"
+                    >
+                      {COMPANY_INFO.email}
+                    </a>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                    <a
+                      href={COMPANY_INFO.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs leading-relaxed text-charcoal-600 hover:text-brand-red hover:underline"
+                    >
+                      {COMPANY_INFO.address}
+                    </a>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />

@@ -18,7 +18,7 @@ export default function Gallery() {
     <>
       <SEO
         title="Gallery"
-        description="Browse photographs of Dlight Travel Mates vehicles — Force Urbania, Force Travellers, Toyota Innova, Maruti Suzuki Swift, Mahindra Thar Roxx bridal SUV, and scenic Kerala routes."
+        description="Browse photographs of Dlight Travel Mates vehicles — Force Urbania, Force Travellers, Toyota Innova, Mahindra Thar Roxx bridal SUV, and scenic Kerala routes."
       />
 
       {/* Header */}

@@ -1,44 +1,66 @@
 /**
- * Centralized Company Configuration & Editable Placeholders
- * Update these fields with verified Dlight Travel Mates contact information,
- * official WhatsApp number, and genuine company milestones before launch.
+ * Centralized Company Configuration for Dlight Travel Mates
+ * Official contact details, Kaduthuruthy hub coordinates, and service highlights.
  */
 
 export const COMPANY_INFO = {
   name: 'Dlight Travel Mates',
   shortName: 'Dlight',
   tagline: 'Your Journey, Our Responsibility.',
-  region: 'Kerala, India',
+  region: 'Kaduthuruthy, Kottayam, Kerala, India',
 
-  // Configurable contact placeholders — replace with actual business details
-  phoneDisplay: '+91 98000 00000',
-  phoneHref: 'tel:+919800000000',
-  whatsappNumber: '919800000000', // E.164 digits only (no + or spaces)
-  email: 'bookings@dlighttravelmates.example',
-  address: 'Office Address Placeholder, NH Bypass, Edappally, Kochi, Kerala 682024',
-  businessHours: 'Mon – Sun: 6:00 AM – 10:00 PM IST (24/7 Trip Support Placeholder)',
-  mapsQuery: 'Edappally, Kochi, Kerala',
-
-  // Editable metrics placeholders — do not treat as verified historical claims
-  metrics: [
+  // Official contact details
+  phoneDisplay: '+91 97474 23152',
+  phoneHref: 'tel:+919747423152',
+  secondaryPhoneDisplay: '+91 79944 12851',
+  secondaryPhoneHref: 'tel:+917994412851',
+  phones: [
     {
-      id: 'experience',
-      value: 'XX+ Years',
-      label: 'Experience in Kerala Travel',
-      note: 'Editable placeholder',
+      display: '+91 97474 23152',
+      href: 'tel:+919747423152',
+      label: 'Primary Booking Desk & WhatsApp',
     },
     {
-      id: 'satisfaction',
-      value: 'XX%',
-      label: 'Customer Satisfaction',
-      note: 'Editable placeholder',
+      display: '+91 79944 12851',
+      href: 'tel:+917994412851',
+      label: 'Alternate Dispatch Desk',
+    },
+  ],
+  whatsappNumber: '919747423152', // E.164 digits only (no + or spaces)
+  email: 'delighttravelmates@gmail.com',
+  address: 'Mangattunirapu, Kaduthuruthy, Keralam 686604',
+  shortLocation: 'Mangattunirapu, Kaduthuruthy',
+  businessHours: 'Mon – Sun: Open All Days · 24/7 Trip Coordination & Support',
+  mapsQuery: 'Mangattunirapu, Kaduthuruthy, Keralam 686604',
+  mapsUrl: 'https://maps.app.goo.gl/PhFJGcWRFhq2nGwC7',
+  mapsDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=9.783712,76.489767',
+  mapsEmbedUrl:
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s9.783712,76.489767!6i15',
+  mapsCoords: {
+    lat: 9.783712,
+    lng: 76.489767,
+    label: '9.7837° N, 76.4898° E',
+  },
+
+  metrics: [
+    {
+      id: 'hub',
+      value: 'Kaduthuruthy',
+      label: 'Kottayam Hub · All-Kerala Coverage',
+      note: 'Mangattunirapu, PIN 686604',
+    },
+    {
+      id: 'fleet',
+      value: '17–26 Seater',
+      label: 'Urbania, Travellers & Chauffeur Cars',
+      note: 'AC Coaches, Innova & Bridal Thar Roxx',
     },
   ],
 
   socialLinks: [
-    { name: 'Instagram', url: 'https://instagram.com', label: '@dlighttravelmates (Placeholder)' },
-    { name: 'Facebook', url: 'https://facebook.com', label: 'Dlight Travel Mates (Placeholder)' },
-    { name: 'YouTube', url: 'https://youtube.com', label: 'Dlight Travel Mates (Placeholder)' },
+    { name: 'Instagram', url: 'https://instagram.com', label: 'Dlight Travel Mates on Instagram' },
+    { name: 'Facebook', url: 'https://facebook.com', label: 'Dlight Travel Mates on Facebook' },
+    { name: 'YouTube', url: 'https://youtube.com', label: 'Dlight Travel Mates on YouTube' },
   ],
 };
 
@@ -87,38 +109,8 @@ export const WHY_CHOOSE_ITEMS = [
   },
 ];
 
-// Clearly marked sample testimonials until verified customer reviews are supplied
-export const SAMPLE_TESTIMONIALS = [
-  {
-    id: 'sample-1',
-    name: 'Arjun Nair',
-    route: 'Kochi to Munnar · Toyota Innova Rental',
-    rating: 5,
-    review:
-      'Sample testimonial placeholder: The Innova arrived spotless on time in Kochi, and our driver navigated the Munnar hairpins smoothly and safely throughout the three-day trip.',
-    isSample: true,
-  },
-  {
-    id: 'sample-2',
-    name: 'Meera & Karthik Menon',
-    route: 'Thrissur · Mahindra Thar Roxx Bridal',
-    rating: 5,
-    review:
-      'Sample testimonial placeholder: Our bridal Thar Roxx made an unforgettable wedding entrance and was spotless and punctual across every ceremony venue.',
-    isSample: true,
-  },
-  {
-    id: 'sample-3',
-    name: 'Thomas Mathew',
-    route: 'Ernakulam to Wayanad · Force Urbania / 19-Seater',
-    rating: 5,
-    review:
-      'Sample testimonial placeholder: Booked a Force Urbania for an extended family reunion. Comfortable pushback captain seats, ample luggage space, and polite service across every stop.',
-    isSample: true,
-  },
-];
-
 export const KERALA_POPULAR_LOCATIONS = [
+  'Kaduthuruthy (Kottayam)',
   'Kochi (Ernakulam)',
   'Munnar',
   'Alleppey (Alappuzha)',

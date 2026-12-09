@@ -25,7 +25,6 @@ const QUICK_VEHICLE_TYPES = [
   { label: 'Force Traveller 19-Seater', category: 'Tempo Traveller', vehicle: 'Force Traveller 19-Seater' },
   { label: 'Force Traveller 26-Seater', category: 'Tempo Traveller', vehicle: 'Force Traveller 26-Seater' },
   { label: 'Toyota Innova (Rental)', category: 'MUV', vehicle: 'Toyota Innova' },
-  { label: 'Maruti Suzuki Swift (Rental)', category: 'Hatchback', vehicle: 'Maruti Suzuki Swift' },
   { label: 'Mahindra Thar Roxx (Bridal)', category: 'Bridal Cars', vehicle: 'Mahindra Thar Roxx' },
 ];
 
@@ -420,7 +419,7 @@ export default function Hero() {
             {/* Action Row */}
             <div className="sm:col-span-2 lg:col-span-12 flex flex-col items-center justify-between gap-3 pt-1 sm:flex-row">
               <p className="text-xs text-charcoal-600">
-                Available across Kochi, Munnar, Alleppey, Wayanad, Thrissur &amp; Trivandrum
+                Available across Kaduthuruthy, Kottayam, Kochi, Munnar, Alleppey, Wayanad &amp; Trivandrum
               </p>
               <button
                 type="submit"

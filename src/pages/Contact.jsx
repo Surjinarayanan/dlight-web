@@ -3,7 +3,6 @@ import { useForm } from 'react-hook-form';
 import {
   CheckCircle2,
   Clock,
-  ExternalLink,
   Loader2,
   Mail,
   MapPin,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import SEO from '../components/SEO';
+import { GoogleMapCard } from '../components/LocationMapSection';
 import { SocialIcon } from '../components/SocialIcons';
 import { COMPANY_INFO } from '../data/company';
 import { submitContactEnquiry } from '../utils/bookingService';
@@ -50,9 +50,6 @@ export default function Contact() {
   const whatsappDirectHref = buildWhatsAppUrl(
     formatGeneralWhatsAppMessage('Hello Dlight Travel Mates, I have a travel enquiry.')
   );
-  const mapsExternalHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    COMPANY_INFO.mapsQuery
-  )}`;
 
   return (
     <>
@@ -272,15 +269,15 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Contact Details & Map Placeholder */}
+            {/* Contact Details & Live Map View */}
             <div className="space-y-6 lg:col-span-5">
               <div className="glass-card rounded-2xl p-6 sm:p-8">
                 <h2 className="font-display text-xl font-bold text-charcoal-900">
                   Direct Contact Details
                 </h2>
                 <p className="mt-1 text-xs text-charcoal-500">
-                  Replace the placeholder entries below with verified company coordinates in{' '}
-                  <code className="text-charcoal-800">src/data/company.js</code>.
+                  Reach our Mangattunirapu, Kaduthuruthy dispatch desk directly by phone, email, or
+                  WhatsApp.
                 </p>
 
                 <dl className="mt-6 space-y-5 text-sm">
@@ -290,14 +287,20 @@ export default function Contact() {
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
-                        Phone Number
+                        Phone Numbers
                       </dt>
-                      <dd className="mt-0.5 font-semibold text-charcoal-900">
-                        <a href={COMPANY_INFO.phoneHref} className="hover:underline">
-                          {COMPANY_INFO.phoneDisplay}
-                        </a>
+                      <dd className="mt-1 space-y-1 font-semibold text-charcoal-900">
+                        {COMPANY_INFO.phones.map((phone) => (
+                          <div key={phone.href}>
+                            <a
+                              href={phone.href}
+                              className="tabular-nums hover:text-brand-red hover:underline"
+                            >
+                              {phone.display}
+                            </a>
+                          </div>
+                        ))}
                       </dd>
-                      <p className="text-xs text-charcoal-400">Configurable placeholder number</p>
                     </div>
                   </div>
 
@@ -310,11 +313,13 @@ export default function Contact() {
                         Email Address
                       </dt>
                       <dd className="mt-0.5 break-all font-semibold text-charcoal-900">
-                        <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline">
+                        <a
+                          href={`mailto:${COMPANY_INFO.email}`}
+                          className="hover:text-brand-red hover:underline"
+                        >
                           {COMPANY_INFO.email}
                         </a>
                       </dd>
-                      <p className="text-xs text-charcoal-400">Placeholder email address</p>
                     </div>
                   </div>
 
@@ -367,38 +372,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Google Maps Location Placeholder */}
-              <div className="glass-card-strong overflow-hidden rounded-2xl">
-                <div className="relative flex flex-col items-center justify-center px-6 py-12 text-center">
-                  <div
-                    className="pointer-events-none absolute inset-0 opacity-25"
-                    style={{
-                      backgroundImage:
-                        'radial-gradient(rgba(15,23,42,0.18) 1px, transparent 1px)',
-                      backgroundSize: '20px 20px',
-                    }}
-                    aria-hidden="true"
-                  />
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-red text-white shadow-lg shadow-red-600/20">
-                    <MapPin className="h-6 w-6" />
-                  </div>
-                  <h3 className="relative mt-4 font-display text-lg font-bold text-charcoal-900">
-                    Google Maps Location Placeholder
-                  </h3>
-                  <p className="relative mt-1 max-w-xs text-xs text-charcoal-600">
-                    Embed your official Google Maps pin for Dlight Travel Mates ({COMPANY_INFO.mapsQuery}) here.
-                  </p>
-                  <a
-                    href={mapsExternalHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-btn-secondary relative mt-5 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
-                  >
-                    <span>Open Kerala Map Region</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
+              {/* Interactive Google Maps Location View */}
+              <GoogleMapCard heightClass="h-[300px]" />
             </div>
           </div>
         </div>

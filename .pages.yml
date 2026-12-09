@@ -82,7 +82,6 @@ content:
         options:
           values:
             - Traveller
-            - Cars
             - SUVs
             - Bridal Cars
             - Travel Moments
@@ -139,7 +138,6 @@ content:
             - Force Urbania
             - Tempo Traveller
             - MUV Rental
-            - Hatchback Rental
             - Bridal Cars
       - name: filterCategory
         label: Filter Tab Group
@@ -150,7 +148,6 @@ content:
             - Tempo Traveller
             - Force Urbania
             - MUV
-            - Hatchback
             - Bridal Cars
       - name: seats
         label: Seating Capacity
@@ -245,7 +242,6 @@ content:
             - Tempo Traveller
             - Force Urbania
             - MUV
-            - Hatchback
             - Bridal Cars
       - name: shortDescription
         label: Description
