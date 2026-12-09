@@ -1,3 +1,4 @@
+import heroDlightFleet from '../assets/images/hero-dlight-fleet.webp';
 import heroKeralaSuv from '../assets/images/hero-kerala-suv.webp';
 import aboutKeralaJourney from '../assets/images/about-kerala-journey.webp';
 import keralaCoastSedan from '../assets/images/kerala-coast-sedan.webp';
@@ -28,9 +29,9 @@ export const GALLERY_ITEMS = [
     id: 'force-urbania-exterior',
     title: 'Force Urbania Executive Touring Van',
     category: 'Traveller',
-    location: 'Dlight Executive Group Fleet',
+    location: 'Dlight Executive Group Fleet · KL 36 N 3139',
     src: forceUrbania,
-    alt: 'Force Urbania metallic grey exterior three-quarter angle',
+    alt: 'Dlight metallic charcoal Force Urbania executive touring van with marigold garland',
   },
   {
     id: 'force-urbania-cabin',
@@ -44,25 +45,33 @@ export const GALLERY_ITEMS = [
     id: 'force-traveller-17',
     title: 'Force Traveller 17-Seater Tourer',
     category: 'Traveller',
-    location: 'Kerala Intercity & Hill Circuits',
+    location: 'Kerala Intercity & Hill Circuits · KL 36 L 0039',
     src: forceTraveller17,
-    alt: 'White Force Traveller 17-seater on scenic lakeside highway',
+    alt: 'Dlight custom white Force Traveller 17-seater with blue LED grille accent',
   },
   {
     id: 'force-traveller-19',
     title: 'Force Traveller 19-Seater Group Coach',
     category: 'Traveller',
-    location: 'Extended Family & Corporate Trips',
+    location: 'Extended Family & Corporate Trips · KL 36 M 0039',
     src: forceTraveller19,
-    alt: 'Extended wheelbase white Force Traveller 19-seater in morning light',
+    alt: 'Dlight white Force Traveller 19-seater parked in morning sunlight',
   },
   {
     id: 'force-traveller-26',
     title: 'Force Traveller 26-Seater Monobus',
     category: 'Traveller',
-    location: 'Weddings & Large Group Tours',
+    location: 'Weddings & Large Group Tours · KL 36 L 3139',
     src: forceTraveller26,
-    alt: '26-seater Force Traveller Monobus full-size tourist coach',
+    alt: 'Dlight custom white 26-seater Force Traveller coach framed by tropical foliage',
+  },
+  {
+    id: 'dlight-fleet-lineup',
+    title: 'Dlight Travel Mates Group Fleet Lineup',
+    category: 'Traveller',
+    location: 'Force Urbania & Force Travellers · Kerala',
+    src: heroDlightFleet,
+    alt: 'Five Dlight Travel Mates Force Traveller and Force Urbania coaches lined up side-by-side',
   },
   {
     id: 'toyota-innova-crysta',

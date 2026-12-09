@@ -3,6 +3,7 @@ import forceUrbaniaInterior from '../assets/images/force-urbania-interior.webp';
 import forceTraveller17 from '../assets/images/force-traveller-17.webp';
 import forceTraveller19 from '../assets/images/force-traveller-19.webp';
 import forceTraveller26 from '../assets/images/force-traveller-26.webp';
+import heroDlightFleet from '../assets/images/hero-dlight-fleet.webp';
 import toyotaInnova from '../assets/images/toyota-innova.webp';
 import toyotaInnovaRoad from '../assets/images/toyota-innova-road.webp';
 import marutiSuzukiSwift from '../assets/images/maruti-suzuki-swift.webp';
@@ -55,7 +56,7 @@ export const VEHICLES = [
       'Available in spacious executive seating layouts up to 17 passengers on enquiry, offering generous legroom and luggage space.',
     image: forceUrbania,
     gallery: [
-      { src: forceUrbania, caption: 'Force Urbania three-quarter exterior view' },
+      { src: forceUrbania, caption: 'Dlight Force Urbania exterior (KL 36 N 3139)' },
       { src: forceUrbaniaInterior, caption: 'Force Urbania luxury reclining passenger cabin' },
     ],
   },
@@ -83,7 +84,7 @@ export const VEHICLES = [
       'Comfortably seats 17 passengers alongside the driver, with rear and roof-rack capacity for group luggage.',
     image: forceTraveller17,
     gallery: [
-      { src: forceTraveller17, caption: 'Force Traveller 17-seater exterior profile' },
+      { src: forceTraveller17, caption: 'Dlight Force Traveller 17-seater custom exterior (KL 36 L 0039)' },
       { src: forceUrbaniaInterior, caption: 'Illustrative executive multi-row cabin seating' },
     ],
   },
@@ -139,7 +140,7 @@ export const VEHICLES = [
       'Seats 19 passengers comfortably with full roof-carrier storage for multi-day group travel.',
     image: forceTraveller19,
     gallery: [
-      { src: forceTraveller19, caption: 'Force Traveller 19-seater extended wheelbase exterior' },
+      { src: forceTraveller19, caption: 'Dlight Force Traveller 19-seater exterior (KL 36 M 0039)' },
       { src: forceUrbaniaInterior, caption: 'Illustrative executive multi-row cabin seating' },
     ],
   },
@@ -167,8 +168,8 @@ export const VEHICLES = [
       'Designed for groups of 20 to 26 passengers travelling together across Kerala and neighbouring states.',
     image: forceTraveller26,
     gallery: [
-      { src: forceTraveller26, caption: 'Force Traveller 26-seater Monobus group coach' },
-      { src: forceTraveller19, caption: 'Additional Force Traveller coach profile' },
+      { src: forceTraveller26, caption: 'Dlight Force Traveller 26-seater Monobus coach (KL 36 L 3139)' },
+      { src: heroDlightFleet, caption: 'Dlight Travel Mates Force Traveller & Urbania fleet lineup' },
     ],
   },
   {

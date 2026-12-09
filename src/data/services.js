@@ -13,7 +13,7 @@ export const SERVICES = [
     shortDescription:
       'Spacious 17, 19, and 26-seater AC Force Travellers with pushback seats and dedicated luggage carriers for Kerala group tours.',
     image: forceTraveller17,
-    alt: 'White Force Traveller 17-seater parked along a scenic riverside road',
+    alt: 'Dlight custom white Force Traveller 17-seater coach (KL 36 L 0039)',
   },
   {
     id: 'force-urbania-rental',
@@ -22,7 +22,7 @@ export const SERVICES = [
     shortDescription:
       'Next-generation executive touring van with individual roof AC vents, panoramic glass, and luxury captain-seat comfort.',
     image: forceUrbania,
-    alt: 'Metallic grey Force Urbania executive touring van exterior',
+    alt: 'Dlight metallic charcoal Force Urbania executive touring van (KL 36 N 3139)',
   },
   {
     id: 'innova-rental',
@@ -58,6 +58,6 @@ export const SERVICES = [
     shortDescription:
       'Reliable point-to-point pickups, railway transfers, and coordinated wedding or corporate convoys anywhere in Kerala.',
     image: forceTraveller19,
-    alt: 'Extended Force Traveller coach parked in golden morning sunlight',
+    alt: 'Dlight white Force Traveller 19-seater coach (KL 36 M 0039)',
   },
 ];

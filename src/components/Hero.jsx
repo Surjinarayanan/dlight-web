@@ -8,10 +8,11 @@ import {
   CheckCircle2,
   MapPin,
   Search,
+  ShieldCheck,
   Users,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import heroKeralaSuv from '../assets/images/hero-kerala-suv.webp';
+import heroDlightFleet from '../assets/images/hero-dlight-fleet.webp';
 import { KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { LUXURY_EASE } from '../utils/motion';
 
@@ -102,112 +103,175 @@ export default function Hero() {
 
   return (
     <section className="relative bg-charcoal-950 pb-14 lg:pb-24">
-      {/* Full-width Cinematic Hero Visual */}
+      {/* Full-width Cinematic Layered Hero */}
       <div
         ref={heroVisualRef}
-        className="relative isolate min-h-[580px] overflow-hidden sm:min-h-[640px] lg:min-h-[710px]"
+        className="relative isolate overflow-hidden bg-charcoal-950"
       >
+        {/* Layer 0: Full-bleed 4K background at clean low opacity */}
         <motion.img
-          src={heroKeralaSuv}
-          alt="SUV driving along misty green tea estate roads in Munnar, Kerala at sunrise"
+          src={heroDlightFleet}
+          alt=""
+          aria-hidden="true"
           style={{ y: bgY, scale: bgScale }}
-          initial={{ scale: 1.09, opacity: 0.7 }}
-          animate={{ scale: 1.03, opacity: 1 }}
-          transition={{ duration: 1.1, ease: LUXURY_EASE }}
-          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30 sm:opacity-40 will-change-transform"
         />
 
-        {/* Editorial dark contrast scrims */}
+        {/* Layer 0b: Multi-tiered directional & radial dark luxury scrims */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal-950/92 via-charcoal-950/68 to-charcoal-950/30"
+          className="absolute inset-0 bg-gradient-to-r from-charcoal-950/92 via-charcoal-950/58 to-charcoal-950/28"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-charcoal-950 via-charcoal-950/60 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(220,38,38,0.16),_transparent_58%)]"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-charcoal-950/75 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-charcoal-950 via-charcoal-950/75 to-transparent"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-34 lg:px-8 lg:pt-32 lg:pb-48">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: LUXURY_EASE }}
-            >
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-red" />
+        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-22 sm:px-6 sm:pt-16 sm:pb-26 lg:px-8 lg:pt-20 lg:pb-34">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Editorial Copy & CTAs */}
+            <div className="lg:col-span-5">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: LUXURY_EASE }}
+              >
+                <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-charcoal-900/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-red" />
+                  </span>
+                  Kerala Travel &amp; Vehicle Rentals
                 </span>
-                Kerala Travel &amp; Vehicle Rentals
-              </span>
-            </motion.div>
+              </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: LUXURY_EASE }}
-              className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]"
-            >
-              Your Journey, <span className="text-red-500">Our Responsibility.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-charcoal-200 sm:text-lg"
-            >
-              Travel comfortably, explore freely and make every journey memorable with Dlight Travel
-              Mates.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28, ease: LUXURY_EASE }}
-              className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
-            >
-              <Link
-                to="/vehicles"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/35 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark"
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: LUXURY_EASE }}
+                className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
               >
-                <span>Explore Our Vehicles</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/booking"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-charcoal-900"
-              >
-                <span>Book Your Journey</span>
-              </Link>
-            </motion.div>
+                Your Journey,{' '}
+                <span className="block bg-gradient-to-r from-red-400 via-brand-red to-red-500 bg-clip-text text-transparent">
+                  Our Responsibility.
+                </span>
+              </motion.h1>
 
-            {/* Clean factual trust indicators */}
+              <motion.p
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
+                className="mt-5 max-w-lg text-base leading-relaxed text-charcoal-200 sm:text-lg"
+              >
+                Travel comfortably, explore freely and make every journey memorable with Dlight
+                Travel Mates.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.28, ease: LUXURY_EASE }}
+                className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+              >
+                <Link
+                  to="/vehicles"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark"
+                >
+                  <span>Explore Our Vehicles</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/booking"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-charcoal-900"
+                >
+                  <span>Book Your Journey</span>
+                </Link>
+              </motion.div>
+
+              {/* Clean factual trust indicators */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.38 }}
+                className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-white/10 pt-5 text-xs font-medium text-charcoal-200"
+              >
+                {HERO_HIGHLIGHTS.map((item) => (
+                  <div key={item} className="flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-red-400" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Layer 1 & 2: Main 4K Fleet Image in Layered Editorial Overlay */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.38 }}
-              className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-charcoal-200"
+              initial={{ opacity: 0, y: 22, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.14, ease: LUXURY_EASE }}
+              className="relative lg:col-span-7"
             >
-              {HERO_HIGHLIGHTS.map((item) => (
-                <div key={item} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-red-400" />
-                  <span>{item}</span>
+              {/* Soft backlit glow */}
+              <div
+                className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-brand-red/20 via-amber-500/10 to-white/10 opacity-75 blur-2xl"
+                aria-hidden="true"
+              />
+
+              {/* Subtle offset frosted depth plate */}
+              <div
+                className="pointer-events-none absolute -right-2 -top-2 bottom-2 left-2 hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm sm:block"
+                aria-hidden="true"
+              />
+
+              {/* Main unobstructed 4K fleet showcase frame */}
+              <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-charcoal-950 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+                <div className="aspect-[16/9] w-full overflow-hidden">
+                  <img
+                    src={heroDlightFleet}
+                    alt="Dlight Travel Mates 5-vehicle flagship fleet lineup featuring Force Urbania and Force Travellers in Kerala"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
                 </div>
-              ))}
+              </div>
+
+              {/* Floating top-right glass badge */}
+              <div className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/20 bg-charcoal-950/90 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl backdrop-blur-xl sm:inline-flex">
+                <ShieldCheck className="h-3.5 w-3.5 text-red-400" />
+                <span>Chauffeur-Driven AC Coaches &middot; Kerala</span>
+              </div>
+
+              {/* Floating bottom-left layered glass caption card */}
+              <div className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-charcoal-950/90 px-4 py-2.5 shadow-2xl backdrop-blur-xl sm:mx-6">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 rounded-full bg-brand-red" />
+                  <span className="font-display text-xs font-bold tracking-wide text-white sm:text-sm">
+                    Dlight Travel Mates Fleet
+                  </span>
+                </div>
+                <span className="text-[11px] font-medium text-charcoal-200 sm:text-xs">
+                  Force Urbania &bull; 17 / 19 / 26-Seater Travellers
+                </span>
+              </div>
             </motion.div>
           </div>
         </div>
       </div>
 
       {/* Overlapping Glass-Framed Quick Booking Enquiry Panel */}
-      <div className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 sm:-mt-16 sm:px-6 lg:-mt-26 lg:px-8">
+      <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:-mt-20 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: LUXURY_EASE }}
-          className="rounded-3xl border border-white/20 bg-white/95 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl ring-1 ring-charcoal-200/80 sm:p-6 lg:p-8"
+          className="rounded-3xl border border-white/25 bg-white/[0.97] p-5 shadow-[0_28px_70px_-14px_rgba(0,0,0,0.65)] backdrop-blur-xl ring-1 ring-charcoal-200/80 sm:p-6 lg:p-8"
         >
           <div className="mb-5 flex flex-col justify-between gap-2 border-b border-charcoal-100 pb-4 sm:flex-row sm:items-center">
             <div>
@@ -307,7 +371,7 @@ export default function Hero() {
             </div>
 
             {/* Vehicle Type */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-3">
               <label
                 htmlFor="hero-vehicle-type"
                 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
@@ -330,13 +394,13 @@ export default function Hero() {
             </div>
 
             {/* Passengers */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-1">
               <label
                 htmlFor="hero-passengers"
                 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-charcoal-700"
               >
                 <Users className="h-3.5 w-3.5 text-charcoal-500" />
-                <span>Passengers</span>
+                <span>Seats</span>
               </label>
               <input
                 id="hero-passengers"
@@ -346,7 +410,7 @@ export default function Hero() {
                 placeholder="4"
                 value={quickForm.passengers}
                 onChange={(e) => handleChange('passengers', e.target.value)}
-                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3.5 py-2.5 text-sm text-charcoal-900 transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
+                className="w-full rounded-xl border border-charcoal-200 bg-charcoal-50/70 px-3 py-2.5 text-sm text-charcoal-900 transition focus:border-brand-red focus:bg-white focus:ring-2 focus:ring-brand-red/15 focus:outline-none"
               />
             </div>
 
