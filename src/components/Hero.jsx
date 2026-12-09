@@ -106,10 +106,10 @@ export default function Hero() {
 
   return (
     <section className="relative pb-14 lg:pb-24">
-      {/* Full-width Cinematic Layered Hero */}
+      {/* Full-width Dark Obsidian Layered Hero (First Section Only) */}
       <div
         ref={heroVisualRef}
-        className="relative isolate overflow-hidden"
+        className="relative isolate overflow-hidden bg-charcoal-950"
       >
         {/* Layer 0: Full-bleed 4K background at clean low opacity */}
         <motion.img
@@ -117,24 +117,24 @@ export default function Hero() {
           alt=""
           aria-hidden="true"
           style={{ y: bgY, scale: bgScale }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 sm:opacity-25 will-change-transform"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30 sm:opacity-40 will-change-transform"
         />
 
-        {/* Layer 0b: Luminous Light Frosted Pearl Scrims */}
+        {/* Layer 0b: Multi-tiered directional & radial dark scrims */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#f8f9fc]/95 via-[#f8f9fc]/78 to-[#f8f9fc]/45"
+          className="absolute inset-0 bg-gradient-to-r from-charcoal-950/92 via-charcoal-950/58 to-charcoal-950/28"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(220,38,38,0.08),_transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(220,38,38,0.16),_transparent_58%)]"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#f8f9fc]/80 to-transparent"
+          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-charcoal-950/75 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#f8f9fc] via-[#f8f9fc]/80 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-charcoal-950 via-charcoal-950/75 to-transparent"
           aria-hidden="true"
         />
 
@@ -147,7 +147,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: LUXURY_EASE }}
               >
-                <span className="glass-panel inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-charcoal-800">
+                <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-charcoal-900/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-red" />
@@ -160,10 +160,10 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: LUXURY_EASE }}
-                className="mt-6 font-display text-4xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
+                className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
               >
                 Your Journey,{' '}
-                <span className="block bg-gradient-to-r from-brand-red via-red-600 to-rose-600 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-red-400 via-brand-red to-red-500 bg-clip-text text-transparent">
                   Our Responsibility.
                 </span>
               </motion.h1>
@@ -172,7 +172,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
-                className="mt-5 max-w-lg text-base leading-relaxed text-charcoal-600 sm:text-lg"
+                className="mt-5 max-w-lg text-base leading-relaxed text-charcoal-200 sm:text-lg"
               >
                 Travel comfortably, explore freely and make every journey memorable with Dlight
                 Travel Mates.
@@ -186,14 +186,14 @@ export default function Hero() {
               >
                 <Link
                   to="/vehicles"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark"
                 >
                   <span>Explore Our Vehicles</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/booking"
-                  className="glass-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-charcoal-900"
                 >
                   <span>Book Your Journey</span>
                 </Link>
@@ -204,18 +204,18 @@ export default function Hero() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.38 }}
-                className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-charcoal-200/70 pt-5 text-xs font-medium text-charcoal-700"
+                className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-white/10 pt-5 text-xs font-medium text-charcoal-200"
               >
                 {HERO_HIGHLIGHTS.map((item) => (
                   <div key={item} className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-brand-red" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-red-400" />
                     <span>{item}</span>
                   </div>
                 ))}
               </motion.div>
             </div>
 
-            {/* Layer 1 & 2: Main 4K Fleet Image in Light Glass Layered Overlay */}
+            {/* Layer 1 & 2: Main 4K Fleet Image in Dark Glass Layered Overlay */}
             <motion.div
               initial={{ opacity: 0, y: 22, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -224,18 +224,18 @@ export default function Hero() {
             >
               {/* Soft backlit glow */}
               <div
-                className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-brand-red/15 via-amber-400/15 to-sky-300/20 opacity-80 blur-2xl"
+                className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-brand-red/20 via-amber-500/10 to-white/10 opacity-75 blur-2xl"
                 aria-hidden="true"
               />
 
-              {/* Subtle offset frosted glass plate */}
+              {/* Subtle offset frosted depth plate */}
               <div
-                className="pointer-events-none absolute -right-2 -top-2 bottom-2 left-2 hidden rounded-3xl border border-white/85 bg-white/45 backdrop-blur-md sm:block"
+                className="pointer-events-none absolute -right-2 -top-2 bottom-2 left-2 hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-sm sm:block"
                 aria-hidden="true"
               />
 
               {/* Main unobstructed 4K fleet showcase frame */}
-              <div className="group relative overflow-hidden rounded-3xl border-2 border-white/90 bg-white shadow-[0_26px_70px_-14px_rgba(15,23,42,0.22)]">
+              <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-charcoal-950 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
                 <div className="aspect-[16/9] w-full overflow-hidden">
                   <img
                     src={heroFleetSrc}
@@ -246,20 +246,20 @@ export default function Hero() {
               </div>
 
               {/* Floating top-right glass badge */}
-              <div className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/90 bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-charcoal-900 shadow-lg shadow-charcoal-950/10 backdrop-blur-xl sm:inline-flex">
-                <ShieldCheck className="h-3.5 w-3.5 text-brand-red" />
+              <div className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/20 bg-charcoal-950/90 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl backdrop-blur-xl sm:inline-flex">
+                <ShieldCheck className="h-3.5 w-3.5 text-red-400" />
                 <span>Chauffeur-Driven AC Coaches &middot; Kerala</span>
               </div>
 
               {/* Floating bottom-left layered glass caption card */}
-              <div className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/90 bg-white/85 px-4 py-2.5 shadow-xl shadow-charcoal-950/10 backdrop-blur-xl sm:mx-6">
+              <div className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-charcoal-950/90 px-4 py-2.5 shadow-2xl backdrop-blur-xl sm:mx-6">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-brand-red" />
-                  <span className="font-display text-xs font-bold tracking-wide text-charcoal-900 sm:text-sm">
+                  <span className="font-display text-xs font-bold tracking-wide text-white sm:text-sm">
                     {siteSettings.heroBadgeTitle}
                   </span>
                 </div>
-                <span className="text-[11px] font-medium text-charcoal-600 sm:text-xs">
+                <span className="text-[11px] font-medium text-charcoal-200 sm:text-xs">
                   {siteSettings.heroBadgeSubtitle}
                 </span>
               </div>
