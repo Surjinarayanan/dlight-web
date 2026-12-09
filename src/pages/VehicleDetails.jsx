@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Expand,
   Fuel,
-  Info,
   MessageCircle,
   Settings2,
   ShieldCheck,
@@ -231,15 +230,6 @@ export default function VehicleDetails() {
                       ))}
                     </div>
                   )}
-                </div>
-
-                {/* Availability Disclaimer */}
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/85 p-3.5 text-xs text-amber-900">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-                  <p>
-                    Representative fleet guide only. Please submit an enquiry to confirm specific
-                    model availability for your Kerala travel dates.
-                  </p>
                 </div>
 
                 {/* CTAs */}

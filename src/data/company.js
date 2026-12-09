@@ -58,9 +58,12 @@ export const COMPANY_INFO = {
   ],
 
   socialLinks: [
-    { name: 'Instagram', url: 'https://instagram.com', label: 'Dlight Travel Mates on Instagram' },
-    { name: 'Facebook', url: 'https://facebook.com', label: 'Dlight Travel Mates on Facebook' },
-    { name: 'YouTube', url: 'https://youtube.com', label: 'Dlight Travel Mates on YouTube' },
+    {
+      name: 'Instagram',
+      handle: '@_d_light__travelmates_',
+      url: 'https://www.instagram.com/_d_light__travelmates_?evlk=MzU4djZweGJuaGgx',
+      label: 'Dlight Travel Mates on Instagram (@_d_light__travelmates_)',
+    },
   ],
 };
 

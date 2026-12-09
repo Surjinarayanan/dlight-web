@@ -33,7 +33,7 @@ export default function Footer() {
               God&apos;s Own Country.
             </p>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               {COMPANY_INFO.socialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -42,9 +42,10 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className="glass-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-xl text-charcoal-600 hover:border-brand-red hover:bg-brand-red hover:text-white"
+                  className="glass-btn-secondary inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold text-charcoal-700 hover:border-brand-red hover:bg-brand-red hover:text-white"
                 >
                   <SocialIcon name={social.name} className="h-4 w-4" />
+                  <span>{social.name}</span>
                 </a>
               ))}
               <a

@@ -365,7 +365,7 @@ export default function Contact() {
                         className="glass-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold hover:border-brand-red hover:text-brand-red"
                       >
                         <SocialIcon name={social.name} className="h-4 w-4" />
-                        <span>{social.name}</span>
+                        <span>{social.handle ? `${social.name} (${social.handle})` : social.name}</span>
                       </a>
                     ))}
                   </div>

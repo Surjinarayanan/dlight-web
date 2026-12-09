@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Info, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import VehicleCard from '../components/VehicleCard';
 import { LUXURY_EASE } from '../utils/motion';
@@ -71,16 +71,6 @@ export default function Vehicles() {
       {/* Main Content */}
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Disclaimer Banner */}
-          <div className="glass-panel mb-8 flex items-start gap-3 rounded-2xl p-4 text-xs text-charcoal-700 sm:items-center sm:text-sm">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-red sm:mt-0" />
-            <p>
-              <strong className="text-charcoal-900">Enquiry-Based Fleet Guide:</strong> Photos shown are representative views.
-              Exact vehicle availability for your requested Kerala travel dates is confirmed upon
-              enquiry.
-            </p>
-          </div>
-
           {/* Animated Category Filter Bar */}
           <div
             className="glass-panel mb-10 inline-flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5"
