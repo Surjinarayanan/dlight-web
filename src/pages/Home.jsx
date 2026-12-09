@@ -245,8 +245,9 @@ export default function Home() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFleetTab(tab.id)}
-                  className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${active ? 'text-white' : 'text-charcoal-700 hover:bg-white/70 hover:text-charcoal-950'
-                    }`}
+                  className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+                    active ? 'text-white' : 'text-charcoal-700 hover:bg-white/70 hover:text-charcoal-950'
+                  }`}
                 >
                   {active && (
                     <motion.span
