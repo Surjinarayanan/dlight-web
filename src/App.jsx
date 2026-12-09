@@ -137,18 +137,18 @@ export default function App() {
         <ScrollToTop />
         <Toaster position="top-right" richColors closeButton />
 
-        <div className="relative flex min-h-screen flex-col bg-[#f8f9fc] text-charcoal-900">
-          {/* Sitewide Fixed Light Pastel Atmospheric Glass Canvas */}
+        <div className="relative flex min-h-screen flex-col bg-[#e9eef5] text-charcoal-900">
+          {/* Sitewide Soft Multi-Tonal Light Atmospheric Canvas */}
           <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-            <div className="absolute -left-24 -top-24 h-[520px] w-[520px] rounded-full bg-red-200/45 blur-[130px]" />
-            <div className="absolute right-[-8%] top-[10%] h-[480px] w-[480px] rounded-full bg-amber-200/45 blur-[140px]" />
-            <div className="absolute left-[14%] top-[44%] h-[540px] w-[540px] rounded-full bg-sky-200/45 blur-[150px]" />
-            <div className="absolute -bottom-28 right-[10%] h-[500px] w-[500px] rounded-full bg-rose-200/40 blur-[140px]" />
+            <div className="absolute -left-24 -top-20 h-[540px] w-[540px] rounded-full bg-rose-300/30 blur-[130px]" />
+            <div className="absolute right-[-6%] top-[12%] h-[500px] w-[500px] rounded-full bg-amber-200/40 blur-[130px]" />
+            <div className="absolute left-[10%] top-[44%] h-[560px] w-[560px] rounded-full bg-sky-300/35 blur-[140px]" />
+            <div className="absolute -bottom-24 right-[8%] h-[520px] w-[520px] rounded-full bg-emerald-200/35 blur-[135px]" />
             <div
-              className="absolute inset-0 opacity-[0.35]"
+              className="absolute inset-0 opacity-[0.45]"
               style={{
-                backgroundImage: 'radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px)',
-                backgroundSize: '28px 28px',
+                backgroundImage: 'radial-gradient(rgba(30,41,59,0.065) 1px, transparent 1px)',
+                backgroundSize: '26px 26px',
               }}
             />
           </div>

@@ -68,7 +68,7 @@ export default function About() {
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#f8f9fc] via-[#f8f9fc]/75 to-[#f8f9fc]/45"
+          className="absolute inset-0 bg-gradient-to-t from-[#e9eef5] via-[#e9eef5]/78 to-[#e9eef5]/50"
           aria-hidden="true"
         />
 

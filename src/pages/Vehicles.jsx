@@ -46,7 +46,7 @@ export default function Vehicles() {
       />
 
       {/* Page Header */}
-      <section className="border-b border-charcoal-200/60 bg-white/45 py-14 backdrop-blur-xl sm:py-18">
+      <section className="surface-band-sky border-b border-slate-200/80 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -95,7 +95,7 @@ export default function Vehicles() {
                   {isSelected && (
                     <motion.span
                       layoutId="vehicles-filter-pill"
-                      className="absolute inset-0 rounded-xl bg-charcoal-900 shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-brand-red shadow-sm shadow-red-600/20"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}

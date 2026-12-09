@@ -88,7 +88,7 @@ export default function LocationMapSection() {
   return (
     <section
       id="location-map"
-      className="border-t border-charcoal-200/50 bg-white/25 py-16 sm:py-24"
+      className="surface-band-mint border-t border-slate-200/80 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
@@ -194,7 +194,7 @@ export default function LocationMapSection() {
                 href={COMPANY_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-charcoal-900 px-4 py-3 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-red"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-4 py-3 text-xs font-semibold text-white shadow-sm shadow-red-600/20 transition hover:bg-brand-red-dark"
               >
                 <Navigation className="h-4 w-4" />
                 <span>Get Directions</span>

@@ -7,8 +7,10 @@ import {
   ArrowUpRight,
   BadgeIndianRupee,
   Briefcase,
+  CheckCircle2,
   Clock,
   Headphones,
+  Phone,
   ShieldCheck,
   Snowflake,
   UserCheck,
@@ -90,20 +92,42 @@ export default function Home() {
       <Hero />
 
       {/* B. About Introduction */}
-      <section className="py-16 sm:py-24">
+      <section className="surface-band-warm border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-6">
-              <div className="glass-card relative overflow-hidden rounded-3xl">
-                <ParallaxImage
-                  src={resolveMediaPath(siteSettings.homeAboutImage)}
-                  alt={siteSettings.homeAboutAlt}
-                  className="aspect-[16/10] w-full"
-                  range={22}
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-charcoal-950/75 to-transparent" />
-                <div className="absolute bottom-4 left-4 rounded-xl border border-white/20 bg-charcoal-950/75 px-4 py-2.5 text-xs font-medium text-white backdrop-blur-md">
-                  Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
+              <div className="glass-card-strong overflow-hidden rounded-3xl p-4 sm:p-5">
+                <div className="relative overflow-hidden rounded-2xl">
+                  <ParallaxImage
+                    src={resolveMediaPath(siteSettings.homeAboutImage)}
+                    alt={siteSettings.homeAboutAlt}
+                    className="aspect-[16/10] w-full"
+                    range={22}
+                  />
+                  <div className="absolute bottom-3 left-3 rounded-xl border border-white/85 bg-white/92 px-3.5 py-2 text-xs font-semibold text-charcoal-900 shadow-sm backdrop-blur-md">
+                    Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
+                  </div>
+                </div>
+
+                {/* Compact Readiness Strip inside Photo Card */}
+                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                    <span className="font-semibold text-charcoal-800">All-Kerala Permits</span>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
+                    <span className="font-semibold text-charcoal-800">Sanitised AC Cabins</span>
+                  </div>
+                  <a
+                    href={COMPANY_INFO.phoneHref}
+                    className="flex items-center gap-2 rounded-xl border border-red-200/80 bg-brand-red-light/70 px-3 py-2.5 text-xs transition hover:bg-brand-red hover:text-white group"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-brand-red group-hover:text-white" />
+                    <span className="font-bold text-charcoal-900 tabular-nums group-hover:text-white">
+                      {COMPANY_INFO.phoneDisplay}
+                    </span>
+                  </a>
                 </div>
               </div>
             </EditorialReveal>
@@ -113,26 +137,26 @@ export default function Home() {
                 align="left"
                 eyebrow="About Dlight Travel Mates"
                 title="Travel Beyond Expectations"
-                description="Dlight Travel Mates is a dedicated traveller and vehicle rental service based in Kerala, designed for families, corporate visitors, wedding celebrations, and explorers who value comfort and reliability on the road."
+                description="Dlight Travel Mates is a dedicated traveller and vehicle rental service stationed in Kaduthuruthy, Kerala—built for families, NRI visits, corporate groups, wedding parties, and highland explorers."
               />
 
               <p className="mt-4 text-sm leading-relaxed text-charcoal-600 sm:text-base">
-                Whether you need a comfortable Toyota Innova for Munnar and Wayanad ghats, a Force
-                Urbania or 17/19/26-seater Force Traveller for group tours, or a Mahindra Thar Roxx
-                for a grand bridal entrance, every ride is paired with dependable coordination.
+                Whether you need a Toyota Innova for Munnar and Wayanad ghats, a Force Urbania or
+                17/19/26-seater Force Traveller for group tours, or a Mahindra Thar Roxx for a grand
+                bridal entrance, every ride is paired with seasoned local coordination.
               </p>
 
-              {/* Dispatch Hub & Fleet Highlights */}
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* Dispatch Hub, Fleet & Coverage Highlights */}
+              <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {COMPANY_INFO.metrics.map((metric) => (
                   <div
                     key={metric.id}
-                    className="glass-card rounded-2xl p-5"
+                    className="glass-card rounded-2xl p-4 sm:p-5"
                   >
-                    <p className="font-display text-2xl font-extrabold text-charcoal-900 sm:text-3xl">
+                    <p className="font-display text-xl font-extrabold text-charcoal-900 sm:text-2xl">
                       {metric.value}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-charcoal-800">
+                    <p className="mt-1 text-xs font-bold text-charcoal-800 sm:text-sm">
                       {metric.label}
                     </p>
                     <p className="mt-0.5 text-[11px] font-medium text-charcoal-500">
@@ -140,15 +164,45 @@ export default function Home() {
                     </p>
                   </div>
                 ))}
+
+                <div className="glass-card rounded-2xl p-4 sm:p-5">
+                  <p className="font-display text-xl font-extrabold text-charcoal-900 sm:text-2xl">
+                    24/7 Airport
+                  </p>
+                  <p className="mt-1 text-xs font-bold text-charcoal-800 sm:text-sm">
+                    COK, Kottayam &amp; Ernakulam Pickups
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-medium text-charcoal-500">
+                    Punctual flight &amp; train meetups
+                  </p>
+                </div>
+
+                <div className="glass-card rounded-2xl p-4 sm:p-5">
+                  <p className="font-display text-xl font-extrabold text-charcoal-900 sm:text-2xl">
+                    Clear Quotes
+                  </p>
+                  <p className="mt-1 text-xs font-bold text-charcoal-800 sm:text-sm">
+                    Email &amp; WhatsApp Coordination
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-medium text-charcoal-500">
+                    Zero advance payment on enquiry
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/about"
-                  className="glass-btn-secondary group inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-red hover:bg-brand-red hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-red-600/20 transition hover:bg-brand-red-dark"
                 >
-                  <span>Know More</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span>Know More About Us</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/vehicles"
+                  className="glass-btn-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
+                >
+                  <span>Browse Full Fleet</span>
                 </Link>
               </div>
             </EditorialReveal>
@@ -157,7 +211,7 @@ export default function Home() {
       </section>
 
       {/* C. Featured Vehicles Interactive Showroom */}
-      <section className="border-t border-charcoal-200/50 py-16 sm:py-24">
+      <section className="border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionTitle
@@ -191,14 +245,13 @@ export default function Home() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFleetTab(tab.id)}
-                  className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-                    active ? 'text-white' : 'text-charcoal-700 hover:bg-white/70 hover:text-charcoal-950'
-                  }`}
+                  className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${active ? 'text-white' : 'text-charcoal-700 hover:bg-white/70 hover:text-charcoal-950'
+                    }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="home-fleet-pill"
-                      className="absolute inset-0 rounded-xl bg-charcoal-900 shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-brand-red shadow-sm shadow-red-600/20"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
@@ -257,7 +310,7 @@ export default function Home() {
                   {featuredBridalVehicle.fullDescription}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-charcoal-200/70 bg-white/60 p-4 text-xs text-charcoal-700 backdrop-blur-md sm:grid-cols-3">
+                <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/90 bg-slate-100/80 p-4 text-xs text-charcoal-700 sm:grid-cols-3">
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 shrink-0 text-brand-red" />
                     <dd className="font-semibold text-charcoal-900">{featuredBridalVehicle.seats}</dd>
@@ -299,8 +352,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* E. Why Choose Dlight? */}
-      <section className="border-t border-charcoal-200/50 bg-white/25 py-16 sm:py-24">
+      {/* D. Why Choose Dlight? */}
+      <section className="surface-band-sky border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Why Choose Dlight"
@@ -308,7 +361,7 @@ export default function Home() {
             description="Every detail of our service is designed to make road travel across Kerala relaxed and predictable."
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CHOOSE_ITEMS.map((item, index) => {
               const Icon = WHY_ICONS[item.iconName] || ShieldCheck;
               return (
@@ -336,8 +389,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* F. Travel Gallery Preview */}
-      <section className="border-t border-charcoal-200/50 py-16 sm:py-24">
+      {/* E. Travel Gallery Preview */}
+      <section className="border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionTitle

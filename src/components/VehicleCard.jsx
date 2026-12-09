@@ -36,7 +36,7 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
           aria-hidden="true"
         />
         <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-2">
-          <span className="rounded-full border border-white/25 bg-charcoal-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+          <span className="rounded-full border border-white/80 bg-white/92 px-3 py-1 text-xs font-bold text-charcoal-900 shadow-sm backdrop-blur-md">
             {vehicle.category}
           </span>
         </div>
@@ -63,7 +63,7 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
         </p>
 
         {/* Specs Grid */}
-        <dl className="mt-5 grid grid-cols-1 gap-2.5 rounded-xl border border-charcoal-200/60 bg-white/55 p-3.5 text-xs text-charcoal-700 backdrop-blur-md">
+        <dl className="mt-5 grid grid-cols-1 gap-2.5 rounded-xl border border-slate-200/90 bg-slate-100/75 p-3.5 text-xs text-charcoal-700">
           <div className="flex items-center gap-2.5">
             <Users className="h-4 w-4 shrink-0 text-brand-red" />
             <dt className="sr-only">Passenger capacity</dt>
