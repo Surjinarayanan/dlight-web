@@ -1,0 +1,184 @@
+import { useLocation, useSearchParams } from 'react-router-dom';
+import {
+  CheckCircle2,
+  Clock,
+  Info,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react';
+import SEO from '../components/SEO';
+import BookingForm from '../components/BookingForm';
+import { COMPANY_INFO } from '../data/company';
+import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsapp';
+
+export default function Booking() {
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+
+  const prefill = location.state?.prefill || {
+    vehicleCategory: searchParams.get('category') || undefined,
+    preferredVehicle: searchParams.get('vehicle') || undefined,
+  };
+
+  const whatsappUrl = buildWhatsAppUrl(
+    formatGeneralWhatsAppMessage(
+      'Hello Dlight Travel Mates, I would like to request availability and a travel quotation.'
+    )
+  );
+
+  return (
+    <>
+      <SEO
+        title="Booking Enquiry"
+        description="Submit a vehicle rental booking enquiry to Dlight Travel Mates for Kerala road trips, Tempo Travellers, SUVs, sedans, luxury cars, and bridal vehicles."
+      />
+
+      {/* Page Header */}
+      <section className="bg-charcoal-950 py-14 text-white sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-red-400">
+            <span className="h-0.5 w-6 bg-brand-red" />
+            Trip Enquiry
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+            Request Your Vehicle Enquiry
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-300 sm:text-base">
+            Share your itinerary, travel dates, and preferred vehicle category. Our coordinator will
+            verify availability and get back to you promptly.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-charcoal-50 py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Main Form */}
+            <div className="lg:col-span-8">
+              <BookingForm prefill={prefill} />
+            </div>
+
+            {/* Sidebar Guidance */}
+            <aside className="space-y-6 lg:col-span-4">
+              {/* Process Steps */}
+              <div className="rounded-2xl border border-charcoal-200 bg-white p-6 shadow-sm">
+                <h2 className="font-display text-lg font-bold text-charcoal-900">
+                  How Booking Enquiries Work
+                </h2>
+                <ol className="mt-5 space-y-4 text-sm">
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red text-xs font-bold text-white">
+                      1
+                    </span>
+                    <div>
+                      <p className="font-semibold text-charcoal-900">Submit Your Itinerary</p>
+                      <p className="mt-0.5 text-xs text-charcoal-600">
+                        Enter pickup, destination, travel dates, passenger count, and vehicle choice.
+                      </p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-900 text-xs font-bold text-white">
+                      2
+                    </span>
+                    <div>
+                      <p className="font-semibold text-charcoal-900">
+                        Availability &amp; Tariff Check
+                      </p>
+                      <p className="mt-0.5 text-xs text-charcoal-600">
+                        Our team checks actual vehicle availability for your dates and shares a
+                        clear quotation.
+                      </p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-900 text-xs font-bold text-white">
+                      3
+                    </span>
+                    <div>
+                      <p className="font-semibold text-charcoal-900">Confirm &amp; Travel</p>
+                      <p className="mt-0.5 text-xs text-charcoal-600">
+                        Once you approve the quote directly with our desk, your driver and vehicle
+                        are assigned.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              {/* Direct WhatsApp Card */}
+              <div className="rounded-2xl bg-charcoal-900 p-6 text-white shadow-sm">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400">
+                  <MessageCircle className="h-4 w-4" />
+                  Fastest Response
+                </span>
+                <h3 className="mt-2 font-display text-xl font-bold">
+                  Prefer WhatsApp Enquiry?
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-charcoal-300 sm:text-sm">
+                  Message our coordination desk directly on WhatsApp for quick quotations or urgent
+                  pickup questions.
+                </p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              {/* Contact Info & Disclaimer */}
+              <div className="rounded-2xl border border-charcoal-200 bg-white p-6 shadow-sm">
+                <h3 className="font-display text-base font-bold text-charcoal-900">
+                  Booking Desk Contact
+                </h3>
+                <div className="mt-4 space-y-3 text-sm text-charcoal-700">
+                  <div className="flex items-start gap-2.5">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                    <div>
+                      <a
+                        href={COMPANY_INFO.phoneHref}
+                        className="font-semibold text-charcoal-900 hover:underline"
+                      >
+                        {COMPANY_INFO.phoneDisplay}
+                      </a>
+                      <p className="text-xs text-charcoal-500">Phone placeholder</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                    <p className="text-xs leading-relaxed text-charcoal-600">
+                      {COMPANY_INFO.businessHours}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-charcoal-50 p-3.5 text-xs text-charcoal-600">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-charcoal-500" />
+                  <p>
+                    No online payment is collected on this form. Enquiries are reviewed manually to
+                    confirm accurate availability.
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center gap-2 text-xs font-medium text-charcoal-600">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  <span>Clean vehicles · Experienced Kerala drivers</span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 text-xs font-medium text-charcoal-600">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <span>All-Kerala pickup &amp; drop coverage</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
