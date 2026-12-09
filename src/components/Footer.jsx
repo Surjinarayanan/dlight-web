@@ -21,13 +21,13 @@ export default function Footer() {
   const whatsappUrl = buildWhatsAppUrl(formatGeneralWhatsAppMessage());
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-charcoal-950/60 text-charcoal-200 backdrop-blur-2xl">
+    <footer className="relative z-10 border-t border-white/80 bg-white/65 text-charcoal-700 backdrop-blur-2xl">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <BrandLogo variant="dark" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-charcoal-300">
+            <BrandLogo variant="light" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-charcoal-600">
               Dlight Travel Mates is a Kerala-based traveller and vehicle rental company committed to
               comfortable road journeys, punctual pickups, and dependable chauffeur-driven rides across
               God&apos;s Own Country.
@@ -42,7 +42,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-charcoal-300 transition hover:border-brand-red hover:bg-brand-red hover:text-white"
+                  className="glass-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-xl text-charcoal-600 hover:border-brand-red hover:bg-brand-red hover:text-white"
                 >
                   <SocialIcon name={social.name} className="h-4 w-4" />
                 </a>
@@ -52,7 +52,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Message Dlight Travel Mates on WhatsApp"
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-600/15 px-3.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp</span>
@@ -62,7 +62,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-charcoal-900">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -70,7 +70,7 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-charcoal-300 transition hover:text-white"
+                    className="text-charcoal-600 transition hover:text-brand-red"
                   >
                     {link.label}
                   </Link>
@@ -81,7 +81,7 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-charcoal-900">
               Our Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -89,7 +89,7 @@ export default function Footer() {
                 <li key={service.id}>
                   <Link
                     to={`/vehicles?category=${encodeURIComponent(service.categoryFilter)}`}
-                    className="text-charcoal-300 transition hover:text-white"
+                    className="text-charcoal-600 transition hover:text-brand-red"
                   >
                     {service.title}
                   </Link>
@@ -100,17 +100,17 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-charcoal-900">
               Contact Info
             </h3>
-            <ul className="mt-4 space-y-3.5 text-sm text-charcoal-300">
+            <ul className="mt-4 space-y-3.5 text-sm text-charcoal-600">
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
                 <div>
-                  <a href={COMPANY_INFO.phoneHref} className="font-medium text-white hover:underline">
+                  <a href={COMPANY_INFO.phoneHref} className="font-semibold text-charcoal-900 hover:underline">
                     {COMPANY_INFO.phoneDisplay}
                   </a>
-                  <p className="text-xs text-charcoal-400">Phone number placeholder</p>
+                  <p className="text-xs text-charcoal-500">Phone number placeholder</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -118,11 +118,11 @@ export default function Footer() {
                 <div>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="break-all font-medium text-white hover:underline"
+                    className="break-all font-semibold text-charcoal-900 hover:underline"
                   >
                     {COMPANY_INFO.email}
                   </a>
-                  <p className="text-xs text-charcoal-400">Email placeholder</p>
+                  <p className="text-xs text-charcoal-500">Email placeholder</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -135,7 +135,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-charcoal-400 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-charcoal-200/70 pt-8 text-xs text-charcoal-500 sm:flex-row sm:items-center">
           <p>
             &copy; {CURRENT_YEAR} {COMPANY_INFO.name}. All rights reserved.
           </p>

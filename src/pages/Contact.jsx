@@ -62,16 +62,16 @@ export default function Contact() {
       />
 
       {/* Header */}
-      <section className="border-b border-white/10 bg-white/[0.02] py-14 text-white backdrop-blur-md sm:py-18">
+      <section className="border-b border-charcoal-200/60 bg-white/45 py-14 backdrop-blur-xl sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-red-400">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
             <span className="h-0.5 w-6 bg-brand-red" />
             Get in Touch
           </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
             Contact Dlight Travel Mates
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-300 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
             Questions about routes, vehicle capacities, bridal car arrangements, or group bookings?
             Reach our Kerala travel desk via message, phone, or WhatsApp.
           </p>
@@ -84,21 +84,21 @@ export default function Contact() {
             {/* Contact Form */}
             <div className="lg:col-span-7">
               <div className="glass-card-strong rounded-2xl p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-white">
+                <h2 className="font-display text-2xl font-bold text-charcoal-900">
                   Send Us a Message
                 </h2>
-                <p className="mt-1.5 text-sm text-charcoal-300">
+                <p className="mt-1.5 text-sm text-charcoal-600">
                   Fill out the form below and our team will reply shortly.
                 </p>
 
                 {sentInfo && (
-                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-4 text-sm text-emerald-200">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                     <div>
-                      <p className="font-bold text-white">
+                      <p className="font-bold">
                         Message Received ({sentInfo.referenceId})
                       </p>
-                      <p className="mt-0.5 text-xs text-emerald-200">
+                      <p className="mt-0.5 text-xs text-emerald-800">
                         Thank you, {sentInfo.payload.name}. We have recorded your message. For
                         immediate assistance, you can also chat with us directly on WhatsApp.
                       </p>
@@ -111,9 +111,9 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-1.5 block text-sm font-semibold text-charcoal-200"
+                        className="mb-1.5 block text-sm font-semibold text-charcoal-800"
                       >
-                        Name <span className="text-red-400">*</span>
+                        Name <span className="text-brand-red">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -126,7 +126,7 @@ export default function Contact() {
                         className="glass-input w-full rounded-xl px-4 py-3 text-sm"
                       />
                       {errors.name && (
-                        <p className="mt-1.5 text-xs font-medium text-red-400">
+                        <p className="mt-1.5 text-xs font-medium text-brand-red">
                           {errors.name.message}
                         </p>
                       )}
@@ -135,9 +135,9 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-phone"
-                        className="mb-1.5 block text-sm font-semibold text-charcoal-200"
+                        className="mb-1.5 block text-sm font-semibold text-charcoal-800"
                       >
-                        Phone <span className="text-red-400">*</span>
+                        Phone <span className="text-brand-red">*</span>
                       </label>
                       <input
                         id="contact-phone"
@@ -156,7 +156,7 @@ export default function Contact() {
                         className="glass-input w-full rounded-xl px-4 py-3 text-sm"
                       />
                       {errors.phone && (
-                        <p className="mt-1.5 text-xs font-medium text-red-400">
+                        <p className="mt-1.5 text-xs font-medium text-brand-red">
                           {errors.phone.message}
                         </p>
                       )}
@@ -167,9 +167,9 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="mb-1.5 block text-sm font-semibold text-charcoal-200"
+                        className="mb-1.5 block text-sm font-semibold text-charcoal-800"
                       >
-                        Email <span className="text-red-400">*</span>
+                        Email <span className="text-brand-red">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -185,7 +185,7 @@ export default function Contact() {
                         className="glass-input w-full rounded-xl px-4 py-3 text-sm"
                       />
                       {errors.email && (
-                        <p className="mt-1.5 text-xs font-medium text-red-400">
+                        <p className="mt-1.5 text-xs font-medium text-brand-red">
                           {errors.email.message}
                         </p>
                       )}
@@ -194,9 +194,9 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="contact-subject"
-                        className="mb-1.5 block text-sm font-semibold text-charcoal-200"
+                        className="mb-1.5 block text-sm font-semibold text-charcoal-800"
                       >
-                        Subject <span className="text-red-400">*</span>
+                        Subject <span className="text-brand-red">*</span>
                       </label>
                       <input
                         id="contact-subject"
@@ -208,7 +208,7 @@ export default function Contact() {
                         className="glass-input w-full rounded-xl px-4 py-3 text-sm"
                       />
                       {errors.subject && (
-                        <p className="mt-1.5 text-xs font-medium text-red-400">
+                        <p className="mt-1.5 text-xs font-medium text-brand-red">
                           {errors.subject.message}
                         </p>
                       )}
@@ -218,9 +218,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="mb-1.5 block text-sm font-semibold text-charcoal-200"
+                      className="mb-1.5 block text-sm font-semibold text-charcoal-800"
                     >
-                      Message <span className="text-red-400">*</span>
+                      Message <span className="text-brand-red">*</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -233,7 +233,7 @@ export default function Contact() {
                       className="glass-input w-full rounded-xl px-4 py-3 text-sm"
                     />
                     {errors.message && (
-                      <p className="mt-1.5 text-xs font-medium text-red-400">
+                      <p className="mt-1.5 text-xs font-medium text-brand-red">
                         {errors.message.message}
                       </p>
                     )}
@@ -275,24 +275,24 @@ export default function Contact() {
             {/* Contact Details & Map Placeholder */}
             <div className="space-y-6 lg:col-span-5">
               <div className="glass-card rounded-2xl p-6 sm:p-8">
-                <h2 className="font-display text-xl font-bold text-white">
+                <h2 className="font-display text-xl font-bold text-charcoal-900">
                   Direct Contact Details
                 </h2>
-                <p className="mt-1 text-xs text-charcoal-400">
+                <p className="mt-1 text-xs text-charcoal-500">
                   Replace the placeholder entries below with verified company coordinates in{' '}
-                  <code className="text-charcoal-200">src/data/company.js</code>.
+                  <code className="text-charcoal-800">src/data/company.js</code>.
                 </p>
 
                 <dl className="mt-6 space-y-5 text-sm">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-brand-red/15 text-red-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-red-light text-brand-red">
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
                         Phone Number
                       </dt>
-                      <dd className="mt-0.5 font-semibold text-white">
+                      <dd className="mt-0.5 font-semibold text-charcoal-900">
                         <a href={COMPANY_INFO.phoneHref} className="hover:underline">
                           {COMPANY_INFO.phoneDisplay}
                         </a>
@@ -302,14 +302,14 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-brand-red/15 text-red-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-red-light text-brand-red">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
                         Email Address
                       </dt>
-                      <dd className="mt-0.5 break-all font-semibold text-white">
+                      <dd className="mt-0.5 break-all font-semibold text-charcoal-900">
                         <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline">
                           {COMPANY_INFO.email}
                         </a>
@@ -319,35 +319,35 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-brand-red/15 text-red-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-red-light text-brand-red">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
                         Office Address
                       </dt>
-                      <dd className="mt-0.5 leading-relaxed text-charcoal-200">
+                      <dd className="mt-0.5 leading-relaxed text-charcoal-700">
                         {COMPANY_INFO.address}
                       </dd>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-brand-red/15 text-red-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-red-light text-brand-red">
                       <Clock className="h-5 w-5" />
                     </div>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
                         Business Hours
                       </dt>
-                      <dd className="mt-0.5 text-charcoal-200">{COMPANY_INFO.businessHours}</dd>
+                      <dd className="mt-0.5 text-charcoal-700">{COMPANY_INFO.businessHours}</dd>
                     </div>
                   </div>
                 </dl>
 
                 {/* Social Links */}
-                <div className="mt-6 border-t border-white/10 pt-5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-charcoal-400">
+                <div className="mt-6 border-t border-charcoal-200/70 pt-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-charcoal-500">
                     Connect With Us
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2.5">
@@ -357,7 +357,7 @@ export default function Contact() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold hover:border-brand-red/60"
+                        className="glass-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold hover:border-brand-red hover:text-brand-red"
                       >
                         <SocialIcon name={social.name} className="h-4 w-4" />
                         <span>{social.name}</span>
@@ -369,23 +369,23 @@ export default function Contact() {
 
               {/* Google Maps Location Placeholder */}
               <div className="glass-card-strong overflow-hidden rounded-2xl">
-                <div className="relative flex flex-col items-center justify-center px-6 py-12 text-center text-white">
+                <div className="relative flex flex-col items-center justify-center px-6 py-12 text-center">
                   <div
-                    className="pointer-events-none absolute inset-0 opacity-15"
+                    className="pointer-events-none absolute inset-0 opacity-25"
                     style={{
                       backgroundImage:
-                        'radial-gradient(#ffffff 1px, transparent 1px)',
+                        'radial-gradient(rgba(15,23,42,0.18) 1px, transparent 1px)',
                       backgroundSize: '20px 20px',
                     }}
                     aria-hidden="true"
                   />
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-red text-white shadow-lg shadow-red-950/40">
+                  <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-red text-white shadow-lg shadow-red-600/20">
                     <MapPin className="h-6 w-6" />
                   </div>
-                  <h3 className="relative mt-4 font-display text-lg font-bold">
+                  <h3 className="relative mt-4 font-display text-lg font-bold text-charcoal-900">
                     Google Maps Location Placeholder
                   </h3>
-                  <p className="relative mt-1 max-w-xs text-xs text-charcoal-300">
+                  <p className="relative mt-1 max-w-xs text-xs text-charcoal-600">
                     Embed your official Google Maps pin for Dlight Travel Mates ({COMPANY_INFO.mapsQuery}) here.
                   </p>
                   <a

@@ -22,7 +22,7 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
       {/* Vehicle Photograph */}
       <Link
         to={`/vehicles/${vehicle.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden bg-charcoal-900/60"
+        className="relative block aspect-[16/10] overflow-hidden bg-charcoal-100"
         aria-label={`View specifications for ${vehicle.name}`}
       >
         <img
@@ -32,11 +32,11 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal-950/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal-950/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           aria-hidden="true"
         />
         <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-2">
-          <span className="rounded-full border border-white/15 bg-charcoal-950/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+          <span className="rounded-full border border-white/25 bg-charcoal-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
             {vehicle.category}
           </span>
         </div>
@@ -48,40 +48,40 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
           <div>
             <Link
               to={`/vehicles/${vehicle.slug}`}
-              className="font-display text-lg font-bold text-white transition-colors hover:text-red-400 sm:text-xl"
+              className="font-display text-lg font-bold text-charcoal-900 transition-colors hover:text-brand-red sm:text-xl"
             >
               {vehicle.name}
             </Link>
-            <p className="mt-0.5 text-xs font-medium text-charcoal-400">
+            <p className="mt-0.5 text-xs font-medium text-charcoal-500">
               {vehicle.sampleModelHint}
             </p>
           </div>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-charcoal-300 line-clamp-2">
+        <p className="mt-3 text-sm leading-relaxed text-charcoal-600 line-clamp-2">
           {vehicle.shortDescription}
         </p>
 
         {/* Specs Grid */}
-        <dl className="mt-5 grid grid-cols-1 gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-xs text-charcoal-200 backdrop-blur-md">
+        <dl className="mt-5 grid grid-cols-1 gap-2.5 rounded-xl border border-charcoal-200/60 bg-white/55 p-3.5 text-xs text-charcoal-700 backdrop-blur-md">
           <div className="flex items-center gap-2.5">
-            <Users className="h-4 w-4 shrink-0 text-red-400" />
+            <Users className="h-4 w-4 shrink-0 text-brand-red" />
             <dt className="sr-only">Passenger capacity</dt>
             <dd className="font-medium">{vehicle.seats}</dd>
           </div>
           <div className="flex items-center gap-2.5">
-            <Briefcase className="h-4 w-4 shrink-0 text-red-400" />
+            <Briefcase className="h-4 w-4 shrink-0 text-brand-red" />
             <dt className="sr-only">Luggage capacity</dt>
             <dd className="font-medium">{vehicle.luggage}</dd>
           </div>
           <div className="flex items-center gap-2.5">
-            <Snowflake className="h-4 w-4 shrink-0 text-red-400" />
+            <Snowflake className="h-4 w-4 shrink-0 text-brand-red" />
             <dt className="sr-only">Air conditioning</dt>
             <dd className="font-medium">{vehicle.ac}</dd>
           </div>
           {showTransmission && vehicle.transmission && (
             <div className="flex items-center gap-2.5">
-              <Settings2 className="h-4 w-4 shrink-0 text-red-400" />
+              <Settings2 className="h-4 w-4 shrink-0 text-brand-red" />
               <dt className="sr-only">Transmission</dt>
               <dd className="font-medium">{vehicle.transmission}</dd>
             </div>
@@ -106,7 +106,7 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
                 preferredVehicle: vehicle.name,
               },
             }}
-            className="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-red px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-950/35 transition-all duration-200 hover:bg-brand-red-dark"
+            className="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-red px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-red-dark"
           >
             Enquire Now
           </Link>

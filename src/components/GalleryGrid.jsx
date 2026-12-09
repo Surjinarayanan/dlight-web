@@ -57,7 +57,7 @@ export default function GalleryGrid({ items, columnsClassName }) {
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.2), ease: LUXURY_EASE }}
             onClick={() => setLightboxState({ index, direction: 1 })}
-            className="glass-card group relative aspect-[16/10] w-full overflow-hidden rounded-2xl text-left focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 focus:ring-offset-charcoal-950"
+            className="glass-card group relative aspect-[16/10] w-full overflow-hidden rounded-2xl text-left focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2"
             aria-label={`Open photo: ${item.title}`}
           >
             <img
@@ -68,7 +68,7 @@ export default function GalleryGrid({ items, columnsClassName }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/25 to-transparent opacity-85 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
 
-            <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-charcoal-950/70 text-white opacity-90 shadow-md backdrop-blur-md transition-all duration-300 sm:scale-75 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100">
+            <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal-900 opacity-90 shadow-md backdrop-blur-md transition-all duration-300 sm:scale-75 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100">
               <Expand className="h-4 w-4" />
             </div>
 
@@ -110,10 +110,10 @@ export default function GalleryGrid({ items, columnsClassName }) {
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.28, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-card-strong relative flex w-full max-w-5xl flex-col overflow-hidden rounded-3xl"
+              className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-charcoal-900/95 shadow-2xl ring-1 ring-white/20 backdrop-blur-2xl"
             >
               {/* Top Bar */}
-              <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-3.5 sm:px-6">
+              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5 sm:px-6">
                 <div className="flex items-center gap-3">
                   <span className="rounded-md bg-brand-red px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                     {currentItem.category}

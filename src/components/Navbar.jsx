@@ -39,12 +39,12 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/15 bg-charcoal-950/75 shadow-2xl shadow-black/50 backdrop-blur-2xl'
-          : 'border-b border-white/10 bg-charcoal-950/45 backdrop-blur-xl'
+          ? 'border-b border-white/80 bg-white/75 shadow-sm shadow-charcoal-950/5 backdrop-blur-2xl'
+          : 'border-b border-white/60 bg-white/55 backdrop-blur-xl'
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <BrandLogo variant="dark" />
+        <BrandLogo variant="light" />
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
@@ -56,8 +56,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'font-semibold text-white'
-                    : 'text-charcoal-300 hover:bg-white/[0.08] hover:text-white'
+                    ? 'font-semibold text-charcoal-950'
+                    : 'text-charcoal-600 hover:bg-white/70 hover:text-charcoal-950'
                 }`
               }
             >
@@ -67,7 +67,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-x-3 -bottom-0.5 h-[2.5px] rounded-full bg-brand-red shadow-[0_0_12px_rgba(220,38,38,0.8)]"
+                      className="absolute inset-x-3 -bottom-0.5 h-[2.5px] rounded-full bg-brand-red"
                       transition={{ type: 'spring', stiffness: 450, damping: 34 }}
                     />
                   )}
@@ -84,13 +84,13 @@ export default function Navbar() {
             className="glass-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold"
             title="Call Dlight Travel Mates (Placeholder)"
           >
-            <Phone className="h-3.5 w-3.5 text-red-400" />
+            <Phone className="h-3.5 w-3.5 text-brand-red" />
             <span className="tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
           </a>
 
           <Link
             to="/booking"
-            className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark active:translate-y-0"
+            className="group inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-red-900/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark hover:shadow-md active:translate-y-0"
           >
             <span>Book Now</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -125,7 +125,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: LUXURY_EASE }}
-            className="overflow-hidden border-t border-white/10 bg-charcoal-950/88 backdrop-blur-2xl lg:hidden"
+            className="overflow-hidden border-t border-charcoal-200/70 bg-white/90 backdrop-blur-2xl lg:hidden"
           >
             <nav
               className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
@@ -144,8 +144,8 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       `flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition ${
                         isActive
-                          ? 'border border-red-400/25 bg-brand-red/20 font-semibold text-white'
-                          : 'text-charcoal-200 hover:bg-white/[0.08] hover:text-white'
+                          ? 'bg-brand-red-light font-semibold text-brand-red'
+                          : 'text-charcoal-800 hover:bg-white'
                       }`
                     }
                   >
@@ -155,19 +155,19 @@ export default function Navbar() {
                 </motion.div>
               ))}
 
-              <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
+              <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-charcoal-200/70 pt-4">
                 <a
                   href={COMPANY_INFO.phoneHref}
                   className="glass-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-semibold"
                 >
-                  <Phone className="h-4 w-4 text-red-400" />
+                  <Phone className="h-4 w-4 text-brand-red" />
                   <span>Call Us</span>
                 </a>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600/90 px-3 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/40"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-3 text-sm font-semibold text-white shadow-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>WhatsApp</span>

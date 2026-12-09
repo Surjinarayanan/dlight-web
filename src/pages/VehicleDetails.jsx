@@ -38,15 +38,15 @@ export default function VehicleDetails() {
       <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
         <SEO title="Vehicle Not Found" />
         <div className="glass-card-strong rounded-3xl p-8 sm:p-12">
-          <h1 className="font-display text-3xl font-bold text-white">
+          <h1 className="font-display text-3xl font-bold text-charcoal-900">
             Vehicle Not Found
           </h1>
-          <p className="mt-3 text-charcoal-300">
+          <p className="mt-3 text-charcoal-600">
             The requested vehicle could not be found in our catalog.
           </p>
           <Link
             to="/vehicles"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-red-950/40"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Our Vehicles</span>
@@ -84,16 +84,16 @@ export default function VehicleDetails() {
       <div className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="mb-6 flex items-center gap-2 text-sm text-charcoal-400">
+          <div className="mb-6 flex items-center gap-2 text-sm text-charcoal-600">
             <Link
               to="/vehicles"
-              className="inline-flex items-center gap-1.5 font-medium text-charcoal-300 hover:text-red-400"
+              className="inline-flex items-center gap-1.5 font-medium text-charcoal-700 hover:text-brand-red"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>All Vehicles</span>
             </Link>
             <span>/</span>
-            <span className="font-semibold text-white">{vehicle.name}</span>
+            <span className="font-semibold text-charcoal-900">{vehicle.name}</span>
           </div>
 
           {/* Main Grid */}
@@ -106,7 +106,7 @@ export default function VehicleDetails() {
               className="lg:col-span-7"
             >
               <div className="glass-card overflow-hidden rounded-3xl">
-                <div className="group relative aspect-[16/10] bg-charcoal-900/60">
+                <div className="group relative aspect-[16/10] bg-charcoal-100">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activePhoto.src}
@@ -120,7 +120,7 @@ export default function VehicleDetails() {
                     />
                   </AnimatePresence>
 
-                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-charcoal-950/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-charcoal-950/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
                     {vehicle.category}
                   </span>
 
@@ -136,7 +136,7 @@ export default function VehicleDetails() {
                 </div>
 
                 {activePhoto.caption && (
-                  <div className="border-t border-white/10 bg-white/[0.03] px-5 py-3 text-xs font-medium text-charcoal-300">
+                  <div className="border-t border-charcoal-200/60 bg-white/50 px-5 py-3 text-xs font-medium text-charcoal-600">
                     {activePhoto.caption}
                   </div>
                 )}
@@ -151,8 +151,8 @@ export default function VehicleDetails() {
                       onClick={() => setPhotoSelection({ slug, index: idx })}
                       className={`overflow-hidden rounded-xl border-2 transition-all duration-200 ${
                         idx === activePhotoIndex
-                          ? 'scale-[1.02] border-brand-red shadow-lg shadow-red-950/40'
-                          : 'border-white/10 opacity-70 hover:border-white/30 hover:opacity-100'
+                          ? 'scale-[1.02] border-brand-red shadow-md'
+                          : 'border-white/70 opacity-75 hover:opacity-100'
                       }`}
                     >
                       <img
@@ -174,17 +174,17 @@ export default function VehicleDetails() {
               className="lg:sticky lg:top-24 lg:col-span-5"
             >
               <div className="glass-card-strong rounded-3xl p-6 sm:p-8">
-                <span className="inline-block rounded-md border border-red-400/25 bg-brand-red/15 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-red-400">
+                <span className="inline-block rounded-md bg-brand-red-light px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
                   Vehicle Specifications
                 </span>
-                <h1 className="mt-3 font-display text-2xl font-extrabold text-white sm:text-3xl">
+                <h1 className="mt-3 font-display text-2xl font-extrabold text-charcoal-900 sm:text-3xl">
                   {vehicle.name}
                 </h1>
-                <p className="mt-1 text-sm font-medium text-charcoal-300">
+                <p className="mt-1 text-sm font-medium text-charcoal-500">
                   {vehicle.sampleModelHint}
                 </p>
 
-                <p className="mt-5 text-sm leading-relaxed text-charcoal-200 sm:text-base">
+                <p className="mt-5 text-sm leading-relaxed text-charcoal-700 sm:text-base">
                   {vehicle.fullDescription}
                 </p>
 
@@ -195,13 +195,13 @@ export default function VehicleDetails() {
                     return (
                       <div
                         key={spec.label}
-                        className="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md"
+                        className="rounded-xl border border-charcoal-200/60 bg-white/55 p-3.5 backdrop-blur-md"
                       >
-                        <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-charcoal-400">
-                          <Icon className="h-3.5 w-3.5 text-red-400" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-charcoal-500">
+                          <Icon className="h-3.5 w-3.5 text-brand-red" />
                           <span>{spec.label}</span>
                         </dt>
-                        <dd className="mt-1 text-sm font-bold text-white">
+                        <dd className="mt-1 text-sm font-bold text-charcoal-900">
                           {spec.value}
                         </dd>
                       </div>
@@ -210,11 +210,11 @@ export default function VehicleDetails() {
                 </dl>
 
                 {/* Passenger Information */}
-                <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
-                  <h2 className="font-display text-sm font-bold text-white">
+                <div className="mt-6 rounded-2xl border border-charcoal-200/60 bg-white/55 p-4 backdrop-blur-md">
+                  <h2 className="font-display text-sm font-bold text-charcoal-900">
                     Passenger &amp; Comfort Guidance
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-charcoal-300 sm:text-sm">
+                  <p className="mt-1.5 text-xs leading-relaxed text-charcoal-600 sm:text-sm">
                     {vehicle.passengerNotes}
                   </p>
 
@@ -223,9 +223,9 @@ export default function VehicleDetails() {
                       {vehicle.idealFor.map((tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-charcoal-200"
+                          className="inline-flex items-center gap-1 rounded-lg border border-charcoal-200/70 bg-white/80 px-2.5 py-1 text-xs font-medium text-charcoal-700"
                         >
-                          <CheckCircle2 className="h-3 w-3 text-red-400" />
+                          <CheckCircle2 className="h-3 w-3 text-brand-red" />
                           <span>{tag}</span>
                         </span>
                       ))}
@@ -234,8 +234,8 @@ export default function VehicleDetails() {
                 </div>
 
                 {/* Availability Disclaimer */}
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-400/25 bg-amber-500/10 p-3.5 text-xs text-amber-200">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/85 p-3.5 text-xs text-amber-900">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                   <p>
                     Representative fleet guide only. Please submit an enquiry to confirm specific
                     model availability for your Kerala travel dates.
@@ -252,7 +252,7 @@ export default function VehicleDetails() {
                         preferredVehicle: vehicle.name,
                       },
                     }}
-                    className="inline-flex w-full items-center justify-center rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition hover:-translate-y-0.5 hover:bg-brand-red-dark"
+                    className="inline-flex w-full items-center justify-center rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-red-dark"
                   >
                     Enquire to Book This Vehicle
                   </Link>
@@ -260,7 +260,7 @@ export default function VehicleDetails() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-600/90 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-emerald-600"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-emerald-700"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Quick Enquiry via WhatsApp</span>
@@ -271,14 +271,14 @@ export default function VehicleDetails() {
           </div>
 
           {/* Related Vehicles */}
-          <div className="mt-16 border-t border-white/10 pt-14">
+          <div className="mt-16 border-t border-charcoal-200/60 pt-14">
             <div className="mb-8 flex items-center justify-between">
-              <h2 className="font-display text-2xl font-bold text-white">
+              <h2 className="font-display text-2xl font-bold text-charcoal-900">
                 Explore Other Fleet Options
               </h2>
               <Link
                 to="/vehicles"
-                className="text-sm font-semibold text-red-400 hover:underline"
+                className="text-sm font-semibold text-brand-red hover:underline"
               >
                 View All &rarr;
               </Link>
@@ -307,13 +307,13 @@ export default function VehicleDetails() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="glass-card-strong relative w-full max-w-5xl overflow-hidden rounded-2xl"
+              className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-charcoal-900/95 ring-1 ring-white/20 backdrop-blur-2xl"
             >
               <button
                 type="button"
                 onClick={() => setZoomOpen(false)}
                 aria-label="Close expanded photo"
-                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-charcoal-950/75 text-white backdrop-blur-md hover:bg-brand-red"
+                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal-900/80 text-white hover:bg-brand-red"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -323,7 +323,7 @@ export default function VehicleDetails() {
                 className="max-h-[82vh] w-full bg-black object-contain"
               />
               {activePhoto.caption && (
-                <p className="border-t border-white/10 bg-white/[0.04] px-5 py-3 text-sm text-charcoal-200">
+                <p className="border-t border-white/10 bg-charcoal-900 px-5 py-3 text-sm text-charcoal-200">
                   {activePhoto.caption}
                 </p>
               )}
