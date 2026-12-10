@@ -1,9 +1,14 @@
 import { COMPANY_INFO } from '../data/company.js';
+import {
+  buildMailtoUrl,
+  formatBookingEmailText,
+  formatContactEmailText,
+} from './whatsapp.js';
 
 /**
- * Booking & Contact Email Delivery Service
- * Dispatches validated booking and contact enquiries directly to the configured
- * Dlight Travel Mates inbox via Web3Forms (if configured) or FormSubmit AJAX.
+ * Booking & Contact Delivery Service
+ * Dispatches enquiries via Formspree or Web3Forms when configured; otherwise builds
+ * structured handover payloads with pre-filled WhatsApp & mailto links without erroring.
  */
 
 function createEnquiryId(prefix = 'DLT') {
@@ -11,55 +16,68 @@ function createEnquiryId(prefix = 'DLT') {
   return `${prefix}-${randomDigits}`;
 }
 
+export function hasAutomatedEmailEndpoint() {
+  return Boolean(COMPANY_INFO.formspreeEndpoint || COMPANY_INFO.web3formsAccessKey);
+}
+
 async function dispatchEmailNotification({ subject, replyTo, fields, botField }) {
-  // Drop automated bot submissions silently when the hidden honeypot field is filled
   if (botField) {
     return { deliveryMethod: 'filtered' };
   }
 
-  const useWeb3Forms = Boolean(COMPANY_INFO.web3formsAccessKey);
-  const endpoint = useWeb3Forms
-    ? 'https://api.web3forms.com/submit'
-    : COMPANY_INFO.formSubmitEndpoint;
+  if (COMPANY_INFO.formspreeEndpoint) {
+    const response = await fetch(COMPANY_INFO.formspreeEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _replyto: replyTo || undefined,
+        ...fields,
+      }),
+    });
 
-  const body = useWeb3Forms
-    ? {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const firstErr = Array.isArray(result.errors) ? result.errors[0]?.message : null;
+      throw new Error(
+        firstErr || result.error || 'Unable to reach Formspree right now. Please try WhatsApp.'
+      );
+    }
+
+    return { deliveryMethod: 'formspree' };
+  }
+
+  if (COMPANY_INFO.web3formsAccessKey) {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
         access_key: COMPANY_INFO.web3formsAccessKey,
         subject,
         from_name: `${COMPANY_INFO.name} Website`,
         replyto: replyTo || undefined,
         ...fields,
-      }
-    : {
-        _subject: subject,
-        _replyto: replyTo || undefined,
-        _template: 'table',
-        _captcha: 'false',
-        _honey: '',
-        ...fields,
-      };
+      }),
+    });
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success !== true) {
+      throw new Error(
+        result.message || 'Unable to send email notification right now. Please try WhatsApp.'
+      );
+    }
 
-  const result = await response.json().catch(() => ({}));
-  const isSuccess = response.ok && (result.success === true || result.success === 'true');
-
-  if (!isSuccess) {
-    throw new Error(
-      result.message || 'Unable to send email notification right now. Please try WhatsApp.'
-    );
+    return { deliveryMethod: 'web3forms' };
   }
 
-  return {
-    deliveryMethod: useWeb3Forms ? 'web3forms' : 'formsubmit',
-  };
+  // No automated form endpoint configured: prepare handover cleanly with zero network errors
+  return { deliveryMethod: 'handover' };
 }
 
 export async function submitBookingEnquiry(formData) {
@@ -68,9 +86,10 @@ export async function submitBookingEnquiry(formData) {
 
   const { _honey: botField, ...cleanPayload } = formData;
   const routeLabel = `${cleanPayload.pickupLocation || '-'} to ${cleanPayload.destination || '-'}`;
+  const subject = `New Booking Enquiry [${referenceId}] — ${cleanPayload.fullName} (${routeLabel})`;
 
   const delivery = await dispatchEmailNotification({
-    subject: `New Booking Enquiry [${referenceId}] — ${cleanPayload.fullName} (${routeLabel})`,
+    subject,
     replyTo: cleanPayload.email,
     botField,
     fields: {
@@ -92,12 +111,17 @@ export async function submitBookingEnquiry(formData) {
     },
   });
 
+  const isAutomated =
+    delivery.deliveryMethod === 'formspree' || delivery.deliveryMethod === 'web3forms';
+  const mailtoUrl = buildMailtoUrl(subject, formatBookingEmailText(cleanPayload, referenceId));
+
   return {
-    status: 'enquiry_emailed',
+    status: isAutomated ? 'enquiry_emailed' : 'enquiry_prepared',
     referenceId,
     submittedAt,
     recipientEmail: COMPANY_INFO.email,
     deliveryMethod: delivery.deliveryMethod,
+    mailtoUrl,
     payload: cleanPayload,
   };
 }
@@ -107,9 +131,10 @@ export async function submitContactEnquiry(formData) {
   const submittedAt = new Date().toISOString();
 
   const { _honey: botField, ...cleanPayload } = formData;
+  const subject = `New Website Contact [${referenceId}] — ${cleanPayload.subject || cleanPayload.name}`;
 
   const delivery = await dispatchEmailNotification({
-    subject: `New Website Contact [${referenceId}] — ${cleanPayload.subject || cleanPayload.name}`,
+    subject,
     replyTo: cleanPayload.email,
     botField,
     fields: {
@@ -122,12 +147,17 @@ export async function submitContactEnquiry(formData) {
     },
   });
 
+  const isAutomated =
+    delivery.deliveryMethod === 'formspree' || delivery.deliveryMethod === 'web3forms';
+  const mailtoUrl = buildMailtoUrl(subject, formatContactEmailText(cleanPayload, referenceId));
+
   return {
-    status: 'message_emailed',
+    status: isAutomated ? 'message_emailed' : 'message_prepared',
     referenceId,
     submittedAt,
     recipientEmail: COMPANY_INFO.email,
     deliveryMethod: delivery.deliveryMethod,
+    mailtoUrl,
     payload: cleanPayload,
   };
 }

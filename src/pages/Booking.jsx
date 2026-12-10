@@ -119,8 +119,11 @@ export default function Booking() {
                   Prefer WhatsApp Enquiry?
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-charcoal-600 sm:text-sm">
-                  Message our coordination desk directly on WhatsApp for quick quotations or urgent
-                  pickup questions.
+                  Message our coordination desk directly on WhatsApp (
+                  <span className="font-semibold tabular-nums text-charcoal-800">
+                    {COMPANY_INFO.whatsappDisplay}
+                  </span>
+                  ) for quick quotations or urgent pickup questions.
                 </p>
                 <a
                   href={whatsappUrl}

@@ -18,7 +18,7 @@ export const COMPANY_INFO = {
     {
       display: '+91 97474 23152',
       href: 'tel:+919747423152',
-      label: 'Primary Booking Desk & WhatsApp',
+      label: 'Primary Booking & Call Desk',
     },
     {
       display: '+91 79944 12851',
@@ -26,10 +26,11 @@ export const COMPANY_INFO = {
       label: 'Alternate Dispatch Desk',
     },
   ],
-  whatsappNumber: '919747423152', // E.164 digits only (no + or spaces)
+  whatsappNumber: '918113989961', // E.164 digits only (no + or spaces)
+  whatsappDisplay: '+91 81139 89961',
   email: 'delighttravelmates@gmail.com',
-  // FormSubmit AJAX delivery target (supports optional masked endpoint or VITE_WEB3FORMS_ACCESS_KEY)
-  formSubmitEndpoint: 'https://formsubmit.co/ajax/delighttravelmates@gmail.com',
+  // Set a Formspree form URL (https://formspree.io/f/...) or Web3Forms key for silent background email
+  formspreeEndpoint: import.meta.env?.VITE_FORMSPREE_ENDPOINT || '',
   web3formsAccessKey: import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '',
   address: 'Mangattunirapu, Kaduthuruthy, Keralam 686604',
   shortLocation: 'Mangattunirapu, Kaduthuruthy',

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Info,
   Loader2,
+  Mail,
   MessageCircle,
   RotateCcw,
   Send,
@@ -13,9 +14,14 @@ import {
 import { toast } from 'sonner';
 import { COMPANY_INFO, KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { VEHICLES } from '../data/vehicles';
-import { submitBookingEnquiry } from '../utils/bookingService';
 import {
+  hasAutomatedEmailEndpoint,
+  submitBookingEnquiry,
+} from '../utils/bookingService';
+import {
+  buildMailtoUrl,
   buildWhatsAppUrl,
+  formatBookingEmailText,
   formatBookingWhatsAppMessage,
 } from '../utils/whatsapp';
 
@@ -94,24 +100,50 @@ export default function BookingForm({ prefill }) {
     setSubmitError(null);
     try {
       const result = await submitBookingEnquiry(data);
+      const isEmailed =
+        result.deliveryMethod === 'formspree' ||
+        result.deliveryMethod === 'web3forms';
       setSubmissionResult(result);
-      toast.success('Booking enquiry emailed to Dlight Travel Mates!', {
-        description: `Reference ${result.referenceId} sent to ${result.recipientEmail}. You can also forward it on WhatsApp.`,
-      });
+
+      if (isEmailed) {
+        toast.success('Booking enquiry emailed to Dlight Travel Mates!', {
+          description: `Reference ${result.referenceId} sent to ${result.recipientEmail}. You can also forward it on WhatsApp.`,
+        });
+      } else {
+        toast.success('Booking enquiry ready to send!', {
+          description: `Reference ${result.referenceId} prepared. Tap WhatsApp or Email below to send it to our team.`,
+        });
+      }
     } catch (err) {
       const fallbackWhatsApp = buildWhatsAppUrl(formatBookingWhatsAppMessage(data));
+      const fallbackEmail = buildMailtoUrl(
+        `Booking Enquiry — ${data.vehicleName || data.vehicleId || 'Kerala Trip'}`,
+        formatBookingEmailText(data)
+      );
       setSubmitError({
         message:
           err?.message || 'Unable to deliver email notification right now.',
         whatsappUrl: fallbackWhatsApp,
+        mailtoUrl: fallbackEmail,
       });
-      toast.error('Email delivery failed. Please send your details via WhatsApp below.');
+      toast.error(
+        'Automatic delivery failed. Please send your details via WhatsApp or Email below.'
+      );
     }
   };
 
   if (submissionResult) {
-    const { payload, referenceId, recipientEmail } = submissionResult;
+    const { payload, referenceId, recipientEmail, deliveryMethod, mailtoUrl } =
+      submissionResult;
+    const isEmailed =
+      deliveryMethod === 'formspree' || deliveryMethod === 'web3forms';
     const whatsappHref = buildWhatsAppUrl(formatBookingWhatsAppMessage(payload));
+    const emailHref =
+      mailtoUrl ||
+      buildMailtoUrl(
+        `Booking Enquiry (${referenceId}) — ${payload.vehicleName || 'Kerala Trip'}`,
+        formatBookingEmailText(payload, referenceId)
+      );
 
     return (
       <motion.div
@@ -129,11 +161,22 @@ export default function BookingForm({ prefill }) {
                 Enquiry Reference: {referenceId}
               </span>
               <h3 className="mt-1.5 font-display text-2xl font-bold text-charcoal-900">
-                Booking Enquiry Sent
+                {isEmailed ? 'Booking Enquiry Sent' : 'Booking Enquiry Ready'}
               </h3>
               <p className="mt-1 text-sm text-charcoal-600">
-                Thank you, {payload.fullName}. Your enquiry has been emailed to{' '}
-                <strong className="text-charcoal-900">{recipientEmail}</strong>.
+                {isEmailed ? (
+                  <>
+                    Thank you, {payload.fullName}. Your enquiry has been emailed to{' '}
+                    <strong className="text-charcoal-900">{recipientEmail}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Thank you, {payload.fullName}. Your trip details are formatted below — send them
+                    to <strong className="text-charcoal-900">{COMPANY_INFO.whatsappDisplay}</strong> on
+                    WhatsApp or email <strong className="text-charcoal-900">{recipientEmail}</strong>{' '}
+                    in one tap.
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -232,6 +275,14 @@ export default function BookingForm({ prefill }) {
           >
             <MessageCircle className="h-5 w-5" />
             <span>Send Booking Enquiry via WhatsApp</span>
+          </a>
+
+          <a
+            href={emailHref}
+            className="glass-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
+          >
+            <Mail className="h-4 w-4" />
+            <span>Send via Email</span>
           </a>
 
           <button
@@ -654,8 +705,8 @@ export default function BookingForm({ prefill }) {
             <div>
               <p className="font-bold">Could not send email automatically</p>
               <p className="mt-0.5 text-xs text-red-800">
-                {submitError.message} You can send this full itinerary immediately via WhatsApp or
-                call{' '}
+                {submitError.message} You can send this full itinerary immediately via WhatsApp,
+                Email, or call{' '}
                 <a href={COMPANY_INFO.phoneHref} className="font-semibold underline">
                   {COMPANY_INFO.phoneDisplay}
                 </a>
@@ -663,21 +714,34 @@ export default function BookingForm({ prefill }) {
               </p>
             </div>
           </div>
-          <a
-            href={submitError.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Send via WhatsApp</span>
-          </a>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <a
+              href={submitError.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Send via WhatsApp</span>
+            </a>
+            {submitError.mailtoUrl && (
+              <a
+                href={submitError.mailtoUrl}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-charcoal-200 bg-white px-4 py-2.5 text-xs font-semibold text-charcoal-800 shadow-sm transition hover:bg-charcoal-50"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Send via Email</span>
+              </a>
+            )}
+          </div>
         </div>
       )}
 
       <div className="flex flex-col justify-between gap-4 border-t border-charcoal-200/70 pt-6 sm:flex-row sm:items-center">
         <p className="text-xs text-charcoal-500">
-          Your enquiry is emailed directly to {COMPANY_INFO.email} — no instant payment required.
+          {hasAutomatedEmailEndpoint()
+            ? `Your enquiry is emailed directly to ${COMPANY_INFO.email} — no instant payment required.`
+            : `Prepares your full itinerary for instant WhatsApp or Email delivery to ${COMPANY_INFO.email} — no instant payment required.`}
         </p>
 
         <button

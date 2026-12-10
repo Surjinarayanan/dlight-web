@@ -16,8 +16,16 @@ import SEO from '../components/SEO';
 import { GoogleMapCard } from '../components/LocationMapSection';
 import { SocialIcon } from '../components/SocialIcons';
 import { COMPANY_INFO } from '../data/company';
-import { submitContactEnquiry } from '../utils/bookingService';
-import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsapp';
+import {
+  hasAutomatedEmailEndpoint,
+  submitContactEnquiry,
+} from '../utils/bookingService';
+import {
+  buildMailtoUrl,
+  buildWhatsAppUrl,
+  formatContactEmailText,
+  formatGeneralWhatsAppMessage,
+} from '../utils/whatsapp';
 
 export default function Contact() {
   const [sentInfo, setSentInfo] = useState(null);
@@ -44,14 +52,33 @@ export default function Contact() {
     setSentInfo(null);
     try {
       const response = await submitContactEnquiry(data);
+      const isEmailed =
+        response.deliveryMethod === 'formspree' ||
+        response.deliveryMethod === 'web3forms';
       setSentInfo(response);
-      toast.success('Message emailed to Dlight Travel Mates!');
+      if (isEmailed) {
+        toast.success('Message emailed to Dlight Travel Mates!');
+      } else {
+        toast.success('Message prepared — send via Email or WhatsApp below.');
+      }
       reset();
     } catch (err) {
-      setSubmitError(
-        err?.message || 'Could not send email right now. Please try WhatsApp or phone.'
+      const fallbackMailto = buildMailtoUrl(
+        data.subject || 'Travel Enquiry',
+        formatContactEmailText(data)
       );
-      toast.error('Could not send message right now. Please try WhatsApp or phone.');
+      const fallbackWhatsApp = buildWhatsAppUrl(
+        formatGeneralWhatsAppMessage(
+          `Hello Dlight Travel Mates, I have an enquiry from ${data.name || 'Website Visitor'} (${data.phone || 'No phone'}): ${data.subject ? `${data.subject} — ` : ''}${data.message || ''}`
+        )
+      );
+      setSubmitError({
+        message:
+          err?.message || 'Could not send email right now. Please try Email, WhatsApp, or phone.',
+        mailtoUrl: fallbackMailto,
+        whatsappUrl: fallbackWhatsApp,
+      });
+      toast.error('Automatic delivery failed. Please send via WhatsApp or Email below.');
     }
   };
 
@@ -93,37 +120,105 @@ export default function Contact() {
                   Send Us a Message
                 </h2>
                 <p className="mt-1.5 text-sm text-charcoal-600">
-                  Fill out the form below and our team will reply shortly.
+                  {hasAutomatedEmailEndpoint()
+                    ? 'Fill out the form below and our team will reply shortly.'
+                    : 'Fill out the form below to prepare your enquiry for instant Email or WhatsApp dispatch.'}
                 </p>
 
-                {sentInfo && (
-                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-                    <div>
-                      <p className="font-bold">
-                        Message Sent ({sentInfo.referenceId})
-                      </p>
-                      <p className="mt-0.5 text-xs text-emerald-800">
-                        Thank you, {sentInfo.payload.name}. Your message has been emailed to{' '}
-                        <strong>{sentInfo.recipientEmail}</strong>. For immediate assistance, you
-                        can also chat with us directly on WhatsApp.
-                      </p>
+                {sentInfo && (() => {
+                  const isEmailed =
+                    sentInfo.deliveryMethod === 'formspree' ||
+                    sentInfo.deliveryMethod === 'web3forms';
+                  const prefilledWhatsAppHref = buildWhatsAppUrl(
+                    formatGeneralWhatsAppMessage(
+                      `Hello Dlight Travel Mates (${sentInfo.referenceId}),\nName: ${sentInfo.payload.name}\nPhone: ${sentInfo.payload.phone}\nSubject: ${sentInfo.payload.subject}\nMessage: ${sentInfo.payload.message}`
+                    )
+                  );
+
+                  return (
+                    <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                        <div className="flex-1">
+                          <p className="font-bold">
+                            {isEmailed
+                              ? `Message Sent (${sentInfo.referenceId})`
+                              : `Message Ready to Send (${sentInfo.referenceId})`}
+                          </p>
+                          <p className="mt-0.5 text-xs text-emerald-800">
+                            {isEmailed ? (
+                              <>
+                                Thank you, {sentInfo.payload.name}. Your message has been emailed to{' '}
+                                <strong>{sentInfo.recipientEmail}</strong>. For immediate
+                                assistance, you can also chat with us directly on WhatsApp.
+                              </>
+                            ) : (
+                              <>
+                                Thank you, {sentInfo.payload.name}. Tap below to open your message
+                                in your email app to <strong>{sentInfo.recipientEmail}</strong> or
+                                send it directly via WhatsApp.
+                              </>
+                            )}
+                          </p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <a
+                              href={sentInfo.mailtoUrl}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-xs transition hover:bg-emerald-100/60"
+                            >
+                              <Mail className="h-3.5 w-3.5" />
+                              <span>Open in Email App</span>
+                            </a>
+                            <a
+                              href={prefilledWhatsAppHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" />
+                              <span>Send via WhatsApp</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {submitError && (
-                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
-                    <div>
-                      <p className="font-bold">Email delivery failed</p>
-                      <p className="mt-0.5 text-xs text-red-800">
-                        {submitError} Please reach us directly using WhatsApp or call{' '}
-                        <a href={COMPANY_INFO.phoneHref} className="font-semibold underline">
-                          {COMPANY_INFO.phoneDisplay}
-                        </a>
-                        .
-                      </p>
+                  <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                    <div className="flex items-start gap-3">
+                      <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
+                      <div className="flex-1">
+                        <p className="font-bold">Email delivery failed</p>
+                        <p className="mt-0.5 text-xs text-red-800">
+                          {submitError.message} Please reach us directly using WhatsApp, Email, or
+                          call{' '}
+                          <a href={COMPANY_INFO.phoneHref} className="font-semibold underline">
+                            {COMPANY_INFO.phoneDisplay}
+                          </a>
+                          .
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <a
+                            href={submitError.whatsappUrl || whatsappDirectHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            <span>Send via WhatsApp</span>
+                          </a>
+                          {submitError.mailtoUrl && (
+                            <a
+                              href={submitError.mailtoUrl}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-900 shadow-xs transition hover:bg-red-100/50"
+                            >
+                              <Mail className="h-3.5 w-3.5" />
+                              <span>Open in Email App</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}

@@ -59,6 +59,65 @@ export function formatVehicleWhatsAppMessage(vehicle) {
 }
 
 /**
+ * Generates a pre-filled mailto link targeting the company inbox.
+ */
+export function buildMailtoUrl(subject, body) {
+  return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Formats a booking enquiry payload into plain text suitable for an email body.
+ */
+export function formatBookingEmailText(booking, referenceId) {
+  const lines = [
+    `Booking Enquiry — ${COMPANY_INFO.name}`,
+    referenceId ? `Reference: ${referenceId}` : null,
+    '',
+    `Customer: ${booking.fullName || '-'}`,
+    `Mobile: ${booking.mobile || '-'}`,
+    `Email: ${booking.email || '-'}`,
+    '',
+    'Trip Details:',
+    `- Pickup: ${booking.pickupLocation || '-'}`,
+    `- Destination: ${booking.destination || '-'}`,
+    `- Trip Type: ${booking.tripType || '-'}`,
+    `- Pickup Date & Time: ${booking.pickupDate || '-'}${booking.pickupTime ? ` at ${booking.pickupTime}` : ''}`,
+    booking.returnDate ? `- Return Date: ${booking.returnDate}` : null,
+    `- Passengers: ${booking.passengers || '-'}`,
+    '',
+    'Vehicle Preference:',
+    `- Category: ${booking.vehicleCategory || '-'}`,
+    booking.preferredVehicle ? `- Preferred Vehicle: ${booking.preferredVehicle}` : null,
+    booking.additionalRequirements ? `- Requirements: ${booking.additionalRequirements}` : null,
+    booking.message ? `- Notes: ${booking.message}` : null,
+    '',
+    'Please share availability and quotation for this journey.',
+  ].filter((line) => line !== null);
+
+  return lines.join('\n');
+}
+
+/**
+ * Formats a contact enquiry payload into plain text suitable for an email body.
+ */
+export function formatContactEmailText(contact, referenceId) {
+  const lines = [
+    `Website Contact Message — ${COMPANY_INFO.name}`,
+    referenceId ? `Reference: ${referenceId}` : null,
+    '',
+    `Name: ${contact.name || '-'}`,
+    `Phone: ${contact.phone || '-'}`,
+    `Email: ${contact.email || '-'}`,
+    `Subject: ${contact.subject || '-'}`,
+    '',
+    'Message:',
+    contact.message || '-',
+  ].filter((line) => line !== null);
+
+  return lines.join('\n');
+}
+
+/**
  * Formats a general contact/quick message for WhatsApp.
  */
 export function formatGeneralWhatsAppMessage(customText) {
