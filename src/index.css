@@ -25,13 +25,13 @@
   html {
     font-family: var(--font-sans);
     color: var(--color-charcoal-900);
-    background-color: #edf1f7;
+    background-color: #f4f5f7;
     color-scheme: light;
     overflow-x: clip;
   }
 
   body {
-    background-color: #edf1f7;
+    background-color: #f4f5f7;
     color: var(--color-charcoal-900);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -82,15 +82,15 @@
   }
 
   .surface-band-warm {
-    background: linear-gradient(135deg, rgba(245, 243, 240, 0.28) 0%, rgba(241, 245, 249, 0.22) 100%);
+    background: linear-gradient(135deg, rgba(255, 252, 248, 0.22) 0%, rgba(248, 250, 252, 0.16) 100%);
   }
 
   .surface-band-sky {
-    background: linear-gradient(135deg, rgba(236, 242, 249, 0.28) 0%, rgba(244, 246, 250, 0.22) 100%);
+    background: linear-gradient(135deg, rgba(240, 247, 255, 0.22) 0%, rgba(248, 250, 252, 0.16) 100%);
   }
 
   .surface-band-mint {
-    background: linear-gradient(135deg, rgba(238, 244, 242, 0.26) 0%, rgba(241, 245, 249, 0.22) 100%);
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.20) 0%, rgba(248, 250, 252, 0.16) 100%);
   }
 
   .glass-input {

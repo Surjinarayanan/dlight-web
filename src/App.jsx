@@ -138,14 +138,14 @@ export default function App() {
         <ScrollToTop />
         <Toaster position="top-right" richColors closeButton />
 
-        <div className="relative flex min-h-screen flex-col bg-[#edf1f7] text-charcoal-900">
-          {/* Subtle Low-Opacity Grey & White Map Atmospheric Canvas */}
+        <div className="relative flex min-h-screen flex-col bg-[#f4f5f7] text-charcoal-900">
+          {/* Scrolling Low-Opacity Light Cartographic Map Canvas */}
           <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
             <MapBackgroundLayer />
-            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-white/35 blur-[140px]" />
-            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-slate-200/25 blur-[140px]" />
-            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-white/30 blur-[140px]" />
-            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-slate-300/22 blur-[140px]" />
+            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-white/30 blur-[140px]" />
+            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-sky-100/25 blur-[140px]" />
+            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-emerald-50/25 blur-[140px]" />
+            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-amber-50/25 blur-[140px]" />
           </div>
 
           <Navbar />
