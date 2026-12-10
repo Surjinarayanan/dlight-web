@@ -119,7 +119,7 @@ export default function VehicleDetails() {
                     />
                   </AnimatePresence>
 
-                  <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-charcoal-950/80 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                  <span className="absolute left-4 top-4 rounded-full border border-white/85 bg-white/92 px-3.5 py-1 text-xs font-bold text-charcoal-900 shadow-sm backdrop-blur-md">
                     {vehicle.category}
                   </span>
 
@@ -135,7 +135,7 @@ export default function VehicleDetails() {
                 </div>
 
                 {activePhoto.caption && (
-                  <div className="border-t border-charcoal-200/60 bg-white/50 px-5 py-3 text-xs font-medium text-charcoal-600">
+                  <div className="border-t border-slate-200/70 bg-white/75 px-5 py-3 text-xs font-medium text-charcoal-600">
                     {activePhoto.caption}
                   </div>
                 )}

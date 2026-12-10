@@ -21,7 +21,7 @@ export default function Footer() {
   const whatsappUrl = buildWhatsAppUrl(formatGeneralWhatsAppMessage());
 
   return (
-    <footer className="relative z-10 border-t border-slate-200/90 bg-white/90 text-charcoal-700 backdrop-blur-2xl">
+    <footer className="relative z-10 border-t border-slate-200/90 bg-white/75 text-charcoal-700 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}

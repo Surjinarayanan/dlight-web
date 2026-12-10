@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   Calendar,
@@ -12,10 +12,15 @@ import {
   Users,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import Tilt3DCard from './Tilt3DCard';
+import WebGLErrorBoundary from './three/WebGLGuard';
+import { useSupportsWebGL } from '../hooks/useSupportsWebGL';
 import siteSettings from '../content/site-settings.json';
 import { KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { LUXURY_EASE } from '../utils/motion';
 import { resolveMediaPath } from '../utils/media';
+
+const HeroScene3D = lazy(() => import('./three/HeroScene3D'));
 
 const heroFleetSrc = resolveMediaPath(siteSettings.heroFleetImage);
 
@@ -44,6 +49,8 @@ export default function Hero() {
   const navigate = useNavigate();
   const today = getTodayIso();
   const heroVisualRef = useRef(null);
+  const supportsWebGL = useSupportsWebGL();
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: heroVisualRef,
@@ -136,6 +143,15 @@ export default function Hero() {
           className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-charcoal-950 via-charcoal-950/75 to-transparent"
           aria-hidden="true"
         />
+
+        {/* Layer 0c: Interactive 3D Three.js highland terrain & orbital rings */}
+        {supportsWebGL && !prefersReducedMotion && (
+          <WebGLErrorBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <HeroScene3D />
+            </Suspense>
+          </WebGLErrorBoundary>
+        )}
 
         <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-22 sm:px-6 sm:pt-16 sm:pb-26 lg:px-8 lg:pt-20 lg:pb-34">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -233,35 +249,37 @@ export default function Hero() {
                 aria-hidden="true"
               />
 
-              {/* Main unobstructed 4K fleet showcase frame */}
-              <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-charcoal-950 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
-                <div className="aspect-[16/9] w-full overflow-hidden">
-                  <img
-                    src={heroFleetSrc}
-                    alt={siteSettings.heroFleetAlt}
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                  />
+              {/* Main 3D-tilted 4K fleet showcase frame */}
+              <Tilt3DCard maxTilt={5} glareOpacity={0.22}>
+                <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-charcoal-950 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+                  <div className="aspect-[16/9] w-full overflow-hidden">
+                    <img
+                      src={heroFleetSrc}
+                      alt={siteSettings.heroFleetAlt}
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* Floating top-right glass badge */}
-              <div className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/20 bg-charcoal-950/90 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl backdrop-blur-xl sm:inline-flex">
-                <ShieldCheck className="h-3.5 w-3.5 text-red-400" />
-                <span>Chauffeur-Driven AC Coaches &middot; Kerala</span>
-              </div>
+                {/* Floating top-right glass badge */}
+                <div className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/20 bg-charcoal-950/90 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl backdrop-blur-xl sm:inline-flex">
+                  <ShieldCheck className="h-3.5 w-3.5 text-red-400" />
+                  <span>Chauffeur-Driven AC Coaches &middot; Kerala</span>
+                </div>
 
-              {/* Floating bottom-left layered glass caption card */}
-              <div className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-charcoal-950/90 px-4 py-2.5 shadow-2xl backdrop-blur-xl sm:mx-6">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-2 w-2 rounded-full bg-brand-red" />
-                  <span className="font-display text-xs font-bold tracking-wide text-white sm:text-sm">
-                    {siteSettings.heroBadgeTitle}
+                {/* Floating bottom-left layered glass caption card */}
+                <div className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-charcoal-950/90 px-4 py-2.5 shadow-2xl backdrop-blur-xl sm:mx-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-2 w-2 rounded-full bg-brand-red" />
+                    <span className="font-display text-xs font-bold tracking-wide text-white sm:text-sm">
+                      {siteSettings.heroBadgeTitle}
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-medium text-charcoal-200 sm:text-xs">
+                    {siteSettings.heroBadgeSubtitle}
                   </span>
                 </div>
-                <span className="text-[11px] font-medium text-charcoal-200 sm:text-xs">
-                  {siteSettings.heroBadgeSubtitle}
-                </span>
-              </div>
+              </Tilt3DCard>
             </motion.div>
           </div>
         </div>
@@ -270,6 +288,7 @@ export default function Hero() {
       {/* Overlapping Light Glass Quick Booking Enquiry Panel */}
       <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:-mt-20 lg:px-8">
         <motion.div
+          data-route-stop="enquiry"
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: LUXURY_EASE }}

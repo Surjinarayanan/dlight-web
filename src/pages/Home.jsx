@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -19,6 +19,8 @@ import {
 import SEO from '../components/SEO';
 import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
+import Tilt3DCard from '../components/Tilt3DCard';
+import ScrollDottedRoute from '../components/ScrollDottedRoute';
 import VehicleCard from '../components/VehicleCard';
 import GalleryGrid from '../components/GalleryGrid';
 import LocationMapSection from '../components/LocationMapSection';
@@ -55,6 +57,7 @@ const HOME_FLEET_TABS = [
 
 export default function Home() {
   const [fleetTab, setFleetTab] = useState('all');
+  const homeContainerRef = useRef(null);
 
   const previewGallery = GALLERY_ITEMS.slice(0, 6);
   const featuredGridVehicles = useMemo(
@@ -88,48 +91,56 @@ export default function Home() {
         description="Dlight Travel Mates — Reliable chauffeur-driven car rentals, Innova, Force Urbania, 17/19/26-seater Force Travellers, and Mahindra Thar Roxx bridal rentals in Kerala."
       />
 
-      {/* A. Hero + Quick Booking Panel */}
-      <Hero />
+      <div ref={homeContainerRef} className="relative overflow-x-clip">
+        <ScrollDottedRoute containerRef={homeContainerRef} watchKey={fleetTab} />
+
+        {/* A. Hero + Quick Booking Panel */}
+        <Hero />
 
       {/* B. About Introduction */}
       <section className="surface-band-warm border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <EditorialReveal className="lg:col-span-6">
-              <div className="glass-card-strong overflow-hidden rounded-3xl p-4 sm:p-5">
-                <div className="relative overflow-hidden rounded-2xl">
-                  <ParallaxImage
-                    src={resolveMediaPath(siteSettings.homeAboutImage)}
-                    alt={siteSettings.homeAboutAlt}
-                    className="aspect-[16/10] w-full"
-                    range={22}
-                  />
-                  <div className="absolute bottom-3 left-3 rounded-xl border border-white/85 bg-white/92 px-3.5 py-2 text-xs font-semibold text-charcoal-900 shadow-sm backdrop-blur-md">
-                    Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
+              <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
+                <div
+                  data-route-stop="about-left"
+                  className="glass-card-strong overflow-hidden rounded-3xl p-4 sm:p-5"
+                >
+                  <div className="relative overflow-hidden rounded-2xl">
+                    <ParallaxImage
+                      src={resolveMediaPath(siteSettings.homeAboutImage)}
+                      alt={siteSettings.homeAboutAlt}
+                      className="aspect-[16/10] w-full"
+                      range={22}
+                    />
+                    <div className="absolute bottom-3 left-3 rounded-xl border border-white/85 bg-white/92 px-3.5 py-2 text-xs font-semibold text-charcoal-900 shadow-sm backdrop-blur-md">
+                      Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
+                    </div>
                   </div>
-                </div>
 
-                {/* Compact Readiness Strip inside Photo Card */}
-                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                    <span className="font-semibold text-charcoal-800">All-Kerala Permits</span>
+                  {/* Compact Readiness Strip inside Photo Card */}
+                  <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                      <span className="font-semibold text-charcoal-800">All-Kerala Permits</span>
+                    </div>
+                    <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
+                      <span className="font-semibold text-charcoal-800">Sanitised AC Cabins</span>
+                    </div>
+                    <a
+                      href={COMPANY_INFO.phoneHref}
+                      className="flex items-center gap-2 rounded-xl border border-red-200/80 bg-brand-red-light/70 px-3 py-2.5 text-xs transition hover:bg-brand-red hover:text-white group"
+                    >
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-brand-red group-hover:text-white" />
+                      <span className="font-bold text-charcoal-900 tabular-nums group-hover:text-white">
+                        {COMPANY_INFO.phoneDisplay}
+                      </span>
+                    </a>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
-                    <span className="font-semibold text-charcoal-800">Sanitised AC Cabins</span>
-                  </div>
-                  <a
-                    href={COMPANY_INFO.phoneHref}
-                    className="flex items-center gap-2 rounded-xl border border-red-200/80 bg-brand-red-light/70 px-3 py-2.5 text-xs transition hover:bg-brand-red hover:text-white group"
-                  >
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-brand-red group-hover:text-white" />
-                    <span className="font-bold text-charcoal-900 tabular-nums group-hover:text-white">
-                      {COMPANY_INFO.phoneDisplay}
-                    </span>
-                  </a>
                 </div>
-              </div>
+              </Tilt3DCard>
             </EditorialReveal>
 
             <EditorialReveal delay={0.08} className="lg:col-span-6">
@@ -147,7 +158,10 @@ export default function Home() {
               </p>
 
               {/* Dispatch Hub, Fleet & Coverage Highlights */}
-              <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div
+                data-route-stop="about-right"
+                className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+              >
                 {COMPANY_INFO.metrics.map((metric) => (
                   <div
                     key={metric.id}
@@ -262,7 +276,10 @@ export default function Home() {
             })}
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-route-stop="vehicles"
+            className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
             {filteredHomeVehicles.map((vehicle, index) => (
               <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} />
             ))}
@@ -271,6 +288,7 @@ export default function Home() {
           {/* Light Glass Spotlight for Bridal Thar Roxx when showing All */}
           {fleetTab === 'all' && featuredBridalVehicle && (
             <motion.article
+              data-route-stop="bridal"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
@@ -362,28 +380,32 @@ export default function Home() {
             description="Every detail of our service is designed to make road travel across Kerala relaxed and predictable."
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            data-route-stop="why"
+            className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {WHY_CHOOSE_ITEMS.map((item, index) => {
               const Icon = WHY_ICONS[item.iconName] || ShieldCheck;
               return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, delay: index * 0.05, ease: LUXURY_EASE }}
-                  className="glass-card group rounded-2xl p-6 hover:-translate-y-1"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-red-200 bg-brand-red-light text-brand-red transition-colors group-hover:bg-brand-red group-hover:text-white">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-charcoal-900">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
-                    {item.description}
-                  </p>
-                </motion.div>
+                <Tilt3DCard key={item.id} maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.45, delay: index * 0.05, ease: LUXURY_EASE }}
+                    className="glass-card group h-full rounded-2xl p-6"
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-red-200 bg-brand-red-light text-brand-red transition-colors group-hover:bg-brand-red group-hover:text-white">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="mt-5 font-display text-lg font-bold text-charcoal-900">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                </Tilt3DCard>
               );
             })}
           </div>
@@ -409,7 +431,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-10">
+          <div data-route-stop="gallery" className="mt-10">
             <GalleryGrid items={previewGallery} />
           </div>
         </div>
@@ -418,8 +440,9 @@ export default function Home() {
       {/* Map Location View */}
       <LocationMapSection />
 
-      {/* Call to Action */}
-      <CallToAction />
+        {/* Call to Action */}
+        <CallToAction />
+      </div>
     </>
   );
 }

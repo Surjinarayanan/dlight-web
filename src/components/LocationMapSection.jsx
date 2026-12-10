@@ -98,7 +98,7 @@ export default function LocationMapSection() {
           description="Stationed at Mangattunirapu, Kaduthuruthy (PIN 686604) in Kottayam district for prompt pickups across central Kerala, Kochi Airport, Munnar, Alleppey, and statewide routes."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div data-route-stop="map" className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Contact & Hub Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}

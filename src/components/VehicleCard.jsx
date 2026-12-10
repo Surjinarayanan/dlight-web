@@ -7,18 +7,20 @@ import {
   Snowflake,
   Users,
 } from 'lucide-react';
+import Tilt3DCard from './Tilt3DCard';
 import { LUXURY_EASE } from '../utils/motion';
 
 export default function VehicleCard({ vehicle, index = 0, showTransmission = false }) {
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.48, delay: Math.min(index * 0.05, 0.25), ease: LUXURY_EASE }}
-      className="glass-card group relative flex flex-col overflow-hidden rounded-2xl hover:-translate-y-1.5"
-    >
+    <Tilt3DCard maxTilt={6} glareOpacity={0.24} className="h-full rounded-2xl">
+      <motion.article
+        layout
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.48, delay: Math.min(index * 0.05, 0.25), ease: LUXURY_EASE }}
+        className="glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl"
+      >
       {/* Vehicle Photograph */}
       <Link
         to={`/vehicles/${vehicle.slug}`}
@@ -112,6 +114,7 @@ export default function VehicleCard({ vehicle, index = 0, showTransmission = fal
           </Link>
         </div>
       </div>
-    </motion.article>
+      </motion.article>
+    </Tilt3DCard>
   );
 }

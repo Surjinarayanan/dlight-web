@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, MapPin, X } from 'lucide-react';
+import Tilt3DCard from './Tilt3DCard';
 import { LUXURY_EASE } from '../utils/motion';
 
 export default function GalleryGrid({ items, columnsClassName }) {
@@ -48,45 +49,46 @@ export default function GalleryGrid({ items, columnsClassName }) {
         }
       >
         {items.map((item, index) => (
-          <motion.button
-            key={item.id}
-            type="button"
-            layout
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.2), ease: LUXURY_EASE }}
-            onClick={() => setLightboxState({ index, direction: 1 })}
-            className="glass-card group relative aspect-[16/10] w-full overflow-hidden rounded-2xl text-left focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2"
-            aria-label={`Open photo: ${item.title}`}
-          >
-            <img
-              src={item.src}
-              alt={item.alt}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/25 to-transparent opacity-85 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
+          <Tilt3DCard key={item.id} maxTilt={5} glareOpacity={0.22} className="rounded-2xl">
+            <motion.button
+              type="button"
+              layout
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.2), ease: LUXURY_EASE }}
+              onClick={() => setLightboxState({ index, direction: 1 })}
+              className="glass-card group relative aspect-[16/10] w-full overflow-hidden rounded-2xl text-left focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2"
+              aria-label={`Open photo: ${item.title}`}
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/25 to-transparent opacity-85 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
 
-            <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal-900 opacity-90 shadow-md backdrop-blur-md transition-all duration-300 sm:scale-75 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100">
-              <Expand className="h-4 w-4" />
-            </div>
+              <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal-900 opacity-90 shadow-md backdrop-blur-md transition-all duration-300 sm:scale-75 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100">
+                <Expand className="h-4 w-4" />
+              </div>
 
-            <div className="absolute inset-x-0 bottom-0 p-4 text-white transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
-              <span className="inline-block rounded-md bg-brand-red px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                {item.category}
-              </span>
-              <h3 className="mt-1.5 font-display text-sm font-bold sm:text-base">
-                {item.title}
-              </h3>
-              {item.location && (
-                <p className="mt-0.5 flex items-center gap-1 text-xs text-charcoal-200">
-                  <MapPin className="h-3 w-3 shrink-0" />
-                  <span>{item.location}</span>
-                </p>
-              )}
-            </div>
-          </motion.button>
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                <span className="inline-block rounded-md bg-brand-red px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  {item.category}
+                </span>
+                <h3 className="mt-1.5 font-display text-sm font-bold sm:text-base">
+                  {item.title}
+                </h3>
+                {item.location && (
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-charcoal-200">
+                    <MapPin className="h-3 w-3 shrink-0" />
+                    <span>{item.location}</span>
+                  </p>
+                )}
+              </div>
+            </motion.button>
+          </Tilt3DCard>
         ))}
       </div>
 
