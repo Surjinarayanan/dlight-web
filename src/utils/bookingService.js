@@ -7,8 +7,9 @@ import {
 
 /**
  * Booking & Contact Delivery Service
- * Dispatches enquiries via Formspree or Web3Forms when configured; otherwise builds
- * structured handover payloads with pre-filled WhatsApp & mailto links without erroring.
+ * Dispatches enquiries automatically via Formspree, Web3Forms, or Vercel Serverless Gmail SMTP
+ * (/api/send-enquiry) without opening an external mail app; falls back cleanly to pre-filled
+ * WhatsApp & mailto links when no automated credentials are configured yet.
  */
 
 function createEnquiryId(prefix = 'DLT') {
@@ -16,8 +17,20 @@ function createEnquiryId(prefix = 'DLT') {
   return `${prefix}-${randomDigits}`;
 }
 
+export function isAutomatedEmailDelivery(deliveryMethod) {
+  return (
+    deliveryMethod === 'vercel-gmail' ||
+    deliveryMethod === 'formspree' ||
+    deliveryMethod === 'web3forms'
+  );
+}
+
 export function hasAutomatedEmailEndpoint() {
-  return Boolean(COMPANY_INFO.formspreeEndpoint || COMPANY_INFO.web3formsAccessKey);
+  return Boolean(
+    COMPANY_INFO.formspreeEndpoint ||
+      COMPANY_INFO.web3formsAccessKey ||
+      import.meta.env?.VITE_VERCEL_EMAIL_CONFIGURED === 'true'
+  );
 }
 
 async function dispatchEmailNotification({ subject, replyTo, fields, botField }) {
@@ -76,6 +89,40 @@ async function dispatchEmailNotification({ subject, replyTo, fields, botField })
     return { deliveryMethod: 'web3forms' };
   }
 
+  if (COMPANY_INFO.vercelEmailEndpoint) {
+    const response = await fetch(COMPANY_INFO.vercelEmailEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        subject,
+        replyTo: replyTo || undefined,
+        fields,
+        _honey: botField,
+      }),
+    });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return { deliveryMethod: 'handover' };
+    }
+
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && result.sent) {
+      return { deliveryMethod: result.deliveryMethod || 'vercel-gmail' };
+    }
+
+    if (result.configured === false || response.status === 404) {
+      return { deliveryMethod: 'handover' };
+    }
+
+    throw new Error(
+      result.error || 'Unable to send email notification right now. Please try WhatsApp.'
+    );
+  }
+
   // No automated form endpoint configured: prepare handover cleanly with zero network errors
   return { deliveryMethod: 'handover' };
 }
@@ -111,8 +158,7 @@ export async function submitBookingEnquiry(formData) {
     },
   });
 
-  const isAutomated =
-    delivery.deliveryMethod === 'formspree' || delivery.deliveryMethod === 'web3forms';
+  const isAutomated = isAutomatedEmailDelivery(delivery.deliveryMethod);
   const mailtoUrl = buildMailtoUrl(subject, formatBookingEmailText(cleanPayload, referenceId));
 
   return {
@@ -147,8 +193,7 @@ export async function submitContactEnquiry(formData) {
     },
   });
 
-  const isAutomated =
-    delivery.deliveryMethod === 'formspree' || delivery.deliveryMethod === 'web3forms';
+  const isAutomated = isAutomatedEmailDelivery(delivery.deliveryMethod);
   const mailtoUrl = buildMailtoUrl(subject, formatContactEmailText(cleanPayload, referenceId));
 
   return {

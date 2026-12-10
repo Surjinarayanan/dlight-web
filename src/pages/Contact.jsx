@@ -18,6 +18,7 @@ import { SocialIcon } from '../components/SocialIcons';
 import { COMPANY_INFO } from '../data/company';
 import {
   hasAutomatedEmailEndpoint,
+  isAutomatedEmailDelivery,
   submitContactEnquiry,
 } from '../utils/bookingService';
 import {
@@ -52,9 +53,7 @@ export default function Contact() {
     setSentInfo(null);
     try {
       const response = await submitContactEnquiry(data);
-      const isEmailed =
-        response.deliveryMethod === 'formspree' ||
-        response.deliveryMethod === 'web3forms';
+      const isEmailed = isAutomatedEmailDelivery(response.deliveryMethod);
       setSentInfo(response);
       if (isEmailed) {
         toast.success('Message emailed to Dlight Travel Mates!');
@@ -126,9 +125,7 @@ export default function Contact() {
                 </p>
 
                 {sentInfo && (() => {
-                  const isEmailed =
-                    sentInfo.deliveryMethod === 'formspree' ||
-                    sentInfo.deliveryMethod === 'web3forms';
+                  const isEmailed = isAutomatedEmailDelivery(sentInfo.deliveryMethod);
                   const prefilledWhatsAppHref = buildWhatsAppUrl(
                     formatGeneralWhatsAppMessage(
                       `Hello Dlight Travel Mates (${sentInfo.referenceId}),\nName: ${sentInfo.payload.name}\nPhone: ${sentInfo.payload.phone}\nSubject: ${sentInfo.payload.subject}\nMessage: ${sentInfo.payload.message}`
@@ -161,13 +158,15 @@ export default function Contact() {
                             )}
                           </p>
                           <div className="mt-3 flex flex-wrap gap-2">
-                            <a
-                              href={sentInfo.mailtoUrl}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-xs transition hover:bg-emerald-100/60"
-                            >
-                              <Mail className="h-3.5 w-3.5" />
-                              <span>Open in Email App</span>
-                            </a>
+                            {!isEmailed && (
+                              <a
+                                href={sentInfo.mailtoUrl}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-xs transition hover:bg-emerald-100/60"
+                              >
+                                <Mail className="h-3.5 w-3.5" />
+                                <span>Open in Email App</span>
+                              </a>
+                            )}
                             <a
                               href={prefilledWhatsAppHref}
                               target="_blank"

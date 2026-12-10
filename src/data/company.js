@@ -29,7 +29,8 @@ export const COMPANY_INFO = {
   whatsappNumber: '918113989961', // E.164 digits only (no + or spaces)
   whatsappDisplay: '+91 81139 89961',
   email: 'delighttravelmates@gmail.com',
-  // Set a Formspree form URL (https://formspree.io/f/...) or Web3Forms key for silent background email
+  // Direct background email via Vercel Serverless (/api/send-enquiry), Formspree, or Web3Forms
+  vercelEmailEndpoint: import.meta.env?.VITE_VERCEL_EMAIL_ENDPOINT || '/api/send-enquiry',
   formspreeEndpoint: import.meta.env?.VITE_FORMSPREE_ENDPOINT || '',
   web3formsAccessKey: import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || '',
   address: 'Mangattunirapu, Kaduthuruthy, Keralam 686604',

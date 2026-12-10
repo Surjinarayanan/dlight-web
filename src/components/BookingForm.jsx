@@ -16,6 +16,7 @@ import { COMPANY_INFO, KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { VEHICLES } from '../data/vehicles';
 import {
   hasAutomatedEmailEndpoint,
+  isAutomatedEmailDelivery,
   submitBookingEnquiry,
 } from '../utils/bookingService';
 import {
@@ -100,9 +101,7 @@ export default function BookingForm({ prefill }) {
     setSubmitError(null);
     try {
       const result = await submitBookingEnquiry(data);
-      const isEmailed =
-        result.deliveryMethod === 'formspree' ||
-        result.deliveryMethod === 'web3forms';
+      const isEmailed = isAutomatedEmailDelivery(result.deliveryMethod);
       setSubmissionResult(result);
 
       if (isEmailed) {
@@ -135,8 +134,7 @@ export default function BookingForm({ prefill }) {
   if (submissionResult) {
     const { payload, referenceId, recipientEmail, deliveryMethod, mailtoUrl } =
       submissionResult;
-    const isEmailed =
-      deliveryMethod === 'formspree' || deliveryMethod === 'web3forms';
+    const isEmailed = isAutomatedEmailDelivery(deliveryMethod);
     const whatsappHref = buildWhatsAppUrl(formatBookingWhatsAppMessage(payload));
     const emailHref =
       mailtoUrl ||
@@ -277,13 +275,15 @@ export default function BookingForm({ prefill }) {
             <span>Send Booking Enquiry via WhatsApp</span>
           </a>
 
-          <a
-            href={emailHref}
-            className="glass-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
-          >
-            <Mail className="h-4 w-4" />
-            <span>Send via Email</span>
-          </a>
+          {!isEmailed && (
+            <a
+              href={emailHref}
+              className="glass-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
+            >
+              <Mail className="h-4 w-4" />
+              <span>Send via Email</span>
+            </a>
+          )}
 
           <button
             type="button"
@@ -741,7 +741,7 @@ export default function BookingForm({ prefill }) {
         <p className="text-xs text-charcoal-500">
           {hasAutomatedEmailEndpoint()
             ? `Your enquiry is emailed directly to ${COMPANY_INFO.email} — no instant payment required.`
-            : `Prepares your full itinerary for instant WhatsApp or Email delivery to ${COMPANY_INFO.email} — no instant payment required.`}
+            : `Submits directly to ${COMPANY_INFO.email} when email SMTP is active, with instant WhatsApp handover — no instant payment required.`}
         </p>
 
         <button
