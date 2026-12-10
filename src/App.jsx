@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MapBackgroundLayer from './components/MapBackgroundLayer';
 import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTop from './components/ScrollToTop';
 import {
@@ -138,19 +139,13 @@ export default function App() {
         <Toaster position="top-right" richColors closeButton />
 
         <div className="relative flex min-h-screen flex-col bg-[#edf1f7] text-charcoal-900">
-          {/* Subtle Low-Opacity Neutral Light Atmospheric Canvas */}
+          {/* Subtle Low-Opacity Grey & White Map Atmospheric Canvas */}
           <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-rose-200/14 blur-[140px]" />
-            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-amber-100/16 blur-[140px]" />
-            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-sky-200/16 blur-[140px]" />
-            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-slate-200/20 blur-[140px]" />
-            <div
-              className="absolute inset-0 opacity-[0.28]"
-              style={{
-                backgroundImage: 'radial-gradient(rgba(30,41,59,0.055) 1px, transparent 1px)',
-                backgroundSize: '28px 28px',
-              }}
-            />
+            <MapBackgroundLayer />
+            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-white/35 blur-[140px]" />
+            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-slate-200/25 blur-[140px]" />
+            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-white/30 blur-[140px]" />
+            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-slate-300/22 blur-[140px]" />
           </div>
 
           <Navbar />
