@@ -1,14 +1,10 @@
 {
   "order": 50,
-  "id": "force-traveller-26",
-  "slug": "force-traveller-26-seater",
   "name": "Force Traveller 26-Seater",
+  "slug": "force-traveller-26-seater",
   "sampleModelHint": "26-Seater Monobus Group Coach",
   "category": "Tempo Traveller",
   "filterCategory": "Tempo Traveller",
-  "matchCategories": [
-    "Tempo Traveller"
-  ],
   "seats": "26 Passengers + Driver",
   "passengerMax": 26,
   "luggage": "22–26 Suitcases (Large Carrier & Boot)",
@@ -16,23 +12,23 @@
   "ac": "High-Capacity Full Cabin AC",
   "fuelType": "Diesel",
   "featured": true,
-  "shortDescription": "High-capacity 26-seater Force Traveller Monobus ideal for college tours, large wedding parties, and full-team excursions together.",
-  "fullDescription": "Keep your entire group travelling in a single coordinated vehicle rather than splitting across multiple cars. The 26-seater Force Traveller Monobus provides generous headroom, wide panoramic visibility, easy entry steps, and ample luggage storage.",
-  "idealFor": [
-    "Wedding Parties",
-    "College & Institutional Tours",
-    "Large Family Reunions"
-  ],
-  "passengerNotes": "Designed for groups of 20 to 26 passengers travelling together across Kerala and neighbouring states.",
-  "image": "/images/force-traveller-26.webp",
+  "image": "/images/62a43d62-b397-4f1a-9c96-9d77f8b515f4.jpeg",
   "gallery": [
     {
       "src": "/images/force-traveller-26.webp",
       "caption": "Dlight Force Traveller 26-seater Monobus coach (KL 36 L 3139)"
     },
     {
-      "src": "/images/hero-dlight-fleet.webp",
-      "caption": "Dlight Travel Mates Force Traveller & Urbania fleet lineup"
+      "src": "/images/eeea8f02-f4b0-4771-8122-45733a63cd2c.jpeg",
+      "caption": "Dlight Travel Mates Force Traveller 26 seat"
     }
+  ],
+  "shortDescription": "High-capacity 26-seater Force Traveller Monobus ideal for college tours, large wedding parties, and full-team excursions together.",
+  "fullDescription": "Keep your entire group travelling in a single coordinated vehicle rather than splitting across multiple cars. The 26-seater Force Traveller Monobus provides generous headroom, wide panoramic visibility, easy entry steps, and ample luggage storage.",
+  "passengerNotes": "Designed for groups of 20 to 26 passengers travelling together across Kerala and neighbouring states.",
+  "idealFor": [
+    "Wedding Parties",
+    "College & Institutional Tours",
+    "Large Family Reunions"
   ]
 }
