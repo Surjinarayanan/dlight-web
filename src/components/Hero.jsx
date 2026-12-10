@@ -16,7 +16,6 @@ import Tilt3DCard from './Tilt3DCard';
 import WebGLErrorBoundary from './three/WebGLGuard';
 import { useSupportsWebGL } from '../hooks/useSupportsWebGL';
 import siteSettings from '../content/site-settings.json';
-import { KERALA_POPULAR_LOCATIONS } from '../data/company';
 import { LUXURY_EASE } from '../utils/motion';
 import { resolveMediaPath } from '../utils/media';
 
@@ -324,7 +323,6 @@ export default function Hero() {
               </label>
               <input
                 id="hero-pickup"
-                list="kerala-locations"
                 type="text"
                 placeholder="e.g. Kochi"
                 value={quickForm.pickupLocation}
@@ -344,7 +342,6 @@ export default function Hero() {
               </label>
               <input
                 id="hero-destination"
-                list="kerala-locations"
                 type="text"
                 placeholder="e.g. Munnar"
                 value={quickForm.destination}
@@ -450,12 +447,6 @@ export default function Hero() {
               </button>
             </div>
           </form>
-
-          <datalist id="kerala-locations">
-            {KERALA_POPULAR_LOCATIONS.map((loc) => (
-              <option key={loc} value={loc} />
-            ))}
-          </datalist>
         </motion.div>
       </div>
     </section>

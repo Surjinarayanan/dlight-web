@@ -12,7 +12,7 @@ import {
   Send,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { COMPANY_INFO, KERALA_POPULAR_LOCATIONS } from '../data/company';
+import { COMPANY_INFO } from '../data/company';
 import { VEHICLES } from '../data/vehicles';
 import {
   hasAutomatedEmailEndpoint,
@@ -414,7 +414,6 @@ export default function BookingForm({ prefill }) {
             </label>
             <input
               id="pickupLocation"
-              list="booking-kerala-locations"
               type="text"
               placeholder="e.g. Kochi / Ernakulam"
               {...register('pickupLocation', {
@@ -438,7 +437,6 @@ export default function BookingForm({ prefill }) {
             </label>
             <input
               id="destination"
-              list="booking-kerala-locations"
               type="text"
               placeholder="e.g. Munnar / Wayanad"
               {...register('destination', {
@@ -738,36 +736,31 @@ export default function BookingForm({ prefill }) {
       )}
 
       <div className="flex flex-col justify-between gap-4 border-t border-charcoal-200/70 pt-6 sm:flex-row sm:items-center">
-        <p className="text-xs text-charcoal-500">
+        <p className="min-w-0 flex-1 text-xs leading-relaxed text-charcoal-500">
           {hasAutomatedEmailEndpoint()
             ? `Your enquiry is emailed directly to ${COMPANY_INFO.email} — no instant payment required.`
-            : `Submits directly to ${COMPANY_INFO.email} when email SMTP is active, with instant WhatsApp handover — no instant payment required.`}
+            : `Your enquiry is sent directly to ${COMPANY_INFO.email} with WhatsApp support — no instant payment required.`}
         </p>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
               <span>Sending Enquiry...</span>
             </>
           ) : (
             <>
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4 shrink-0" />
               <span>Submit Booking Enquiry</span>
             </>
           )}
         </button>
       </div>
 
-      <datalist id="booking-kerala-locations">
-        {KERALA_POPULAR_LOCATIONS.map((loc) => (
-          <option key={loc} value={loc} />
-        ))}
-      </datalist>
     </form>
   );
 }
