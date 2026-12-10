@@ -6,42 +6,101 @@ import { useSupportsWebGL } from '../hooks/useSupportsWebGL';
 const TravellerCoachSprite = lazy(() => import('./three/TravellerCoachSprite'));
 
 const ROUTE_LINKS = [
-  { id: 'enquiry-to-about', from: 'enquiry', fromY: 0.74, to: 'about-left', toY: 0.46, side: 'left' },
-  { id: 'about-to-vehicles', from: 'about-right', fromY: 0.65, to: 'vehicles', toY: 0.16, side: 'right' },
-  { id: 'vehicles-to-bridal', from: 'vehicles', fromY: 0.82, to: 'bridal', toY: 0.48, side: 'left' },
-  { id: 'bridal-to-why', from: 'bridal', fromY: 0.52, to: 'why', toY: 0.22, side: 'right' },
-  { id: 'why-to-gallery', from: 'why', fromY: 0.78, to: 'gallery', toY: 0.26, side: 'left' },
-  { id: 'gallery-to-map', from: 'gallery', fromY: 0.76, to: 'map', toY: 0.36, side: 'right' },
-  { id: 'map-to-cta', from: 'map', fromY: 0.78, to: 'cta', toY: 0.48, side: 'left' },
+  {
+    id: 'enquiry-to-about',
+    from: 'enquiry',
+    fromY: 0.72,
+    to: 'about-right',
+    toY: 0.5,
+    nextHeading: 'about',
+  },
+  {
+    id: 'about-to-vehicles',
+    from: 'about-left',
+    fromY: 0.62,
+    clearKey: 'about',
+    to: 'vehicles',
+    toY: 0.18,
+    nextHeading: 'vehicles',
+  },
+  {
+    id: 'bridal-to-why',
+    from: 'bridal',
+    fromY: 0.55,
+    to: 'why',
+    toY: 0.22,
+    nextHeading: 'why',
+  },
+  {
+    id: 'why-to-gallery',
+    from: 'why',
+    fromY: 0.78,
+    to: 'gallery',
+    toY: 0.28,
+    nextHeading: 'gallery',
+  },
+  {
+    id: 'gallery-to-map',
+    from: 'gallery',
+    fromY: 0.78,
+    to: 'map',
+    toY: 0.38,
+    nextHeading: 'map',
+  },
+  {
+    id: 'map-to-cta',
+    from: 'map',
+    fromY: 0.78,
+    to: 'cta',
+    toY: 0.5,
+  },
 ];
 
-function buildExteriorArc(boxA, boxB, containerWidth, spec) {
+function buildCrossOverArc(boxA, boxB, clearBox, nextHeadingBox, containerWidth, spec) {
+  const x0 = boxA.left - 1;
   const y0 = boxA.top + boxA.height * spec.fromY;
+  const x1 = boxB.right + 1;
   const y1 = boxB.top + boxB.height * spec.toY;
-  if (y1 <= y0 + 24) return null;
 
-  const isLeft = spec.side === 'left';
-  const x0 = isLeft ? boxA.left - 1 : boxA.right + 1;
-  const x1 = isLeft ? boxB.left - 1 : boxB.right + 1;
+  if (y1 <= y0 + 40) return null;
 
-  // Keep control points strictly outside BOTH card boxes and sweep cleanly into side margins
-  const xEdge = isLeft ? Math.min(x0, x1) : Math.max(x0, x1);
-  const availSpace = isLeft ? Math.max(18, xEdge - 12) : Math.max(18, containerWidth - 12 - xEdge);
-  const bow = Math.min(210, Math.max(24, availSpace * 0.95));
-  const ctrlX = isLeft ? Math.max(10, xEdge - bow) : Math.min(containerWidth - 10, xEdge + bow);
+  const clearBottom = clearBox ? Math.max(boxA.bottom, clearBox.bottom) : boxA.bottom;
+  const nextTop = nextHeadingBox ? Math.min(boxB.top, nextHeadingBox.top) : boxB.top;
 
-  const dy = y1 - y0;
-  const c1y = y0 + dy * 0.04;
-  const c2y = y1 - dy * 0.04;
+  // Position horizontal cross-bar cleanly in the empty corridor below Card A and above next heading
+  const rawGap =
+    nextTop > clearBottom + 24
+      ? clearBottom + (nextTop - clearBottom) * 0.46
+      : clearBottom + 18;
+  const yGap = Math.max(y0 + 36, Math.min(y1 - 36, rawGap));
+
+  const leftAvail = Math.max(24, x0 - 14);
+  const rightAvail = Math.max(24, containerWidth - 14 - x1);
+  const leftBow = Math.min(135, Math.max(28, leftAvail * 0.78));
+  const rightBow = Math.min(145, Math.max(28, rightAvail * 0.8));
+
+  const leftOutX = Math.max(12, x0 - leftBow);
+  const rightOutX = Math.min(containerWidth - 12, x1 + rightBow);
+
+  const spanX = Math.max(20, x1 - x0);
+  const crossPad = Math.min(68, spanX * 0.08);
+  const p1x = x0 + crossPad;
+  const p2x = x1 - crossPad;
+
+  const d = [
+    `M ${x0.toFixed(1)} ${y0.toFixed(1)}`,
+    `C ${leftOutX.toFixed(1)} ${y0.toFixed(1)}, ${leftOutX.toFixed(1)} ${yGap.toFixed(1)}, ${p1x.toFixed(1)} ${yGap.toFixed(1)}`,
+    `L ${p2x.toFixed(1)} ${yGap.toFixed(1)}`,
+    `C ${rightOutX.toFixed(1)} ${yGap.toFixed(1)}, ${rightOutX.toFixed(1)} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+  ].join(' ');
 
   return {
     id: spec.id,
-    side: spec.side,
     x0,
     y0,
     x1,
     y1,
-    d: `M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${ctrlX.toFixed(1)} ${c1y.toFixed(1)}, ${ctrlX.toFixed(1)} ${c2y.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+    d,
   };
 }
 
@@ -72,38 +131,65 @@ export default function ScrollDottedRoute({ containerRef, watchKey }) {
     }
 
     const boxes = new Map();
-    const stopEls = container.querySelectorAll('[data-route-stop]');
-    stopEls.forEach((el) => {
-      const key = el.getAttribute('data-route-stop');
+    const clearBoxes = new Map();
+    const headingBoxes = new Map();
+
+    const readBox = (el) => {
       const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) {
-        boxes.set(key, {
-          left: r.left - cRect.left,
-          right: r.right - cRect.left,
-          top: r.top - cRect.top,
-          bottom: r.bottom - cRect.top,
-          width: r.width,
-          height: r.height,
-        });
-      }
+      if (r.width <= 0 || r.height <= 0) return null;
+      return {
+        left: r.left - cRect.left,
+        right: r.right - cRect.left,
+        top: r.top - cRect.top,
+        bottom: r.bottom - cRect.top,
+        width: r.width,
+        height: r.height,
+      };
+    };
+
+    container.querySelectorAll('[data-route-stop]').forEach((el) => {
+      const b = readBox(el);
+      if (b) boxes.set(el.getAttribute('data-route-stop'), b);
+    });
+    container.querySelectorAll('[data-route-clear]').forEach((el) => {
+      const b = readBox(el);
+      if (b) clearBoxes.set(el.getAttribute('data-route-clear'), b);
+    });
+    container.querySelectorAll('[data-route-heading]').forEach((el) => {
+      const b = readBox(el);
+      if (b) headingBoxes.set(el.getAttribute('data-route-heading'), b);
     });
 
     const computedArcs = [];
     for (const spec of ROUTE_LINKS) {
-      const boxA = boxes.get(spec.from);
-      let boxB = boxes.get(spec.to);
+      let boxA = boxes.get(spec.from);
+      const boxB = boxes.get(spec.to);
       let effectiveSpec = spec;
 
-      // Seamlessly bridge around Bridal Spotlight when a category filter hides it
-      if (spec.to === 'bridal' && !boxB) {
-        boxB = boxes.get('why');
-        effectiveSpec = { ...spec, id: 'vehicles-to-why', to: 'why', toY: 0.24 };
-      } else if (spec.from === 'bridal' && !boxes.get('bridal')) {
-        continue;
+      // Fall back to Vehicles grid when Bridal Spotlight is hidden by a filter tab
+      if (spec.from === 'bridal' && !boxA) {
+        boxA = boxes.get('vehicles');
+        effectiveSpec = {
+          ...spec,
+          id: 'vehicles-to-why',
+          from: 'vehicles',
+          fromY: 0.82,
+        };
       }
 
       if (boxA && boxB) {
-        const arc = buildExteriorArc(boxA, boxB, cRect.width, effectiveSpec);
+        const clearBox = effectiveSpec.clearKey ? clearBoxes.get(effectiveSpec.clearKey) : null;
+        const nextHeadingBox = effectiveSpec.nextHeading
+          ? headingBoxes.get(effectiveSpec.nextHeading)
+          : null;
+        const arc = buildCrossOverArc(
+          boxA,
+          boxB,
+          clearBox,
+          nextHeadingBox,
+          cRect.width,
+          effectiveSpec
+        );
         if (arc) computedArcs.push(arc);
       }
     }

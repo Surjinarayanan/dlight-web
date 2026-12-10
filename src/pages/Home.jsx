@@ -100,7 +100,11 @@ export default function Home() {
       {/* B. About Introduction */}
       <section className="surface-band-warm border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div
+            data-route-heading="about"
+            data-route-clear="about"
+            className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
+          >
             <EditorialReveal className="lg:col-span-6">
               <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
                 <div
@@ -227,7 +231,10 @@ export default function Home() {
       {/* C. Featured Vehicles Interactive Showroom */}
       <section className="border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div
+            data-route-heading="vehicles"
+            className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          >
             <SectionTitle
               align="left"
               eyebrow="Our Fleet Lineup"
@@ -374,11 +381,13 @@ export default function Home() {
       {/* D. Why Choose Dlight? */}
       <section className="surface-band-sky border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            eyebrow="Why Choose Dlight"
-            title="Built Around Comfort, Punctuality & Trust"
-            description="Every detail of our service is designed to make road travel across Kerala relaxed and predictable."
-          />
+          <div data-route-heading="why">
+            <SectionTitle
+              eyebrow="Why Choose Dlight"
+              title="Built Around Comfort, Punctuality & Trust"
+              description="Every detail of our service is designed to make road travel across Kerala relaxed and predictable."
+            />
+          </div>
 
           <div
             data-route-stop="why"
@@ -415,7 +424,10 @@ export default function Home() {
       {/* E. Travel Gallery Preview */}
       <section className="border-t border-slate-200/80 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div
+            data-route-heading="gallery"
+            className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          >
             <SectionTitle
               align="left"
               eyebrow="On the Road"
