@@ -6,8 +6,8 @@ import { useEffect } from 'react';
 export function usePageMeta(title, description) {
   useEffect(() => {
     const fullTitle = title
-      ? `${title} | Dlight Travel Mates`
-      : 'Dlight Travel Mates | Premium Vehicle Rental & Travel Services in Kerala';
+      ? `${title} | Dlight Travels`
+      : 'Dlight Travels | Premium Vehicle Rental & Travel Services in Kerala';
     document.title = fullTitle;
 
     if (description) {
