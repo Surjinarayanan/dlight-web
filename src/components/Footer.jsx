@@ -21,13 +21,13 @@ export default function Footer() {
   const whatsappUrl = buildWhatsAppUrl(formatGeneralWhatsAppMessage());
 
   return (
-    <footer className="relative z-10 border-t border-slate-200/90 bg-white/75 text-charcoal-700 backdrop-blur-xl">
+    <footer className="relative z-10 border-t border-white/10 bg-[#05070C]/88 text-slate-300 backdrop-blur-2xl">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <BrandLogo variant="light" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-charcoal-600">
+            <BrandLogo variant="dark" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               Dlight Travel Mates is a Kerala-based traveller and vehicle rental company committed to
               comfortable road journeys, punctual pickups, and dependable chauffeur-driven rides across
               God&apos;s Own Country.
@@ -42,9 +42,9 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className="glass-btn-secondary inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold text-charcoal-700 hover:border-brand-red hover:bg-brand-red hover:text-white"
+                  className="glass-btn-secondary inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold text-slate-200"
                 >
-                  <SocialIcon name={social.name} className="h-4 w-4" />
+                  <SocialIcon name={social.name} className="h-4 w-4 text-[#E5A93C]" />
                   <span>{social.name}</span>
                 </a>
               ))}
@@ -53,7 +53,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Message Dlight Travel Mates on WhatsApp"
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp</span>
@@ -63,7 +63,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-charcoal-900">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -71,7 +71,7 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-charcoal-600 transition hover:text-brand-red"
+                    className="text-slate-400 transition hover:text-[#E5A93C]"
                   >
                     {link.label}
                   </Link>
@@ -82,7 +82,7 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-charcoal-900">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
               Our Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -90,7 +90,7 @@ export default function Footer() {
                 <li key={service.id}>
                   <Link
                     to={`/vehicles?category=${encodeURIComponent(service.categoryFilter)}`}
-                    className="text-charcoal-600 transition hover:text-brand-red"
+                    className="text-slate-400 transition hover:text-[#E5A93C]"
                   >
                     {service.title}
                   </Link>
@@ -101,18 +101,18 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-charcoal-900">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
               Contact Info
             </h3>
-            <ul className="mt-4 space-y-3.5 text-sm text-charcoal-600">
+            <ul className="mt-4 space-y-3.5 text-sm text-slate-400">
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
                 <div className="space-y-1">
                   {COMPANY_INFO.phones.map((phone) => (
                     <div key={phone.href}>
                       <a
                         href={phone.href}
-                        className="font-semibold text-charcoal-900 tabular-nums hover:text-brand-red hover:underline"
+                        className="font-semibold text-white tabular-nums hover:text-[#E5A93C] hover:underline"
                       >
                         {phone.display}
                       </a>
@@ -121,24 +121,24 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
                 <div>
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="break-all font-semibold text-charcoal-900 hover:text-brand-red hover:underline"
+                    className="break-all font-semibold text-white hover:text-[#E5A93C] hover:underline"
                   >
                     {COMPANY_INFO.email}
                   </a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E5A93C]" />
                 <div>
                   <a
                     href={COMPANY_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition hover:text-brand-red hover:underline"
+                    className="transition hover:text-[#E5A93C] hover:underline"
                   >
                     {COMPANY_INFO.address}
                   </a>
@@ -148,7 +148,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-charcoal-200/70 pt-8 text-xs text-charcoal-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
             &copy; {CURRENT_YEAR} {COMPANY_INFO.name}. All rights reserved.
           </p>

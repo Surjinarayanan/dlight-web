@@ -14,7 +14,7 @@ export default function BrandLogo({ variant = 'light', className = '' }) {
       aria-label="Dlight Travel Mates Home"
     >
       <span
-        className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${isDarkSurface ? 'bg-white/10 ring-1 ring-white/15' : 'bg-charcoal-900 shadow-sm'
+        className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${isDarkSurface ? 'bg-white/10 ring-1 ring-white/15' : 'bg-[#0F172A] shadow-sm'
           }`}
       >
         <svg

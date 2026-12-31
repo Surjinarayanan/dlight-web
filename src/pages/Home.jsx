@@ -28,6 +28,7 @@ import CallToAction from '../components/CallToAction';
 import {
   EditorialReveal,
   ParallaxImage,
+  ParallaxLayer,
 } from '../components/MotionPrimitives';
 import { LUXURY_EASE } from '../utils/motion';
 import { resolveMediaPath } from '../utils/media';
@@ -98,7 +99,7 @@ export default function Home() {
         <Hero />
 
       {/* B. About Introduction */}
-      <section className="surface-band-warm border-t border-slate-200/80 py-14 sm:py-20">
+      <section className="surface-band-warm border-t border-white/10 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             data-route-heading="about"
@@ -118,27 +119,27 @@ export default function Home() {
                       className="aspect-[16/10] w-full"
                       range={22}
                     />
-                    <div className="absolute bottom-3 left-3 rounded-xl border border-white/85 bg-white/92 px-3.5 py-2 text-xs font-semibold text-charcoal-900 shadow-sm backdrop-blur-md">
+                    <div className="absolute bottom-3 left-3 rounded-xl border border-white/15 bg-[#07090F]/82 px-3.5 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
                       Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
                     </div>
                   </div>
 
                   {/* Compact Readiness Strip inside Photo Card */}
                   <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                    <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                      <span className="font-semibold text-charcoal-800">All-Kerala Permits</span>
+                    <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                      <span className="font-semibold text-slate-200">All-Kerala Permits</span>
                     </div>
-                    <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/90 px-3 py-2.5 text-xs">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
-                      <span className="font-semibold text-charcoal-800">Sanitised AC Cabins</span>
+                    <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs">
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-[#E5A93C]" />
+                      <span className="font-semibold text-slate-200">Sanitised AC Cabins</span>
                     </div>
                     <a
                       href={COMPANY_INFO.phoneHref}
-                      className="flex items-center gap-2 rounded-xl border border-red-200/80 bg-brand-red-light/70 px-3 py-2.5 text-xs transition hover:bg-brand-red hover:text-white group"
+                      className="group flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/12 px-3 py-2.5 text-xs transition hover:bg-rose-600 hover:text-white"
                     >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-brand-red group-hover:text-white" />
-                      <span className="font-bold text-charcoal-900 tabular-nums group-hover:text-white">
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-rose-400 group-hover:text-white" />
+                      <span className="font-bold text-white tabular-nums">
                         {COMPANY_INFO.phoneDisplay}
                       </span>
                     </a>
@@ -211,7 +212,7 @@ export default function Home() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-red-600/20 transition hover:bg-brand-red-dark"
+                  className="cta-sheen inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-red-600/20 hover:bg-brand-red-dark"
                 >
                   <span>Know More About Us</span>
                   <ArrowRight className="h-4 w-4" />
@@ -229,18 +230,20 @@ export default function Home() {
       </section>
 
       {/* C. Featured Vehicles Interactive Showroom */}
-      <section className="border-t border-slate-200/80 py-14 sm:py-20">
+      <section className="border-t border-white/10 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             data-route-heading="vehicles"
             className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
           >
-            <SectionTitle
-              align="left"
-              eyebrow="Our Fleet Lineup"
-              title="Featured Vehicles for Every Route"
-              description="Choose from Force Urbania, 17, 19 & 26-seater Force Travellers, Toyota Innova, and our Bridal Mahindra Thar Roxx. Availability is confirmed upon enquiry."
-            />
+            <ParallaxLayer range={10}>
+              <SectionTitle
+                align="left"
+                eyebrow="Our Fleet Lineup"
+                title="Featured Vehicles for Every Route"
+                description="Choose from Force Urbania, 17, 19 & 26-seater Force Travellers, Toyota Innova, and our Bridal Mahindra Thar Roxx. Availability is confirmed upon enquiry."
+              />
+            </ParallaxLayer>
 
             <Link
               to="/vehicles"
@@ -267,7 +270,7 @@ export default function Home() {
                   aria-selected={active}
                   onClick={() => setFleetTab(tab.id)}
                   className={`relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-                    active ? 'text-white' : 'text-charcoal-700 hover:bg-white/70 hover:text-charcoal-950'
+                    active ? 'text-white' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                   }`}
                 >
                   {active && (
@@ -294,92 +297,107 @@ export default function Home() {
 
           {/* Light Glass Spotlight for Bridal Thar Roxx when showing All */}
           {fleetTab === 'all' && featuredBridalVehicle && (
-            <motion.article
-              data-route-stop="bridal"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.55, ease: LUXURY_EASE }}
-              className="glass-card-strong relative mt-10 grid grid-cols-1 overflow-hidden rounded-3xl lg:grid-cols-12"
-            >
-              <Link
-                to={`/vehicles/${featuredBridalVehicle.slug}`}
-                className="group relative block aspect-[16/10] overflow-hidden bg-charcoal-100 lg:col-span-6 lg:aspect-auto lg:min-h-[360px]"
+            <Tilt3DCard maxTilt={3.5} glareOpacity={0.18} className="mt-10 rounded-3xl">
+              <motion.article
+                data-route-stop="bridal"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.55, ease: LUXURY_EASE }}
+                className="glass-card-strong relative grid grid-cols-1 overflow-hidden rounded-3xl lg:grid-cols-12"
               >
-                <img
-                  src={featuredBridalVehicle.image}
-                  alt={`${featuredBridalVehicle.name} — ${featuredBridalVehicle.category}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal-950/35 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-brand-red px-3.5 py-1 text-xs font-semibold text-white shadow">
-                  {featuredBridalVehicle.category}
-                </span>
-              </Link>
-
-              <div className="relative flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-11">
-                <span className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
-                  <span className="h-0.5 w-5 bg-brand-red" />
-                  Signature Bridal Edition
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-extrabold text-charcoal-900 sm:text-3xl">
-                  {featuredBridalVehicle.name}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-charcoal-500">
-                  {featuredBridalVehicle.sampleModelHint}
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-charcoal-600 sm:text-base">
-                  {featuredBridalVehicle.fullDescription}
-                </p>
-
-                <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/90 bg-slate-100/80 p-4 text-xs text-charcoal-700 sm:grid-cols-3">
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 shrink-0 text-brand-red" />
-                    <dd className="font-semibold text-charcoal-900">{featuredBridalVehicle.seats}</dd>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Briefcase className="h-4 w-4 shrink-0 text-brand-red" />
-                    <dd className="font-semibold text-charcoal-900">{featuredBridalVehicle.luggage}</dd>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Snowflake className="h-4 w-4 shrink-0 text-brand-red" />
-                    <dd className="font-semibold text-charcoal-900">{featuredBridalVehicle.ac}</dd>
-                  </div>
-                </dl>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <Link
-                    to="/booking"
-                    state={{
-                      prefill: {
-                        vehicleCategory: featuredBridalVehicle.filterCategory,
-                        preferredVehicle: featuredBridalVehicle.name,
-                      },
-                    }}
-                    className="inline-flex items-center justify-center rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-brand-red-dark"
+                <Link
+                  to={`/vehicles/${featuredBridalVehicle.slug}`}
+                  className="group relative block aspect-[16/10] overflow-hidden bg-[#07090F] lg:col-span-6 lg:aspect-auto lg:min-h-[360px]"
+                >
+                  <ParallaxImage
+                    src={featuredBridalVehicle.image}
+                    alt={`${featuredBridalVehicle.name} — ${featuredBridalVehicle.category}`}
+                    className="h-full w-full"
+                    imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                    range={18}
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span
+                    style={{ transform: 'translateZ(28px)' }}
+                    className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#07090F]/80 px-3.5 py-1 text-xs font-semibold text-[#E5A93C] shadow backdrop-blur-md"
                   >
-                    Enquire Now
-                  </Link>
-                  <Link
-                    to={`/vehicles/${featuredBridalVehicle.slug}`}
-                    className="glass-btn-secondary inline-flex items-center justify-center gap-1.5 rounded-xl px-5 py-3.5 text-sm font-semibold"
+                    {featuredBridalVehicle.category}
+                  </span>
+                </Link>
+
+                <div className="relative flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-11">
+                  <span className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E5A93C]">
+                    <span className="h-0.5 w-5 bg-[#E5A93C]" />
+                    Signature Bridal Edition
+                  </span>
+                  <h3
+                    style={{ transform: 'translateZ(20px)' }}
+                    className="mt-3 font-display text-2xl font-extrabold text-white sm:text-3xl"
                   >
-                    <span>View Details</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
+                    {featuredBridalVehicle.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-slate-400">
+                    {featuredBridalVehicle.sampleModelHint}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    {featuredBridalVehicle.fullDescription}
+                  </p>
+
+                  <dl
+                    style={{ transform: 'translateZ(14px)' }}
+                    className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs text-slate-300 sm:grid-cols-3"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 shrink-0 text-[#E5A93C]" />
+                      <dd className="font-semibold text-white">{featuredBridalVehicle.seats}</dd>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Briefcase className="h-4 w-4 shrink-0 text-[#E5A93C]" />
+                      <dd className="font-semibold text-white">{featuredBridalVehicle.luggage}</dd>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Snowflake className="h-4 w-4 shrink-0 text-[#E5A93C]" />
+                      <dd className="font-semibold text-white">{featuredBridalVehicle.ac}</dd>
+                    </div>
+                  </dl>
+
+                  <div
+                    style={{ transform: 'translateZ(26px)' }}
+                    className="mt-7 flex flex-col gap-3 sm:flex-row"
+                  >
+                    <Link
+                      to="/booking"
+                      state={{
+                        prefill: {
+                          vehicleCategory: featuredBridalVehicle.filterCategory,
+                          preferredVehicle: featuredBridalVehicle.name,
+                        },
+                      }}
+                      className="cta-sheen inline-flex items-center justify-center rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 hover:bg-brand-red-dark"
+                    >
+                      Enquire Now
+                    </Link>
+                    <Link
+                      to={`/vehicles/${featuredBridalVehicle.slug}`}
+                      className="glass-btn-secondary inline-flex items-center justify-center gap-1.5 rounded-xl px-5 py-3.5 text-sm font-semibold"
+                    >
+                      <span>View Details</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </motion.article>
+              </motion.article>
+            </Tilt3DCard>
           )}
         </div>
       </section>
 
       {/* D. Why Choose Dlight? */}
-      <section className="surface-band-sky border-t border-slate-200/80 py-14 sm:py-20">
+      <section className="surface-band-sky border-t border-white/10 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div data-route-heading="why">
             <SectionTitle
@@ -404,10 +422,16 @@ export default function Home() {
                     transition={{ duration: 0.45, delay: index * 0.05, ease: LUXURY_EASE }}
                     className="glass-card group h-full rounded-2xl p-6"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-red-200 bg-brand-red-light text-brand-red transition-colors group-hover:bg-brand-red group-hover:text-white">
+                    <div
+                      style={{ transform: 'translateZ(22px)' }}
+                      className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-[#E5A93C] transition-colors group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white"
+                    >
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-5 font-display text-lg font-bold text-charcoal-900">
+                    <h3
+                      style={{ transform: 'translateZ(18px)' }}
+                      className="mt-5 font-display text-lg font-bold text-charcoal-900"
+                    >
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
@@ -422,7 +446,7 @@ export default function Home() {
       </section>
 
       {/* E. Travel Gallery Preview */}
-      <section className="border-t border-slate-200/80 py-14 sm:py-20">
+      <section className="border-t border-white/10 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
             data-route-heading="gallery"

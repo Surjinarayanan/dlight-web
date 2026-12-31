@@ -55,8 +55,10 @@ export default function Hero() {
     target: heroVisualRef,
     offset: ['start start', 'end start'],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
+  const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
+  const showcaseY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
 
   const [quickForm, setQuickForm] = useState({
     pickupLocation: '',
@@ -111,39 +113,39 @@ export default function Hero() {
 
   return (
     <section className="relative pb-14 lg:pb-24">
-      {/* Full-width Dark Obsidian Layered Hero (First Section Only) */}
+      {/* Full-width Deep Obsidian Layered Hero */}
       <div
         ref={heroVisualRef}
-        className="relative isolate overflow-hidden bg-charcoal-950"
+        className="relative isolate overflow-hidden bg-[#07090F]"
       >
-        {/* Layer 0: Full-bleed 4K background at clean low opacity */}
+        {/* Layer 0: Full-bleed 4K background with multi-layer scroll parallax */}
         <motion.img
           src={heroFleetSrc}
           alt=""
           aria-hidden="true"
-          style={{ y: bgY, scale: bgScale }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30 sm:opacity-40 will-change-transform"
+          style={prefersReducedMotion ? undefined : { y: bgY, scale: bgScale }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-28 sm:opacity-36 will-change-transform"
         />
 
         {/* Layer 0b: Multi-tiered directional & radial dark scrims */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal-950/92 via-charcoal-950/58 to-charcoal-950/28"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07090F]/95 via-[#07090F]/68 to-[#07090F]/30"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(220,38,38,0.16),_transparent_58%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(229,169,60,0.14),_transparent_60%)]"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-charcoal-950/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#07090F]/80 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-charcoal-950 via-charcoal-950/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#07090F] via-[#07090F]/80 to-transparent"
           aria-hidden="true"
         />
 
-        {/* Layer 0c: Interactive 3D Three.js highland terrain & orbital rings */}
+        {/* Layer 0c: Interactive 3D Three.js Earth Globe, Flight Arcs, Highland Terrain & Rings */}
         {supportsWebGL && !prefersReducedMotion && (
           <WebGLErrorBoundary fallback={null}>
             <Suspense fallback={null}>
@@ -152,16 +154,19 @@ export default function Hero() {
           </WebGLErrorBoundary>
         )}
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-22 sm:px-6 sm:pt-16 sm:pb-26 lg:px-8 lg:pt-20 lg:pb-34">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-22 sm:px-6 sm:pt-16 sm:pb-26 lg:px-8 lg:pt-20 lg:pb-34">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Editorial Copy & CTAs */}
-            <div className="lg:col-span-5">
+            <motion.div
+              style={prefersReducedMotion ? undefined : { y: copyY }}
+              className="lg:col-span-5"
+            >
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: LUXURY_EASE }}
               >
-                <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-charcoal-900/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
+                <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#0C1220]/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-red" />
@@ -170,22 +175,33 @@ export default function Hero() {
                 </span>
               </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: LUXURY_EASE }}
-                className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
-              >
-                Your Journey,{' '}
-                <span className="block bg-gradient-to-r from-red-400 via-brand-red to-red-500 bg-clip-text text-transparent">
-                  Our Responsibility.
+              <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: prefersReducedMotion ? 0 : '105%', opacity: prefersReducedMotion ? 1 : 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.65, delay: 0.08, ease: LUXURY_EASE }}
+                    className="block"
+                  >
+                    Your Journey,{' '}
+                  </motion.span>
                 </span>
-              </motion.h1>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: prefersReducedMotion ? 0 : '105%', opacity: prefersReducedMotion ? 1 : 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.72, delay: 0.18, ease: LUXURY_EASE }}
+                    className="font-editorial block bg-gradient-to-r from-red-400 via-brand-red to-amber-300 bg-clip-text italic text-transparent"
+                  >
+                    Our Responsibility.
+                  </motion.span>
+                </span>
+              </h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2, ease: LUXURY_EASE }}
+                transition={{ duration: 0.6, delay: 0.24, ease: LUXURY_EASE }}
                 className="mt-5 max-w-lg text-base leading-relaxed text-charcoal-200 sm:text-lg"
               >
                 Travel comfortably, explore freely and make every journey memorable with Dlight
@@ -195,19 +211,19 @@ export default function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.28, ease: LUXURY_EASE }}
+                transition={{ duration: 0.55, delay: 0.3, ease: LUXURY_EASE }}
                 className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
               >
                 <Link
                   to="/vehicles"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red-dark"
+                  className="cta-sheen group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 hover:bg-brand-red-dark"
                 >
                   <span>Explore Our Vehicles</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/booking"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-charcoal-900"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white hover:text-[#07090F] hover:shadow-[0_12px_28px_-10px_rgba(255,255,255,0.3)]"
                 >
                   <span>Book Your Journey</span>
                 </Link>
@@ -217,7 +233,7 @@ export default function Hero() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.38 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
                 className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-white/10 pt-5 text-xs font-medium text-charcoal-200"
               >
                 {HERO_HIGHLIGHTS.map((item) => (
@@ -227,10 +243,11 @@ export default function Hero() {
                   </div>
                 ))}
               </motion.div>
-            </div>
+            </motion.div>
 
             {/* Layer 1 & 2: Main 4K Fleet Image in Dark Glass Layered Overlay */}
             <motion.div
+              style={prefersReducedMotion ? undefined : { y: showcaseY }}
               initial={{ opacity: 0, y: 22, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.14, ease: LUXURY_EASE }}
@@ -250,24 +267,30 @@ export default function Hero() {
 
               {/* Main 3D-tilted 4K fleet showcase frame */}
               <Tilt3DCard maxTilt={5} glareOpacity={0.22}>
-                <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-charcoal-950 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
+                <div className="group relative overflow-hidden rounded-3xl border border-white/20 bg-[#07090F] shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
                   <div className="aspect-[16/9] w-full overflow-hidden">
                     <img
                       src={heroFleetSrc}
                       alt={siteSettings.heroFleetAlt}
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
 
-                {/* Floating top-right glass badge */}
-                <div className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/20 bg-charcoal-950/90 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl backdrop-blur-xl sm:inline-flex">
-                  <ShieldCheck className="h-3.5 w-3.5 text-red-400" />
+                {/* Floating top-right glass badge with translateZ depth */}
+                <div
+                  style={{ transform: 'translateZ(34px)' }}
+                  className="pointer-events-none absolute -top-3.5 right-5 hidden items-center gap-2 rounded-full border border-white/20 bg-[#0B101D]/92 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl backdrop-blur-xl sm:inline-flex"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#E5A93C]" />
                   <span>Chauffeur-Driven AC Coaches &middot; Kerala</span>
                 </div>
 
-                {/* Floating bottom-left layered glass caption card */}
-                <div className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-charcoal-950/90 px-4 py-2.5 shadow-2xl backdrop-blur-xl sm:mx-6">
+                {/* Floating bottom-left layered glass caption card with translateZ depth */}
+                <div
+                  style={{ transform: 'translateZ(26px)' }}
+                  className="relative z-10 mx-4 -mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-[#0B101D]/92 px-4 py-2.5 shadow-2xl backdrop-blur-xl sm:mx-6"
+                >
                   <div className="flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-brand-red" />
                     <span className="font-display text-xs font-bold tracking-wide text-white sm:text-sm">
@@ -284,26 +307,26 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Overlapping Light Glass Quick Booking Enquiry Panel */}
+      {/* Overlapping Smoked-Glass Quick Booking Enquiry Panel */}
       <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:-mt-20 lg:px-8">
         <motion.div
           data-route-stop="enquiry"
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: LUXURY_EASE }}
-          className="glass-card-strong rounded-3xl p-5 sm:p-6 lg:p-8"
+          className="glass-card-strong rounded-3xl border border-white/12 p-5 sm:p-6 lg:p-8"
         >
-          <div className="mb-5 flex flex-col justify-between gap-2 border-b border-charcoal-200/70 pb-4 sm:flex-row sm:items-center">
+          <div className="mb-5 flex flex-col justify-between gap-2 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-display text-lg font-bold text-charcoal-900 sm:text-xl">
+              <h2 className="font-display text-lg font-bold text-white sm:text-xl">
                 Quick Ride Enquiry
               </h2>
-              <p className="text-xs text-charcoal-600 sm:text-sm">
+              <p className="text-xs text-slate-400 sm:text-sm">
                 Select your route and preferred vehicle to pre-fill your booking request
               </p>
             </div>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1 text-xs font-semibold text-emerald-800 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1 text-xs font-semibold text-emerald-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Enquiry-based &middot; Quick WhatsApp quote
             </span>
           </div>
@@ -439,7 +462,7 @@ export default function Hero() {
               </p>
               <button
                 type="submit"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-charcoal-900 px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-red hover:shadow-md active:translate-y-0 sm:w-auto"
+                className="cta-sheen group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E5A93C] to-amber-400 px-7 py-3 text-sm font-bold text-[#07090F] shadow-lg shadow-amber-950/30 sm:w-auto"
               >
                 <Search className="h-4 w-4" />
                 <span>Find Your Ride</span>

@@ -105,7 +105,7 @@ export default function VehicleDetails() {
               className="lg:col-span-7"
             >
               <div className="glass-card overflow-hidden rounded-3xl">
-                <div className="group relative aspect-[16/10] bg-charcoal-100">
+                <div className="group relative aspect-[16/10] bg-[#07090F]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activePhoto.src}
@@ -119,7 +119,7 @@ export default function VehicleDetails() {
                     />
                   </AnimatePresence>
 
-                  <span className="absolute left-4 top-4 rounded-full border border-white/85 bg-white/92 px-3.5 py-1 text-xs font-bold text-charcoal-900 shadow-sm backdrop-blur-md">
+                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#07090F]/80 px-3.5 py-1 text-xs font-bold text-[#E5A93C] shadow-sm backdrop-blur-md">
                     {vehicle.category}
                   </span>
 
@@ -127,7 +127,7 @@ export default function VehicleDetails() {
                     type="button"
                     onClick={() => setZoomOpen(true)}
                     aria-label="Expand vehicle photograph"
-                    className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-charcoal-950/75 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:border-brand-red hover:bg-brand-red"
+                    className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#0B101D]/85 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:border-brand-red hover:bg-brand-red"
                   >
                     <Expand className="h-3.5 w-3.5" />
                     <span>Expand View</span>
@@ -135,7 +135,7 @@ export default function VehicleDetails() {
                 </div>
 
                 {activePhoto.caption && (
-                  <div className="border-t border-slate-200/70 bg-white/75 px-5 py-3 text-xs font-medium text-charcoal-600">
+                  <div className="border-t border-white/10 bg-[#0B101D]/85 px-5 py-3 text-xs font-medium text-slate-300">
                     {activePhoto.caption}
                   </div>
                 )}
@@ -194,7 +194,7 @@ export default function VehicleDetails() {
                     return (
                       <div
                         key={spec.label}
-                        className="rounded-xl border border-charcoal-200/60 bg-white/55 p-3.5 backdrop-blur-md"
+                        className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-md"
                       >
                         <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-charcoal-500">
                           <Icon className="h-3.5 w-3.5 text-brand-red" />
@@ -209,7 +209,7 @@ export default function VehicleDetails() {
                 </dl>
 
                 {/* Passenger Information */}
-                <div className="mt-6 rounded-2xl border border-charcoal-200/60 bg-white/55 p-4 backdrop-blur-md">
+                <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
                   <h2 className="font-display text-sm font-bold text-charcoal-900">
                     Passenger &amp; Comfort Guidance
                   </h2>
@@ -222,7 +222,7 @@ export default function VehicleDetails() {
                       {vehicle.idealFor.map((tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-1 rounded-lg border border-charcoal-200/70 bg-white/80 px-2.5 py-1 text-xs font-medium text-charcoal-700"
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-slate-200"
                         >
                           <CheckCircle2 className="h-3 w-3 text-brand-red" />
                           <span>{tag}</span>
@@ -290,20 +290,20 @@ export default function VehicleDetails() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setZoomOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal-950/92 p-4 backdrop-blur-lg"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060A]/94 p-4 backdrop-blur-lg"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.caption || vehicle.name}
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-charcoal-900/95 ring-1 ring-white/20 backdrop-blur-2xl"
+              className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-[#0B101D]/96 ring-1 ring-white/15 backdrop-blur-2xl"
             >
               <button
                 type="button"
                 onClick={() => setZoomOpen(false)}
                 aria-label="Close expanded photo"
-                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal-900/80 text-white hover:bg-brand-red"
+                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#07090F]/85 text-white hover:bg-brand-red"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -313,7 +313,7 @@ export default function VehicleDetails() {
                 className="max-h-[82vh] w-full bg-black object-contain"
               />
               {activePhoto.caption && (
-                <p className="border-t border-white/10 bg-charcoal-900 px-5 py-3 text-sm text-charcoal-200">
+                <p className="border-t border-white/10 bg-[#0B101D] px-5 py-3 text-sm text-slate-300">
                   {activePhoto.caption}
                 </p>
               )}

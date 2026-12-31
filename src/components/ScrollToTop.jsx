@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { smoothScrollToTop } from '../utils/smoothScroll';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -12,9 +13,8 @@ export default function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    smoothScrollToTop();
   }, [pathname, hash]);
 
   return null;
 }
-

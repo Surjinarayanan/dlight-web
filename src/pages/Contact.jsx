@@ -93,7 +93,7 @@ export default function Contact() {
       />
 
       {/* Header */}
-      <section className="surface-band-sky border-b border-slate-200/80 py-12 sm:py-16">
+      <section className="surface-band-sky border-b border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
             <span className="h-0.5 w-6 bg-brand-red" />
@@ -133,16 +133,16 @@ export default function Contact() {
                   );
 
                   return (
-                    <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+                    <div className="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-500/12 p-4 text-sm text-emerald-100">
                       <div className="flex items-start gap-3">
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                         <div className="flex-1">
-                          <p className="font-bold">
+                          <p className="font-bold text-white">
                             {isEmailed
                               ? `Message Sent (${sentInfo.referenceId})`
                               : `Message Ready to Send (${sentInfo.referenceId})`}
                           </p>
-                          <p className="mt-0.5 text-xs text-emerald-800">
+                          <p className="mt-0.5 text-xs text-emerald-200/90">
                             {isEmailed ? (
                               <>
                                 Thank you, {sentInfo.payload.name}. Your message has been emailed to{' '}
@@ -161,7 +161,7 @@ export default function Contact() {
                             {!isEmailed && (
                               <a
                                 href={sentInfo.mailtoUrl}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-xs transition hover:bg-emerald-100/60"
+                                className="glass-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
                               >
                                 <Mail className="h-3.5 w-3.5" />
                                 <span>Open in Email App</span>
@@ -184,12 +184,12 @@ export default function Contact() {
                 })()}
 
                 {submitError && (
-                  <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                  <div className="mt-5 rounded-xl border border-rose-400/35 bg-rose-500/12 p-4 text-sm text-rose-100">
                     <div className="flex items-start gap-3">
                       <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" />
                       <div className="flex-1">
-                        <p className="font-bold">Email delivery failed</p>
-                        <p className="mt-0.5 text-xs text-red-800">
+                        <p className="font-bold text-white">Email delivery failed</p>
+                        <p className="mt-0.5 text-xs text-rose-200/90">
                           {submitError.message} Please reach us directly using WhatsApp, Email, or
                           call{' '}
                           <a href={COMPANY_INFO.phoneHref} className="font-semibold underline">
@@ -210,7 +210,7 @@ export default function Contact() {
                           {submitError.mailtoUrl && (
                             <a
                               href={submitError.mailtoUrl}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-900 shadow-xs transition hover:bg-red-100/50"
+                              className="glass-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
                             >
                               <Mail className="h-3.5 w-3.5" />
                               <span>Open in Email App</span>
@@ -368,7 +368,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-red-dark disabled:opacity-60"
+                      className="cta-sheen inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-red-dark disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>

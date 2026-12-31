@@ -1,9 +1,15 @@
 import { useRef } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { LUXURY_EASE } from '../utils/motion';
 
 /**
- * Hairline scroll progress bar pinned to the top edge of the viewport.
+ * Sleek gradient scroll progress bar pinned to the very top edge of the viewport.
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -16,36 +22,75 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-brand-red"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#E5A93C] via-brand-red to-[#E5A93C] shadow-[0_0_12px_rgba(229,169,60,0.5)]"
       aria-hidden="true"
     />
   );
 }
 
 /**
- * Masked editorial reveal container for smooth entrance on scroll.
+ * Masked 3D perspective editorial reveal container for smooth entrance on scroll.
+ * Settles subtle rotateX depth without ever leaving content permanently hidden.
  */
 export function EditorialReveal({
   children,
   delay = 0,
-  y = 22,
+  y = 24,
+  rotateX = 6,
   className = '',
 }) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div style={{ perspective: '1100px' }} className={className}>
+      <motion.div
+        initial={{ opacity: 0, y, rotateX }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.62, delay, ease: LUXURY_EASE }}
+        className="will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
 /**
- * Subtle scroll-linked parallax wrapper for editorial travel photographs.
+ * Subtle scroll-linked parallax wrapper for section headers or decorative elements.
+ */
+export function ParallaxLayer({
+  children,
+  range = 20,
+  className = '',
+}) {
+  const ref = useRef(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [range, -range]);
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div
+        style={prefersReduced ? undefined : { y }}
+        className="will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked parallax wrapper for editorial photographs & banners:
+ * smoothly pans vertically AND scales (1.09 -> 1.0) as the user scrolls past.
  */
 export function ParallaxImage({
   src,
@@ -56,11 +101,13 @@ export function ParallaxImage({
   range = 28,
 }) {
   const containerRef = useRef(null);
+  const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
   const y = useTransform(scrollYProgress, [0, 1], [-range, range]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1.04, 1.0]);
 
   return (
     <div ref={containerRef} className={`overflow-hidden ${className}`}>
@@ -68,7 +115,7 @@ export function ParallaxImage({
         src={src}
         alt={alt}
         loading={loading}
-        style={{ y, scale: 1.08 }}
+        style={prefersReduced ? undefined : { y, scale }}
         className={`h-full w-full object-cover will-change-transform ${imgClassName}`}
       />
     </div>

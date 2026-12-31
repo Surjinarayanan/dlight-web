@@ -8,15 +8,16 @@ import {
 } from 'framer-motion';
 
 /**
- * Interactive 3D perspective tilt container with dynamic frosted specular sheen.
- * Falls back cleanly when reduced-motion is active or on coarse touch pointers.
+ * Interactive 3D perspective tilt container with dynamic frosted specular glare
+ * and preserve-3d depth support for layered inner titles, prices, and buttons.
+ * Disables pointer tilt smoothly on touch devices and prefers-reduced-motion.
  */
 export default function Tilt3DCard({
   children,
   className = '',
   maxTilt = 7,
-  glareOpacity = 0.22,
-  scaleOnHover = 1.012,
+  glareOpacity = 0.24,
+  scaleOnHover = 1.015,
 }) {
   const cardRef = useRef(null);
   const prefersReduced = useReducedMotion();
@@ -27,17 +28,19 @@ export default function Tilt3DCard({
   const rawGlareY = useMotionValue(50);
   const rawGlareOpacity = useMotionValue(0);
 
-  const springConfig = { stiffness: 260, damping: 24, mass: 0.6 };
+  const springConfig = { stiffness: 250, damping: 24, mass: 0.6 };
   const rotateX = useSpring(rawRotateX, springConfig);
   const rotateY = useSpring(rawRotateY, springConfig);
   const glareX = useSpring(rawGlareX, springConfig);
   const glareY = useSpring(rawGlareY, springConfig);
   const glareAlpha = useSpring(rawGlareOpacity, { stiffness: 220, damping: 26 });
 
-  const glareBackground = useMotionTemplate`radial-gradient(420px circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, ${glareAlpha}), transparent 62%)`;
+  const glareBackground = useMotionTemplate`radial-gradient(460px circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, ${glareAlpha}), rgba(220, 38, 38, calc(${glareAlpha} * 0.14)) 38%, transparent 66%)`;
 
   const handlePointerMove = (e) => {
     if (prefersReduced || e.pointerType === 'touch') return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches) return;
+
     const el = cardRef.current;
     if (!el) return;
 
@@ -64,7 +67,7 @@ export default function Tilt3DCard({
   };
 
   return (
-    <div style={{ perspective: '1150px' }} className="h-full">
+    <div style={{ perspective: '1200px' }} className="h-full">
       <motion.div
         ref={cardRef}
         onPointerMove={handlePointerMove}
@@ -93,4 +96,3 @@ export default function Tilt3DCard({
     </div>
   );
 }
-

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
@@ -12,6 +12,7 @@ import {
   ScrollProgressBar,
 } from './components/MotionPrimitives';
 import Home from './pages/Home';
+import { initSmoothMomentumScroll } from './utils/smoothScroll';
 
 const About = lazy(() => import('./pages/About'));
 const Vehicles = lazy(() => import('./pages/Vehicles'));
@@ -131,21 +132,25 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  useEffect(() => {
+    return initSmoothMomentumScroll();
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollProgressBar />
         <ScrollToTop />
-        <Toaster position="top-right" richColors closeButton />
+        <Toaster theme="dark" position="top-right" richColors closeButton />
 
-        <div className="relative flex min-h-screen flex-col bg-[#f4f5f7] text-charcoal-900">
-          {/* Scrolling Low-Opacity Light Cartographic Map Canvas */}
+        <div className="relative flex min-h-screen flex-col bg-[#07090F] text-slate-100">
+          {/* Scrolling Midnight Architectural Cartographic Map Canvas */}
           <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
             <MapBackgroundLayer />
-            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-white/30 blur-[140px]" />
-            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-sky-100/25 blur-[140px]" />
-            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-emerald-50/25 blur-[140px]" />
-            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-amber-50/25 blur-[140px]" />
+            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-amber-500/[0.06] blur-[150px]" />
+            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-sky-500/[0.06] blur-[150px]" />
+            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-rose-500/[0.05] blur-[150px]" />
+            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-emerald-500/[0.05] blur-[150px]" />
           </div>
 
           <Navbar />

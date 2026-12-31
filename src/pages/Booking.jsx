@@ -37,7 +37,7 @@ export default function Booking() {
       />
 
       {/* Page Header */}
-      <section className="surface-band-sky border-b border-slate-200/80 py-12 sm:py-16">
+      <section className="surface-band-sky border-b border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
             <span className="h-0.5 w-6 bg-brand-red" />
@@ -81,7 +81,7 @@ export default function Booking() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-900 text-xs font-bold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-xs font-bold text-white">
                       2
                     </span>
                     <div>
@@ -95,7 +95,7 @@ export default function Booking() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-900 text-xs font-bold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-xs font-bold text-white">
                       3
                     </span>
                     <div>
@@ -185,7 +185,7 @@ export default function Booking() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-charcoal-200/60 bg-white/60 p-3.5 text-xs text-charcoal-600">
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-xs text-slate-300">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-charcoal-500" />
                   <p>
                     No online payment is collected on this form. Enquiries are reviewed manually to

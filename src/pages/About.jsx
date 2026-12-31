@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import SectionTitle from '../components/SectionTitle';
+import Tilt3DCard from '../components/Tilt3DCard';
 import CallToAction from '../components/CallToAction';
 import {
   EditorialReveal,
@@ -62,13 +63,15 @@ export default function About() {
 
       {/* Hero Banner */}
       <section className="relative overflow-hidden py-20 sm:py-28">
-        <img
+        <ParallaxImage
           src={resolveMediaPath(siteSettings.aboutBannerImage)}
           alt={siteSettings.aboutBannerAlt}
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          loading="eager"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+          range={26}
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#edf1f7] via-[#edf1f7]/78 to-[#edf1f7]/50"
+          className="absolute inset-0 bg-gradient-to-t from-[#07090F] via-[#07090F]/80 to-[#07090F]/50"
           aria-hidden="true"
         />
 
@@ -79,7 +82,7 @@ export default function About() {
             transition={{ duration: 0.45 }}
             className="glass-card-strong max-w-3xl rounded-3xl p-7 sm:p-10"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-brand-red-light px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-red">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5A93C]">
               About Dlight Travel Mates
             </span>
             <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
@@ -137,61 +140,67 @@ export default function About() {
             </div>
 
             <EditorialReveal className="lg:col-span-6">
-              <div className="glass-card overflow-hidden rounded-3xl">
-                <ParallaxImage
-                  src={resolveMediaPath(siteSettings.aboutStoryImage)}
-                  alt={siteSettings.aboutStoryAlt}
-                  className="aspect-[16/10] w-full"
-                  range={20}
-                />
-              </div>
+              <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
+                <div className="glass-card overflow-hidden rounded-3xl">
+                  <ParallaxImage
+                    src={resolveMediaPath(siteSettings.aboutStoryImage)}
+                    alt={siteSettings.aboutStoryAlt}
+                    className="aspect-[16/10] w-full"
+                    range={20}
+                  />
+                </div>
+              </Tilt3DCard>
             </EditorialReveal>
           </div>
         </div>
       </section>
 
       {/* Mission & Vision */}
-      <section className="border-t border-charcoal-200/50 bg-white/25 py-16 sm:py-20">
+      <section className="border-t border-white/10 bg-[#0B101D]/55 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="glass-card rounded-2xl p-8"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-red-200 bg-brand-red-light text-brand-red">
-                <Target className="h-6 w-6" />
-              </div>
-              <h2 className="mt-5 font-display text-2xl font-bold text-charcoal-900">
-                Our Mission
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
-                To deliver clean, comfortable, and punctual vehicle rental experiences across Kerala
-                through transparent booking enquiries, attentive drivers, and reliable customer care
-                for every kilometre travelled.
-              </p>
-            </motion.div>
+            <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="h-full rounded-2xl">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                className="glass-card h-full rounded-2xl p-8"
+              >
+                <div style={{ transform: 'translateZ(20px)' }} className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-[#E5A93C]">
+                  <Target className="h-6 w-6" />
+                </div>
+                <h2 style={{ transform: 'translateZ(16px)' }} className="mt-5 font-display text-2xl font-bold text-charcoal-900">
+                  Our Mission
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
+                  To deliver clean, comfortable, and punctual vehicle rental experiences across Kerala
+                  through transparent booking enquiries, attentive drivers, and reliable customer care
+                  for every kilometre travelled.
+                </p>
+              </motion.div>
+            </Tilt3DCard>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className="glass-card rounded-2xl p-8"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-charcoal-900 text-white">
-                <Eye className="h-6 w-6" />
-              </div>
-              <h2 className="mt-5 font-display text-2xl font-bold text-charcoal-900">
-                Our Vision
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
-                To become a household name in Kerala road travel—recognized by families, visitors,
-                corporate teams, and wedding planners alike as a travel mate they can trust without
-                hesitation.
-              </p>
-            </motion.div>
+            <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="h-full rounded-2xl">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ delay: 0.08 }}
+                className="glass-card h-full rounded-2xl p-8"
+              >
+                <div style={{ transform: 'translateZ(20px)' }} className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                  <Eye className="h-6 w-6" />
+                </div>
+                <h2 style={{ transform: 'translateZ(16px)' }} className="mt-5 font-display text-2xl font-bold text-charcoal-900">
+                  Our Vision
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
+                  To become a household name in Kerala road travel—recognized by families, visitors,
+                  corporate teams, and wedding planners alike as a travel mate they can trust without
+                  hesitation.
+                </p>
+              </motion.div>
+            </Tilt3DCard>
           </div>
         </div>
       </section>
@@ -209,20 +218,19 @@ export default function About() {
             {VALUES.map((val) => {
               const Icon = val.icon;
               return (
-                <div
-                  key={val.title}
-                  className="glass-card rounded-2xl p-7"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red text-white shadow-sm">
-                    <Icon className="h-6 w-6" />
+                <Tilt3DCard key={val.title} maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
+                  <div className="glass-card h-full rounded-2xl p-7">
+                    <div style={{ transform: 'translateZ(20px)' }} className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red text-white shadow-sm">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 style={{ transform: 'translateZ(16px)' }} className="mt-5 font-display text-xl font-bold text-charcoal-900">
+                      {val.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-charcoal-600">
+                      {val.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-charcoal-900">
-                    {val.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-600">
-                    {val.description}
-                  </p>
-                </div>
+                </Tilt3DCard>
               );
             })}
           </div>
@@ -230,7 +238,7 @@ export default function About() {
       </section>
 
       {/* Why Choose Dlight & Commitment */}
-      <section className="border-t border-charcoal-200/50 bg-white/25 py-16 sm:py-24">
+      <section className="border-t border-white/10 bg-[#0B101D]/55 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Why Choose Dlight"
@@ -242,18 +250,17 @@ export default function About() {
             {WHY_CHOOSE_ITEMS.map((item) => {
               const Icon = WHY_ICONS[item.iconName] || ShieldCheck;
               return (
-                <div
-                  key={item.id}
-                  className="glass-card rounded-2xl p-6"
-                >
-                  <Icon className="h-6 w-6 text-brand-red" />
-                  <h3 className="mt-4 font-display text-lg font-bold text-charcoal-900">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
-                    {item.description}
-                  </p>
-                </div>
+                <Tilt3DCard key={item.id} maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
+                  <div className="glass-card h-full rounded-2xl p-6">
+                    <Icon className="h-6 w-6 text-brand-red" />
+                    <h3 style={{ transform: 'translateZ(16px)' }} className="mt-4 font-display text-lg font-bold text-charcoal-900">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
+                      {item.description}
+                    </p>
+                  </div>
+                </Tilt3DCard>
               );
             })}
           </div>

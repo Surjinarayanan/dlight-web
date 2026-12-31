@@ -67,13 +67,19 @@ export default function GalleryGrid({ items, columnsClassName }) {
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/25 to-transparent opacity-85 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07090F]/92 via-[#07090F]/30 to-transparent opacity-85 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
 
-              <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-charcoal-900 opacity-90 shadow-md backdrop-blur-md transition-all duration-300 sm:scale-75 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100">
+              <div
+                style={{ transform: 'translateZ(26px)' }}
+                className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#0B101D]/85 text-white opacity-90 shadow-md backdrop-blur-md transition-all duration-300 sm:scale-75 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100"
+              >
                 <Expand className="h-4 w-4" />
               </div>
 
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+              <div
+                style={{ transform: 'translateZ(20px)' }}
+                className="absolute inset-x-0 bottom-0 p-4 text-white transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
+              >
                 <span className="inline-block rounded-md bg-brand-red px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                   {item.category}
                 </span>
@@ -100,7 +106,7 @@ export default function GalleryGrid({ items, columnsClassName }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal-950/94 p-4 backdrop-blur-lg sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060A]/94 p-4 backdrop-blur-lg sm:p-6"
             onClick={() => setLightboxState({ index: null, direction: 1 })}
             role="dialog"
             aria-modal="true"
@@ -112,7 +118,7 @@ export default function GalleryGrid({ items, columnsClassName }) {
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.28, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-charcoal-900/95 shadow-2xl ring-1 ring-white/20 backdrop-blur-2xl"
+              className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-[#0B101D]/96 shadow-2xl ring-1 ring-white/15 backdrop-blur-2xl"
             >
               {/* Top Bar */}
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5 sm:px-6">
@@ -156,7 +162,7 @@ export default function GalleryGrid({ items, columnsClassName }) {
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous image"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-charcoal-900/80 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:scale-105 hover:bg-brand-red"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0B101D]/85 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:scale-105 hover:bg-brand-red"
                     >
                       <ChevronLeft className="h-6 w-6" />
                     </button>
@@ -164,7 +170,7 @@ export default function GalleryGrid({ items, columnsClassName }) {
                       type="button"
                       onClick={handleNext}
                       aria-label="Next image"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-charcoal-900/80 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:scale-105 hover:bg-brand-red"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0B101D]/85 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:scale-105 hover:bg-brand-red"
                     >
                       <ChevronRight className="h-6 w-6" />
                     </button>

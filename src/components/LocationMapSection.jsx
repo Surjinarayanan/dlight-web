@@ -20,7 +20,7 @@ import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsap
 export function GoogleMapCard({ heightClass = 'h-[340px] sm:h-[400px]' }) {
   return (
     <div className="glass-card-strong flex h-full flex-col overflow-hidden rounded-3xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-charcoal-200/70 bg-white/75 px-4 py-3 text-xs backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0B101D]/85 px-4 py-3 text-xs backdrop-blur-md">
         <div className="flex items-center gap-2 font-semibold text-charcoal-900">
           <span className="inline-flex h-2.5 w-2.5 rounded-full bg-brand-red" aria-hidden="true" />
           <span>{COMPANY_INFO.address}</span>
@@ -36,7 +36,7 @@ export function GoogleMapCard({ heightClass = 'h-[340px] sm:h-[400px]' }) {
         </a>
       </div>
 
-      <div className={`relative w-full flex-1 bg-charcoal-100 ${heightClass}`}>
+      <div className={`relative w-full flex-1 bg-[#07090F] ${heightClass}`}>
         <iframe
           src={COMPANY_INFO.mapsEmbedUrl}
           title={`${COMPANY_INFO.name} — ${COMPANY_INFO.address}`}
@@ -47,7 +47,7 @@ export function GoogleMapCard({ heightClass = 'h-[340px] sm:h-[400px]' }) {
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-charcoal-200/70 bg-white/75 px-4 py-3 text-xs backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0B101D]/85 px-4 py-3 text-xs backdrop-blur-md">
         <span className="font-medium text-charcoal-600 tabular-nums">
           GPS: {COMPANY_INFO.mapsCoords.label}
         </span>
@@ -88,7 +88,7 @@ export default function LocationMapSection() {
   return (
     <section
       id="location-map"
-      className="surface-band-mint border-t border-slate-200/80 py-14 sm:py-20"
+      className="surface-band-mint border-t border-white/10 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-route-heading="map">
@@ -110,7 +110,7 @@ export default function LocationMapSection() {
             className="glass-card-strong flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5"
           >
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-brand-red-light px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E5A93C]">
                 <MapPin className="h-3.5 w-3.5" />
                 <span>Kaduthuruthy Base · 686604</span>
               </div>
@@ -196,7 +196,7 @@ export default function LocationMapSection() {
                 href={COMPANY_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-4 py-3 text-xs font-semibold text-white shadow-sm shadow-red-600/20 transition hover:bg-brand-red-dark"
+                className="cta-sheen inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-4 py-3 text-xs font-semibold text-white shadow-sm shadow-red-600/20 hover:bg-brand-red-dark"
               >
                 <Navigation className="h-4 w-4" />
                 <span>Get Directions</span>
