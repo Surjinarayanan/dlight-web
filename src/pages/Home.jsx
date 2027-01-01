@@ -27,6 +27,7 @@ import LocationMapSection from '../components/LocationMapSection';
 import CallToAction from '../components/CallToAction';
 import {
   EditorialReveal,
+  ParallaxColumn,
   ParallaxImage,
   ParallaxLayer,
 } from '../components/MotionPrimitives';
@@ -107,48 +108,51 @@ export default function Home() {
             className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
           >
             <EditorialReveal className="lg:col-span-6">
-              <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
-                <div
-                  data-route-stop="about-left"
-                  className="glass-card-strong overflow-hidden rounded-3xl p-4 sm:p-5"
-                >
-                  <div className="relative overflow-hidden rounded-2xl">
-                    <ParallaxImage
-                      src={resolveMediaPath(siteSettings.homeAboutImage)}
-                      alt={siteSettings.homeAboutAlt}
-                      className="aspect-[16/10] w-full"
-                      range={22}
-                    />
-                    <div className="absolute bottom-3 left-3 rounded-xl border border-white/15 bg-[#07090F]/82 px-3.5 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
-                      Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
+              <ParallaxLayer range={16} desktopOnly>
+                <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
+                  <div
+                    data-route-stop="about-left"
+                    className="glass-card-strong overflow-hidden rounded-3xl p-4 sm:p-5"
+                  >
+                    <div className="relative overflow-hidden rounded-2xl">
+                      <ParallaxImage
+                        src={resolveMediaPath(siteSettings.homeAboutImage)}
+                        alt={siteSettings.homeAboutAlt}
+                        className="aspect-[16/10] w-full"
+                        range={28}
+                      />
+                      <div className="absolute bottom-3 left-3 rounded-xl border border-white/15 bg-[#07090F]/82 px-3.5 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-md">
+                        Serving routes across Kerala &middot; Highways, Hills &amp; Backwaters
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Compact Readiness Strip inside Photo Card */}
-                  <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                    <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                      <span className="font-semibold text-slate-200">All-Kerala Permits</span>
+                    {/* Compact Readiness Strip inside Photo Card */}
+                    <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                      <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                        <span className="font-semibold text-slate-200">All-Kerala Permits</span>
+                      </div>
+                      <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs">
+                        <ShieldCheck className="h-4 w-4 shrink-0 text-[#E5A93C]" />
+                        <span className="font-semibold text-slate-200">Sanitised AC Cabins</span>
+                      </div>
+                      <a
+                        href={COMPANY_INFO.phoneHref}
+                        className="group flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/12 px-3 py-2.5 text-xs transition hover:bg-rose-600 hover:text-white"
+                      >
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-rose-400 group-hover:text-white" />
+                        <span className="font-bold text-white tabular-nums">
+                          {COMPANY_INFO.phoneDisplay}
+                        </span>
+                      </a>
                     </div>
-                    <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-[#E5A93C]" />
-                      <span className="font-semibold text-slate-200">Sanitised AC Cabins</span>
-                    </div>
-                    <a
-                      href={COMPANY_INFO.phoneHref}
-                      className="group flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/12 px-3 py-2.5 text-xs transition hover:bg-rose-600 hover:text-white"
-                    >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-rose-400 group-hover:text-white" />
-                      <span className="font-bold text-white tabular-nums">
-                        {COMPANY_INFO.phoneDisplay}
-                      </span>
-                    </a>
                   </div>
-                </div>
-              </Tilt3DCard>
+                </Tilt3DCard>
+              </ParallaxLayer>
             </EditorialReveal>
 
             <EditorialReveal delay={0.08} className="lg:col-span-6">
+              <ParallaxLayer range={-14} desktopOnly>
               <SectionTitle
                 align="left"
                 eyebrow="About Dlight Travel Mates"
@@ -224,6 +228,7 @@ export default function Home() {
                   <span>Browse Full Fleet</span>
                 </Link>
               </div>
+              </ParallaxLayer>
             </EditorialReveal>
           </div>
         </div>
@@ -291,7 +296,9 @@ export default function Home() {
             className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredHomeVehicles.map((vehicle, index) => (
-              <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} />
+              <ParallaxColumn key={vehicle.id} index={index} speed={14}>
+                <VehicleCard vehicle={vehicle} index={index} />
+              </ParallaxColumn>
             ))}
           </div>
 
@@ -330,6 +337,7 @@ export default function Home() {
                 </Link>
 
                 <div className="relative flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-11">
+                  <ParallaxLayer range={-10} desktopOnly>
                   <span className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E5A93C]">
                     <span className="h-0.5 w-5 bg-[#E5A93C]" />
                     Signature Bridal Edition
@@ -389,6 +397,7 @@ export default function Home() {
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
+                  </ParallaxLayer>
                 </div>
               </motion.article>
             </Tilt3DCard>
@@ -400,11 +409,13 @@ export default function Home() {
       <section className="surface-band-sky border-t border-white/10 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div data-route-heading="why">
-            <SectionTitle
-              eyebrow="Why Choose Dlight"
-              title="Built Around Comfort, Punctuality & Trust"
-              description="Every detail of our service is designed to make road travel across Kerala relaxed and predictable."
-            />
+            <ParallaxLayer range={12}>
+              <SectionTitle
+                eyebrow="Why Choose Dlight"
+                title="Built Around Comfort, Punctuality & Trust"
+                description="Every detail of our service is designed to make road travel across Kerala relaxed and predictable."
+              />
+            </ParallaxLayer>
           </div>
 
           <div
@@ -414,31 +425,33 @@ export default function Home() {
             {WHY_CHOOSE_ITEMS.map((item, index) => {
               const Icon = WHY_ICONS[item.iconName] || ShieldCheck;
               return (
-                <Tilt3DCard key={item.id} maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.45, delay: index * 0.05, ease: LUXURY_EASE }}
-                    className="glass-card group h-full rounded-2xl p-6"
-                  >
-                    <div
-                      style={{ transform: 'translateZ(22px)' }}
-                      className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-[#E5A93C] transition-colors group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white"
+                <ParallaxColumn key={item.id} index={index} speed={14}>
+                  <Tilt3DCard maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 'some' }}
+                      transition={{ duration: 0.45, delay: index * 0.05, ease: LUXURY_EASE }}
+                      className="glass-card group h-full rounded-2xl p-6"
                     >
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3
-                      style={{ transform: 'translateZ(18px)' }}
-                      className="mt-5 font-display text-lg font-bold text-charcoal-900"
-                    >
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
-                      {item.description}
-                    </p>
-                  </motion.div>
-                </Tilt3DCard>
+                      <div
+                        style={{ transform: 'translateZ(22px)' }}
+                        className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-[#E5A93C] transition-colors group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white"
+                      >
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <h3
+                        style={{ transform: 'translateZ(18px)' }}
+                        className="mt-5 font-display text-lg font-bold text-charcoal-900"
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
+                        {item.description}
+                      </p>
+                    </motion.div>
+                  </Tilt3DCard>
+                </ParallaxColumn>
               );
             })}
           </div>
@@ -452,12 +465,14 @@ export default function Home() {
             data-route-heading="gallery"
             className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
           >
-            <SectionTitle
-              align="left"
-              eyebrow="On the Road"
-              title="Travel Gallery Preview"
-              description="Glimpses of our fleet across misty Kerala tea estates, coastal drives, and wedding arrivals."
-            />
+            <ParallaxLayer range={12}>
+              <SectionTitle
+                align="left"
+                eyebrow="On the Road"
+                title="Travel Gallery Preview"
+                description="Glimpses of our fleet across misty Kerala tea estates, coastal drives, and wedding arrivals."
+              />
+            </ParallaxLayer>
             <Link
               to="/gallery"
               className="glass-btn-secondary group inline-flex w-fit shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold hover:border-brand-red hover:bg-brand-red hover:text-white"

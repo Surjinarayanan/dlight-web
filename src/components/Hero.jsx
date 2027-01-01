@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   Calendar,
@@ -55,10 +55,17 @@ export default function Hero() {
     target: heroVisualRef,
     offset: ['start start', 'end start'],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
-  const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
-  const showcaseY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.4,
+  });
+  const bgY = useTransform(smoothScroll, [0, 1], ['0%', '28%']);
+  const bgScale = useTransform(smoothScroll, [0, 1], [1.05, 1.18]);
+  const glowY = useTransform(smoothScroll, [0, 1], ['0%', '-16%']);
+  const copyY = useTransform(smoothScroll, [0, 1], ['0%', '-10%']);
+  const showcaseY = useTransform(smoothScroll, [0, 1], ['0%', '14%']);
+  const enquiryY = useTransform(smoothScroll, [0, 1], ['0px', '-26px']);
 
   const [quickForm, setQuickForm] = useState({
     pickupLocation: '',
@@ -132,8 +139,9 @@ export default function Hero() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07090F]/95 via-[#07090F]/68 to-[#07090F]/30"
           aria-hidden="true"
         />
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(229,169,60,0.14),_transparent_60%)]"
+        <motion.div
+          style={prefersReducedMotion ? undefined : { y: glowY }}
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_44%,_rgba(229,169,60,0.16),_transparent_60%)] will-change-transform"
           aria-hidden="true"
         />
         <div
@@ -307,14 +315,15 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Overlapping Smoked-Glass Quick Booking Enquiry Panel */}
+      {/* Overlapping Smoked-Glass Quick Booking Enquiry Panel with subtle upward parallax */}
       <div className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:-mt-20 lg:px-8">
         <motion.div
           data-route-stop="enquiry"
+          style={prefersReducedMotion ? undefined : { y: enquiryY }}
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: LUXURY_EASE }}
-          className="glass-card-strong rounded-3xl border border-white/12 p-5 sm:p-6 lg:p-8"
+          className="glass-card-strong rounded-3xl border border-white/12 p-5 will-change-transform sm:p-6 lg:p-8"
         >
           <div className="mb-5 flex flex-col justify-between gap-2 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
             <div>

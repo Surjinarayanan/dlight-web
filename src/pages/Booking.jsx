@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import BookingForm from '../components/BookingForm';
+import { ParallaxLayer } from '../components/MotionPrimitives';
 import { COMPANY_INFO } from '../data/company';
 import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsapp';
 
@@ -39,17 +40,19 @@ export default function Booking() {
       {/* Page Header */}
       <section className="surface-band-sky border-b border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
-            <span className="h-0.5 w-6 bg-brand-red" />
-            Trip Enquiry
-          </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
-            Request Your Vehicle Enquiry
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
-            Share your itinerary, travel dates, and preferred vehicle category. Our coordinator will
-            verify availability and get back to you promptly.
-          </p>
+          <ParallaxLayer range={-12}>
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
+              <span className="h-0.5 w-6 bg-brand-red" />
+              Trip Enquiry
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
+              Request Your Vehicle Enquiry
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              Share your itinerary, travel dates, and preferred vehicle category. Our coordinator will
+              verify availability and get back to you promptly.
+            </p>
+          </ParallaxLayer>
         </div>
       </section>
 
@@ -62,7 +65,9 @@ export default function Booking() {
             </div>
 
             {/* Sidebar Guidance */}
-            <aside className="space-y-6 lg:col-span-4">
+            <aside className="lg:col-span-4">
+              <ParallaxLayer range={16} desktopOnly>
+                <div className="space-y-6">
               {/* Process Steps */}
               <div className="glass-card rounded-2xl p-6">
                 <h2 className="font-display text-lg font-bold text-charcoal-900">
@@ -202,6 +207,8 @@ export default function Booking() {
                   <span>All-Kerala pickup &amp; drop coverage</span>
                 </div>
               </div>
+                </div>
+              </ParallaxLayer>
             </aside>
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
   Phone,
 } from 'lucide-react';
 import SectionTitle from './SectionTitle';
+import { ParallaxLayer } from './MotionPrimitives';
 import { COMPANY_INFO } from '../data/company';
 import { LUXURY_EASE } from '../utils/motion';
 import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsapp';
@@ -92,23 +93,26 @@ export default function LocationMapSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-route-heading="map">
-          <SectionTitle
-            align="left"
-            eyebrow="Location & Dispatch Hub"
-            title="Visit or Reach Our Kaduthuruthy Office"
-            description="Stationed at Mangattunirapu, Kaduthuruthy (PIN 686604) in Kottayam district for prompt pickups across central Kerala, Kochi Airport, Munnar, Alleppey, and statewide routes."
-          />
+          <ParallaxLayer range={12}>
+            <SectionTitle
+              align="left"
+              eyebrow="Location & Dispatch Hub"
+              title="Visit or Reach Our Kaduthuruthy Office"
+              description="Stationed at Mangattunirapu, Kaduthuruthy (PIN 686604) in Kottayam district for prompt pickups across central Kerala, Kochi Airport, Munnar, Alleppey, and statewide routes."
+            />
+          </ParallaxLayer>
         </div>
 
         <div data-route-stop="map" className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Contact & Hub Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, ease: LUXURY_EASE }}
-            className="glass-card-strong flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5"
-          >
+          <ParallaxLayer range={14} desktopOnly className="lg:col-span-5">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, ease: LUXURY_EASE }}
+              className="glass-card-strong flex h-full flex-col justify-between rounded-3xl p-6 sm:p-8"
+            >
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#E5A93C]">
                 <MapPin className="h-3.5 w-3.5" />
@@ -212,17 +216,20 @@ export default function LocationMapSection() {
               </a>
             </div>
           </motion.div>
+          </ParallaxLayer>
 
           {/* Interactive Google Maps Embed */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.45, delay: 0.08, ease: LUXURY_EASE }}
-            className="lg:col-span-7"
-          >
-            <GoogleMapCard heightClass="h-[340px] sm:h-[420px] lg:h-[440px]" />
-          </motion.div>
+          <ParallaxLayer range={-14} desktopOnly className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, delay: 0.08, ease: LUXURY_EASE }}
+              className="h-full"
+            >
+              <GoogleMapCard heightClass="h-[340px] sm:h-[420px] lg:h-[440px]" />
+            </motion.div>
+          </ParallaxLayer>
         </div>
       </div>
     </section>

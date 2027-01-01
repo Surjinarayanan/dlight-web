@@ -14,6 +14,7 @@ import {
 import { toast } from 'sonner';
 import SEO from '../components/SEO';
 import { GoogleMapCard } from '../components/LocationMapSection';
+import { ParallaxLayer } from '../components/MotionPrimitives';
 import { SocialIcon } from '../components/SocialIcons';
 import { COMPANY_INFO } from '../data/company';
 import {
@@ -95,17 +96,19 @@ export default function Contact() {
       {/* Header */}
       <section className="surface-band-sky border-b border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
-            <span className="h-0.5 w-6 bg-brand-red" />
-            Get in Touch
-          </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
-            Contact Dlight Travel Mates
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
-            Questions about routes, vehicle capacities, bridal car arrangements, or group bookings?
-            Reach our Kerala travel desk via message, phone, or WhatsApp.
-          </p>
+          <ParallaxLayer range={-12}>
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-red">
+              <span className="h-0.5 w-6 bg-brand-red" />
+              Get in Touch
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
+              Contact Dlight Travel Mates
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
+              Questions about routes, vehicle capacities, bridal car arrangements, or group bookings?
+              Reach our Kerala travel desk via message, phone, or WhatsApp.
+            </p>
+          </ParallaxLayer>
         </div>
       </section>
 
@@ -398,7 +401,9 @@ export default function Contact() {
             </div>
 
             {/* Contact Details & Live Map View */}
-            <div className="space-y-6 lg:col-span-5">
+            <div className="lg:col-span-5">
+              <ParallaxLayer range={16} desktopOnly>
+                <div className="space-y-6">
               <div className="glass-card rounded-2xl p-6 sm:p-8">
                 <h2 className="font-display text-xl font-bold text-charcoal-900">
                   Direct Contact Details
@@ -502,6 +507,8 @@ export default function Contact() {
 
               {/* Interactive Google Maps Location View */}
               <GoogleMapCard heightClass="h-[300px]" />
+                </div>
+              </ParallaxLayer>
             </div>
           </div>
         </div>

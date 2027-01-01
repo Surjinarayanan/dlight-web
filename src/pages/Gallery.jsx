@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import GalleryGrid from '../components/GalleryGrid';
+import { ParallaxLayer } from '../components/MotionPrimitives';
 import { LUXURY_EASE } from '../utils/motion';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/gallery';
 
@@ -24,23 +25,25 @@ export default function Gallery() {
       {/* Header */}
       <section className="surface-band-sky border-b border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: LUXURY_EASE }}
-          >
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
-              <span className="h-0.5 w-6 bg-brand-red" />
-              Visual Showcase
-            </span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
-              Vehicle &amp; Travel Gallery
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
-              Explore our fleet styles and scenic Kerala journeys across misty highlands, coastal
-              palm avenues, backwaters, and wedding celebrations.
-            </p>
-          </motion.div>
+          <ParallaxLayer range={-12}>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: LUXURY_EASE }}
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
+                <span className="h-0.5 w-6 bg-brand-red" />
+                Visual Showcase
+              </span>
+              <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
+                Vehicle &amp; Travel Gallery
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
+                Explore our fleet styles and scenic Kerala journeys across misty highlands, coastal
+                palm avenues, backwaters, and wedding celebrations.
+              </p>
+            </motion.div>
+          </ParallaxLayer>
         </div>
       </section>
 

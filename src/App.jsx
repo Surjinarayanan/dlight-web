@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Toaster } from 'sonner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -131,6 +131,36 @@ function AnimatedRoutes() {
   );
 }
 
+function AmbientParallaxGlows() {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const orbOneY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const orbThreeY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <MapBackgroundLayer />
+      <motion.div
+        style={prefersReduced ? undefined : { y: orbOneY }}
+        className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-amber-500/[0.07] blur-[150px] will-change-transform"
+      />
+      <motion.div
+        style={prefersReduced ? undefined : { y: orbTwoY }}
+        className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-sky-500/[0.07] blur-[150px] will-change-transform"
+      />
+      <motion.div
+        style={prefersReduced ? undefined : { y: orbThreeY }}
+        className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-rose-500/[0.055] blur-[150px] will-change-transform"
+      />
+      <motion.div
+        style={prefersReduced ? undefined : { y: orbOneY }}
+        className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-emerald-500/[0.055] blur-[150px] will-change-transform"
+      />
+    </div>
+  );
+}
+
 export default function App() {
   useEffect(() => {
     return initSmoothMomentumScroll();
@@ -144,14 +174,8 @@ export default function App() {
         <Toaster theme="dark" position="top-right" richColors closeButton />
 
         <div className="relative flex min-h-screen flex-col bg-[#07090F] text-slate-100">
-          {/* Scrolling Midnight Architectural Cartographic Map Canvas */}
-          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-            <MapBackgroundLayer />
-            <div className="absolute -left-24 -top-20 h-[520px] w-[520px] rounded-full bg-amber-500/[0.06] blur-[150px]" />
-            <div className="absolute right-[-6%] top-[12%] h-[480px] w-[480px] rounded-full bg-sky-500/[0.06] blur-[150px]" />
-            <div className="absolute left-[10%] top-[44%] h-[540px] w-[540px] rounded-full bg-rose-500/[0.05] blur-[150px]" />
-            <div className="absolute -bottom-24 right-[8%] h-[500px] w-[500px] rounded-full bg-emerald-500/[0.05] blur-[150px]" />
-          </div>
+          {/* Scrolling Midnight Architectural Cartographic Map Canvas & Parallax Orbs */}
+          <AmbientParallaxGlows />
 
           <Navbar />
 

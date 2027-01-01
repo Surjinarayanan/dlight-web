@@ -17,7 +17,9 @@ import Tilt3DCard from '../components/Tilt3DCard';
 import CallToAction from '../components/CallToAction';
 import {
   EditorialReveal,
+  ParallaxColumn,
   ParallaxImage,
+  ParallaxLayer,
 } from '../components/MotionPrimitives';
 import { resolveMediaPath } from '../utils/media';
 import siteSettings from '../content/site-settings.json';
@@ -76,12 +78,13 @@ export default function About() {
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="glass-card-strong max-w-3xl rounded-3xl p-7 sm:p-10"
-          >
+          <ParallaxLayer range={-14}>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="glass-card-strong max-w-3xl rounded-3xl p-7 sm:p-10"
+            >
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5A93C]">
               About Dlight Travel Mates
             </span>
@@ -92,7 +95,8 @@ export default function About() {
               Thoughtfully maintained vehicles, knowledgeable local drivers, and personal trip
               support for families, tourists, corporates, and celebrations.
             </p>
-          </motion.div>
+            </motion.div>
+          </ParallaxLayer>
         </div>
       </section>
 
@@ -101,6 +105,7 @@ export default function About() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
+              <ParallaxLayer range={-12} desktopOnly>
               <SectionTitle
                 align="left"
                 eyebrow="Company Introduction"
@@ -137,19 +142,22 @@ export default function About() {
                   </div>
                 ))}
               </div>
+              </ParallaxLayer>
             </div>
 
             <EditorialReveal className="lg:col-span-6">
-              <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
-                <div className="glass-card overflow-hidden rounded-3xl">
-                  <ParallaxImage
-                    src={resolveMediaPath(siteSettings.aboutStoryImage)}
-                    alt={siteSettings.aboutStoryAlt}
-                    className="aspect-[16/10] w-full"
-                    range={20}
-                  />
-                </div>
-              </Tilt3DCard>
+              <ParallaxLayer range={18} desktopOnly>
+                <Tilt3DCard maxTilt={4} glareOpacity={0.2} className="rounded-3xl">
+                  <div className="glass-card overflow-hidden rounded-3xl">
+                    <ParallaxImage
+                      src={resolveMediaPath(siteSettings.aboutStoryImage)}
+                      alt={siteSettings.aboutStoryAlt}
+                      className="aspect-[16/10] w-full"
+                      range={28}
+                    />
+                  </div>
+                </Tilt3DCard>
+              </ParallaxLayer>
             </EditorialReveal>
           </div>
         </div>
@@ -215,22 +223,24 @@ export default function About() {
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {VALUES.map((val) => {
+            {VALUES.map((val, idx) => {
               const Icon = val.icon;
               return (
-                <Tilt3DCard key={val.title} maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
-                  <div className="glass-card h-full rounded-2xl p-7">
-                    <div style={{ transform: 'translateZ(20px)' }} className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red text-white shadow-sm">
-                      <Icon className="h-6 w-6" />
+                <ParallaxColumn key={val.title} index={idx} speed={14}>
+                  <Tilt3DCard maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
+                    <div className="glass-card h-full rounded-2xl p-7">
+                      <div style={{ transform: 'translateZ(20px)' }} className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red text-white shadow-sm">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <h3 style={{ transform: 'translateZ(16px)' }} className="mt-5 font-display text-xl font-bold text-charcoal-900">
+                        {val.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-charcoal-600">
+                        {val.description}
+                      </p>
                     </div>
-                    <h3 style={{ transform: 'translateZ(16px)' }} className="mt-5 font-display text-xl font-bold text-charcoal-900">
-                      {val.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-charcoal-600">
-                      {val.description}
-                    </p>
-                  </div>
-                </Tilt3DCard>
+                  </Tilt3DCard>
+                </ParallaxColumn>
               );
             })}
           </div>
@@ -247,20 +257,22 @@ export default function About() {
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY_CHOOSE_ITEMS.map((item) => {
+            {WHY_CHOOSE_ITEMS.map((item, idx) => {
               const Icon = WHY_ICONS[item.iconName] || ShieldCheck;
               return (
-                <Tilt3DCard key={item.id} maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
-                  <div className="glass-card h-full rounded-2xl p-6">
-                    <Icon className="h-6 w-6 text-brand-red" />
-                    <h3 style={{ transform: 'translateZ(16px)' }} className="mt-4 font-display text-lg font-bold text-charcoal-900">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </Tilt3DCard>
+                <ParallaxColumn key={item.id} index={idx} speed={14}>
+                  <Tilt3DCard maxTilt={5} glareOpacity={0.22} className="h-full rounded-2xl">
+                    <div className="glass-card h-full rounded-2xl p-6">
+                      <Icon className="h-6 w-6 text-brand-red" />
+                      <h3 style={{ transform: 'translateZ(16px)' }} className="mt-4 font-display text-lg font-bold text-charcoal-900">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Tilt3DCard>
+                </ParallaxColumn>
               );
             })}
           </div>

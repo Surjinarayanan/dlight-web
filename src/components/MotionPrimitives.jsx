@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useReducedMotion,
@@ -7,6 +7,29 @@ import {
   useTransform,
 } from 'framer-motion';
 import { LUXURY_EASE } from '../utils/motion';
+
+const PARALLAX_SPRING = {
+  stiffness: 130,
+  damping: 26,
+  mass: 0.45,
+};
+
+function useIsDesktopViewport() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(min-width: 768px)');
+    if (!mq) return undefined;
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  return isDesktop;
+}
 
 /**
  * Sleek gradient scroll progress bar pinned to the very top edge of the viewport.
@@ -61,26 +84,37 @@ export function EditorialReveal({
 }
 
 /**
- * Subtle scroll-linked parallax wrapper for section headers or decorative elements.
+ * Smooth spring-damped scroll-linked parallax wrapper for section headers,
+ * cards, and decorative ambient layers.
  */
 export function ParallaxLayer({
   children,
-  range = 20,
+  range = 24,
+  xRange = 0,
+  scaleFrom = 1,
+  scaleTo = 1,
+  desktopOnly = false,
   className = '',
 }) {
   const ref = useRef(null);
   const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktopViewport();
+  const active = !prefersReduced && (!desktopOnly || isDesktop);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [range, -range]);
+  const smoothProgress = useSpring(scrollYProgress, PARALLAX_SPRING);
+  const y = useTransform(smoothProgress, [0, 1], [range, -range]);
+  const x = useTransform(smoothProgress, [0, 1], [-xRange, xRange]);
+  const scale = useTransform(smoothProgress, [0, 0.5, 1], [scaleFrom, 1, scaleTo]);
 
   return (
     <div ref={ref} className={className}>
       <motion.div
-        style={prefersReduced ? undefined : { y }}
-        className="will-change-transform"
+        style={active ? { y, x, scale } : undefined}
+        className="h-full will-change-transform"
       >
         {children}
       </motion.div>
@@ -89,8 +123,26 @@ export function ParallaxLayer({
 }
 
 /**
- * Scroll-linked parallax wrapper for editorial photographs & banners:
- * smoothly pans vertically AND scales (1.09 -> 1.0) as the user scrolls past.
+ * Desktop multi-speed staggered grid column parallax wrapper:
+ * offsets columns subtly at opposing speeds on scroll while keeping mobile single-column flat.
+ */
+export function ParallaxColumn({
+  children,
+  index = 0,
+  speed = 16,
+  className = '',
+}) {
+  const offset = index % 3 === 1 ? -speed : speed;
+  return (
+    <ParallaxLayer range={offset} desktopOnly className={className}>
+      {children}
+    </ParallaxLayer>
+  );
+}
+
+/**
+ * Scroll-linked spring parallax wrapper for editorial photographs & banners:
+ * smoothly pans vertically AND scales (1.12 -> 1.0) as the user scrolls past.
  */
 export function ParallaxImage({
   src,
@@ -98,7 +150,7 @@ export function ParallaxImage({
   className = '',
   imgClassName = '',
   loading = 'lazy',
-  range = 28,
+  range = 32,
 }) {
   const containerRef = useRef(null);
   const prefersReduced = useReducedMotion();
@@ -106,8 +158,9 @@ export function ParallaxImage({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-range, range]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1.04, 1.0]);
+  const smoothProgress = useSpring(scrollYProgress, PARALLAX_SPRING);
+  const y = useTransform(smoothProgress, [0, 1], [-range, range]);
+  const scale = useTransform(smoothProgress, [0, 0.5, 1], [1.14, 1.06, 1.0]);
 
   return (
     <div ref={containerRef} className={`overflow-hidden ${className}`}>

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import VehicleCard from '../components/VehicleCard';
+import { ParallaxColumn, ParallaxLayer } from '../components/MotionPrimitives';
 import { LUXURY_EASE } from '../utils/motion';
 import { VEHICLE_FILTER_TABS, VEHICLES } from '../data/vehicles';
 import { buildWhatsAppUrl, formatGeneralWhatsAppMessage } from '../utils/whatsapp';
@@ -48,23 +49,25 @@ export default function Vehicles() {
       {/* Page Header */}
       <section className="surface-band-sky border-b border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: LUXURY_EASE }}
-          >
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
-              <span className="h-0.5 w-6 bg-brand-red" />
-              Fleet Showcase
-            </span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
-              Our Vehicles
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
-              From comfortable Toyota Innova rentals to Force Urbania, 17/19/26-seater Force
-              Travellers, and our signature Mahindra Thar Roxx bridal edition.
-            </p>
-          </motion.div>
+          <ParallaxLayer range={-12}>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: LUXURY_EASE }}
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
+                <span className="h-0.5 w-6 bg-brand-red" />
+                Fleet Showcase
+              </span>
+              <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-charcoal-950 sm:text-5xl">
+                Our Vehicles
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
+                From comfortable Toyota Innova rentals to Force Urbania, 17/19/26-seater Force
+                Travellers, and our signature Mahindra Thar Roxx bridal edition.
+              </p>
+            </motion.div>
+          </ParallaxLayer>
         </div>
       </section>
 
@@ -109,12 +112,13 @@ export default function Vehicles() {
           {filteredVehicles.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredVehicles.map((vehicle, index) => (
-                <VehicleCard
-                  key={vehicle.id}
-                  vehicle={vehicle}
-                  index={index}
-                  showTransmission
-                />
+                <ParallaxColumn key={vehicle.id} index={index} speed={14}>
+                  <VehicleCard
+                    vehicle={vehicle}
+                    index={index}
+                    showTransmission
+                  />
+                </ParallaxColumn>
               ))}
             </div>
           ) : (
